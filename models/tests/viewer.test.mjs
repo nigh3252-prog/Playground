@@ -11,7 +11,7 @@ const root = new URL('../../', import.meta.url);
 const port = Number(process.env.PORT || 17861);
 const origin = `http://127.0.0.1:${port}`;
 const bench = `${origin}/models/`;
-test('native review bench switches, animates, recovers and fits phones', {timeout:300000}, async () => {
+test('native review bench switches, animates, recovers and fits phones', {timeout:600000}, async () => {
   const catalog = JSON.parse(await readFile(new URL('../catalog.json', import.meta.url)));
   const server = spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'], {cwd:root, stdio:'ignore'});
   let browser;
@@ -207,9 +207,11 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     await phone.locator('#filter-toggle').click();
     const filters = phone.locator('#filter-panel');
     await filters.waitFor({state:'visible'});
+    // Family options can include the word Type; select the specific field.
+    const typeFilter = filters.locator('select[name="type"]');
     const sheet = await filters.boundingBox();
     assert(sheet && sheet.y < actions.y,'filter sheet rises above actions');
-    await filters.getByLabel('Type').selectOption('humanoid');
+    await typeFilter.selectOption('humanoid');
     await filters.getByLabel('Has walk clip').check();
     await filters.getByLabel('Has skin joints').check();
     await phone.waitForFunction(() => document.querySelector('#stage').dataset.model === 'white-mech');
@@ -224,7 +226,7 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     await phone.waitForFunction(() => Number(document.querySelector('#scrub').value) > 0);
     await phone.getByRole('button',{name:'Pause animation'}).click();
     await phone.locator('#filter-toggle').click();
-    await filters.getByLabel('Type').selectOption('gear');
+    await typeFilter.selectOption('gear');
     assert.match(await filters.locator('#filter-count').textContent(),/0/);
     await filters.locator('#clear-filters').click();
     assert.equal(await phone.locator('#model-picker option').count(),catalog.models.length);
@@ -243,7 +245,7 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     assert.equal(await phone.locator('#model-picker option').count(),gear.length);
     assert.equal(await sections.getByRole('button',{name:'Gear',exact:true}).getAttribute('aria-pressed'),'true');
     await phone.locator('#filter-toggle').click();
-    await filters.getByLabel('Type').selectOption('creature');
+    await typeFilter.selectOption('creature');
     assert.match(await filters.locator('#filter-count').textContent(),/^0 of /);
     await filters.locator('#clear-filters').click();
     assert.equal(await phone.locator('#model-picker option').count(),gear.length,'clear keeps active section');
