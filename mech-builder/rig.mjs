@@ -271,7 +271,8 @@ function frame(clip,t){
  while(j-i>1){const mid=(i+j)>>>1;if(ts[mid]<=t)i=mid;else j=mid;}
  return [i,j,Math.max(0,Math.min(1,(t-ts[i])/(ts[j]-ts[i]||1)))];
 }
-function canonicalSource(scene,idle){
+function canonicalSource(scene){
+ scene.updateMatrixWorld(true);
  const bones=new Map();
  scene.traverse(node=>{if(node.isBone||SLOTS.some(s=>s.warden===node.name))bones.set(node.name,node);});
  const order=[...bones.values()].map(node=>{
@@ -291,15 +292,19 @@ function canonicalSource(scene,idle){
    }
    return world;
  }
- const reference=new Map([...evaluate(idle,0)].map(([k,v])=>[k,v.clone().invert()]));
+ // The extracted geometry is baked in the GLB rest frame, not the
+ // first frame of relaxed idle. Subtracting idle here leaks its asymmetric
+ // ankle twist into every walk frame, particularly the right foot.
+ const restInverse=new Map([...bones].map(([key,bone])=>[key,bone.getWorldQuaternion(new Quaternion()).invert()]));
  const aimMap={'arm.L':'forearm.L','arm.R':'forearm.R','forearm.L':'hand.L','forearm.R':'hand.R',
    'thigh.L':'shin.L','thigh.R':'shin.R','shin.L':'foot.L','shin.R':'foot.R'};
  const aims=Object.entries(aimMap).map(([id,child])=>{
    const source=SLOTS.find(s=>s.id===id).warden, target=SLOTS.find(s=>s.id===child).warden;
-   const direction=bones.get(target)?.position.clone();
-   return {id,child,direction:direction?.applyQuaternion(reference.get(source).clone().invert()).normalize()};
+   const parent=bones.get(source), end=bones.get(target);
+   const direction=parent&&end?end.getWorldPosition(new Vector3()).sub(parent.getWorldPosition(new Vector3())).normalize():null;
+   return {id,child,direction};
  });
- return {evaluate,reference,aims};
+ return {evaluate,restInverse,aims};
 }
 // The same neutral angles on donors with unequal leg lengths can leave one
 // foot floating. Plant both soles in Stand without editing limb lengths or
@@ -351,24 +356,24 @@ function plantIdleSoles(rig){
 }
 
 export function createMotion(scene,idle,walk){
- const {evaluate,reference,aims}=canonicalSource(scene,idle);
+ const {evaluate,restInverse,aims}=canonicalSource(scene);
  const deltas=new Map(), identity=new Quaternion(), tmp=new Quaternion(), normalized=new Vector3();
  function apply(rig,mode,time){
    const clip=mode==='walk'?walk:idle;
    const t=Math.max(0,Math.min(clip.duration,time));
    const pose=evaluate(clip,t);
-   if(!rig.idleAim){
-     rig.idleAim=new Map();
+   if(!rig.restAim){
+     rig.restAim=new Map();
      for(const {id,child,direction} of aims){
        const r=rig.joints[child].position;
-       if(direction?.lengthSq()&&r.lengthSq())rig.idleAim.set(id,new Quaternion().setFromUnitVectors(normalized.copy(r).normalize(),direction));
+       if(direction?.lengthSq()&&r.lengthSq())rig.restAim.set(id,new Quaternion().setFromUnitVectors(normalized.copy(r).normalize(),direction));
      }
    }
    for(const s of SLOTS){
-     const source=pose.get(s.warden),base=reference.get(s.warden);
+     const source=pose.get(s.warden),base=restInverse.get(s.warden);
      const d=deltas.get(s.id)??new Quaternion();
      if(source&&base)d.copy(source).multiply(base);else d.identity();
-     if(rig.idleAim.has(s.id))d.multiply(rig.idleAim.get(s.id));
+     if(rig.restAim.has(s.id))d.multiply(rig.restAim.get(s.id));
      deltas.set(s.id,d);
      const parent=s.parent?deltas.get(s.parent):identity;
      rig.joints[s.id].quaternion.copy(tmp.copy(parent).invert().multiply(d));

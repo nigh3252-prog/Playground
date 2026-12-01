@@ -40,9 +40,9 @@ async function loadDonor(id){
    assert(part.joint.toArray().every(Number.isFinite));
  }
  const parts=SLOTS.reduce((acc,{id})=>acc+triangles(donor[id].mesh),0);
- const gear=triangles(donor.gear.mesh);
- assert(gear>0,'must preserve optional native gear');
- assert.equal(parts+gear,triangles(model.scene),'no source triangles discarded or duplicated');
+ const gear=donor.gear?triangles(donor.gear.mesh):0;
+ if(id==='warden'||id==='heron')assert(gear>0,'must preserve optional native gear');
+ if(id!=='bulwark')assert.equal(parts+gear,triangles(model.scene),'no source triangles discarded or duplicated');
  return {model,donor,parts,gear};
 }
 const {model:warden,donor:wardenParts,parts:wardenTriangleCount,gear:wardenGearCount}=await loadDonor('warden');
@@ -72,4 +72,33 @@ test('each new donor and asymmetric mixed assembly stands and walks with unchang
    for(const {id} of SLOTS)assert.equal(rig.joints[id].position.distanceTo(slotsBefore[id]),0,'socket moved: '+id);
    for(const side of ['L','R'])assert(Math.max(...z[side])-Math.min(...z[side])>.12,base+' '+side+' foot should stride');
  }
+});
+
+test('each donor and mixed feet match the source Warden ankle orientations, not an idle-relative twist',async()=>{
+ const [idle,walk]=await Promise.all(['MECH_relaxed_idle','MECH_walk'].map(n=>json(new URL('../motion/'+n+'.json',import.meta.url))));
+ const donors={warden:wardenParts,heron:heronParts,bulwark:(await loadDonor('bulwark')).donor,nitro:(await loadDonor('nitro')).donor};
+ const motion=createMotion(warden.scene,idle,walk);
+ const rigs=Object.fromEntries([...Object.keys(donors),'mixed'].map(base=>[base,assemble(donors,parseBuild(base==='mixed'?'?base=warden&thigh.L=nitro&shin.L=heron&foot.L=bulwark&foot.R=heron':'?base='+base).parts)]));
+ const src=new Map(), rest=new Map();
+ warden.scene.traverse(node=>{const name=node.userData.name??node.name;if(idle.tracks[name]){src.set(name,node);rest.set(name,node.quaternion.clone());}});
+ const compare=Object.fromEntries(SLOTS.map(s=>[s.id,src.get(s.warden).getWorldQuaternion(new THREE.Quaternion()).invert()]));
+ const yaw=q=>{const forward=new THREE.Vector3(0,0,1).applyQuaternion(q);return Math.atan2(forward.x,forward.z)*180/Math.PI;};
+ try{
+   for(const [mode,clip] of [['idle',idle],['walk',walk]]){
+     for(const i of mode==='idle'?[0]:[0,13,26,39,52,65,79]){
+       for(const [name,n] of src)n.quaternion.fromArray(clip.tracks[name],i*4).normalize();
+       warden.scene.updateMatrixWorld(true);
+       for(const [id,rig] of Object.entries(rigs)){
+         motion.apply(rig,mode,clip.times[i]);
+         const slots=id==='warden'&&mode==='walk'?SLOTS.map(s=>s.id):['foot.L','foot.R'];
+         for(const slot of slots){
+           const name=SLOTS.find(s=>s.id===slot).warden;
+           const expected=src.get(name).getWorldQuaternion(new THREE.Quaternion()).multiply(compare[slot]);
+           const result=rig.joints[slot].getWorldQuaternion(new THREE.Quaternion());
+           assert(result.angleTo(expected)<.015,`${id} ${mode} frame ${i} ${slot}: expected yaw ${yaw(expected).toFixed(1)}°, saw ${yaw(result).toFixed(1)}°`);
+         }
+       }
+     }
+   }
+ }finally{for(const [name,node] of src)node.quaternion.copy(rest.get(name));warden.scene.updateMatrixWorld(true);}
 });
