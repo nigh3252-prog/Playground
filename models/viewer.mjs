@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {createSelection, modelURL, resolveModel, stepModel} from './navigation.mjs';
+import {createSelection, modelURL, resolveModel, modelStacks, preferredVariant, variantLabel} from './navigation.mjs';
 import {defaultFilters, filterModels, modelFacetOptions} from './filters.mjs';
 import {assetURL, fetchSplitGLB} from './asset-paths.mjs';
 import {parseSelectedGLB} from './parse-selected-glb.mjs';
@@ -28,7 +28,7 @@ const panelEntries = [
   [el('animation-toggle'),el('animation')],
 ];
 let openPanel = null;
-let jointCount = 0, matches = [], filters = defaultFilters;
+let jointCount = 0, matches = [], stacks = [], filters = defaultFilters;
 const loader = new GLTFLoader();
 let catalog, current, renderer, scene, camera, orbit, active, mixer, action, playing;
 let lastFrame = 0, frameRequest = 0, fit = 1;
@@ -340,24 +340,49 @@ window.addEventListener('keydown',event=>{
   if (event.key === 'Escape' && openPanel) { event.preventDefault(); setPanel(null,true); }
 });
 
+const versionPicker = el('variant-picker');
+const versionNav = el('variant-nav');
+const rememberedVersions = new Map();
+const versionMemoryKey = id => 'playground.bench.version.' + id;
+function preferred(stack) {
+  if (!stack) return undefined;
+  let storedVersion;
+  try { storedVersion = localStorage.getItem(versionMemoryKey(stack.id)); } catch {}
+  return preferredVariant(stack, rememberedVersions.get(stack.id) ?? storedVersion);
+}
+function selectStack(stack) {
+  if (stack && current?.id !== stack.id) choose(preferred(stack),'push');
+}
+function selectVariant(entry) {
+  if (!entry || entry === current) return;
+  rememberedVersions.set(entry.id, String(entry.version));
+  try { localStorage.setItem(versionMemoryKey(entry.id),String(entry.version)); } catch {}
+  choose(entry,'push');
+}
 function syncSelection() {
-  const index = matches.indexOf(current);
-  picker.value = index < 0 ? '' : String(index);
-  if (index >= 0) {
-    el('ordinal').textContent = `${index+1} of ${matches.length}`;
-  } else el('ordinal').textContent = '0 matches';
-  el('copy').disabled = el('details-toggle').disabled = index < 0;
-  const chips = el('model-chips');
-  [...chips.children].forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+  const index = stacks.findIndex(stack=>stack.id === current?.id);
+  const stack = stacks[index];
+  picker.value = stack?.id ?? '';
+  el('ordinal').textContent = stack ? `${index+1} of ${stacks.length}` : '0 matches';
+  el('copy').disabled = el('details-toggle').disabled = !stack;
+  [...el('model-chips').children].forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
+  const variants = stack?.variants ?? [];
+  const versionIndex = variants.indexOf(current);
+  versionNav.hidden = variants.length < 2;
+  versionPicker.replaceChildren(...variants.map(entry=>new Option(variantLabel(entry),String(entry.version))));
+  versionPicker.value = current ? String(current.version) : '';
+  el('variant-prev').disabled = versionIndex <= 0;
+  el('variant-next').disabled = versionIndex < 0 || versionIndex >= variants.length-1;
 }
 function updateResults() {
   matches = filterModels(catalog, filters);
+  stacks = modelStacks(matches);
   for (const button of sectionButtons) {
     button.disabled = false;
     button.setAttribute('aria-pressed',String(button.dataset.section === filters.section));
   }
-  const count = matches.length;
-  const summary = `${count} of ${catalog.length} models`;
+  const count = stacks.length;
+  const summary = `${count} of ${new Set(catalog.map(entry=>entry.id)).size} models`;
   el('filter-count').textContent = summary;
   const filterToggle = el('filter-toggle');
   const activeFilter = filters.type !== 'all' || filters.complexity !== 'all' || filters.latest || filters.motion.length || filters.family || filters.collection;
@@ -366,14 +391,14 @@ function updateResults() {
   filterToggle.disabled = false;
   el('prev').disabled = el('next').disabled = count < 2;
   picker.disabled = !count;
-  picker.replaceChildren(...matches.map((entry,index)=>new Option(`${entry.name} · ${entry.version}`,index)));
+  picker.replaceChildren(...stacks.map(stack=>new Option(stack.name,stack.id)));
   if (!count) picker.append(new Option('No matching models',''));
-  el('model-chips').replaceChildren(...matches.map((entry,index)=>{
+  el('model-chips').replaceChildren(...stacks.map(stack=>{
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = `${entry.name} · ${entry.version}`;
-    button.setAttribute('aria-pressed',String(entry === current));
-    button.onclick = () => choose(matches[index],'push');
+    button.textContent = stack.name;
+    button.setAttribute('aria-pressed',String(stack.id === current?.id));
+    button.onclick = () => selectStack(stack);
     return button;
   }));
 }
@@ -426,7 +451,7 @@ function filterFromControls() {
 function applyBrowse() {
   updateResults();
   if (!matches.length) setEmpty();
-  else if (!matches.includes(current)) choose(matches[0],'push');
+  else if (!matches.includes(current)) choose(preferred(stacks.find(stack=>stack.id === current?.id) ?? stacks[0]),'push');
   else {
     syncSelection();
     rememberBrowse();
@@ -450,7 +475,7 @@ filterForm.onchange = filterFromControls;
 filterForm.onsubmit = event => event.preventDefault();
 el('clear-filters').onclick = el('reset-empty').onclick = resetFilters;
 function chooseFromLocation() {
-  const {model, fallback} = resolveModel(catalog,location.search);
+  let {model, fallback} = resolveModel(catalog,location.search);
   // Restore this entry's local browse state, but always honor the explicit model URL.
   const saved = history.state?.benchFilters;
   filters = saved ? {...defaultFilters,...saved} : defaultFilters;
@@ -466,6 +491,7 @@ function chooseFromLocation() {
     check.checked = filters.motion.includes(check.value);
   }
   filterForm.elements.namedItem('latest').checked = filters.latest;
+  if (!location.search || fallback) model = preferred(stacks[0]);
   choose(model, fallback || !location.search ? 'replace':'none',fallback);
   if (!saved) rememberBrowse();
 }
@@ -490,9 +516,29 @@ async function start() {
     el('message').append(catalogLink);
   }
 }
-el('prev').onclick = () => choose(stepModel(matches,current,-1),'push');
-el('next').onclick = () => choose(stepModel(matches,current,1),'push');
-picker.onchange = () => choose(matches[Number(picker.value)],'push');
+function stepDesign(delta) {
+  if (stacks.length < 2) return;
+  const index = stacks.findIndex(stack=>stack.id === current?.id);
+  selectStack(stacks[(Math.max(index,0)+delta+stacks.length)%stacks.length]);
+}
+function selectedVersions() { return stacks.find(stack=>stack.id === current?.id)?.variants ?? []; }
+function stepVariant(delta) {
+  const variants = selectedVersions();
+  selectVariant(variants[variants.indexOf(current)+delta]);
+}
+el('prev').onclick = () => stepDesign(-1);
+el('next').onclick = () => stepDesign(1);
+picker.onchange = () => selectStack(stacks.find(stack=>stack.id===picker.value));
+el('variant-prev').onclick = () => stepVariant(-1);
+el('variant-next').onclick = () => stepVariant(1);
+versionPicker.onchange = () => selectVariant(selectedVersions().find(entry=>String(entry.version)===versionPicker.value));
+window.addEventListener('keydown',event=>{
+  if (openPanel || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target.closest?.('input,select,button,textarea,[contenteditable]')) return;
+  const steps = {ArrowLeft:[stepDesign,-1],ArrowRight:[stepDesign,1],ArrowUp:[stepVariant,-1],ArrowDown:[stepVariant,1]};
+  const step = steps[event.key];
+  if (step && current) { event.preventDefault(); step[0](step[1]); }
+});
 el('retry').onclick = () => choose(current,'none',false,true);
 skeletonCheckbox.onchange = () => {
   const visible = skeletonCheckbox.checked && jointCount > 0;

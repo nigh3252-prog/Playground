@@ -110,6 +110,12 @@
             <button type="button" data-section="gear" aria-pressed="false" disabled>Gear</button>
             <button type="button" data-section="environments" aria-pressed="false" disabled>Environments</button>
           </div>
+          <div id="variant-nav" role="group" aria-label="Model versions" hidden>
+            <button type="button" id="variant-prev" aria-label="Previous version">↑</button>
+            <label for="variant-picker" class="sr-only">Choose a version</label>
+            <select id="variant-picker"></select>
+            <button type="button" id="variant-next" aria-label="Next version">↓</button>
+          </div>
           <button id="details-toggle" type="button" aria-controls="metadata" aria-expanded="false" disabled>Details</button>
           <button id="animation-toggle" type="button" aria-controls="animation" aria-expanded="false" hidden>Animation</button>
           <label id="skeleton-control" hidden><input id="show-skeleton" type="checkbox"> Show skeleton</label>

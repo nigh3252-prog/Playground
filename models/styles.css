@@ -144,3 +144,8 @@ fieldset label,.filter-latest { display:inline-flex; align-items:center; min-hei
   #browse-sections { gap:.2rem; }
   #browse-sections button { padding-inline:.34rem; font-size:.92rem; }
 }
+
+
+#variant-nav:not([hidden]) { display:inline-flex; flex:none; align-items:center; gap:.25rem; }
+#variant-nav button { min-width:2.75rem; padding-inline:.4rem; }
+#variant-picker { max-width:10rem; text-overflow:ellipsis; }

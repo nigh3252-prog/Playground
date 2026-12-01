@@ -43,3 +43,21 @@ test('a failed current selection can be retried', async () => {
   assert.deepEqual(errors,[['dot','missing']]);
   assert.deepEqual(installed,[[models[0],'success']]);
 });
+
+
+test('designs group exact IDs, prefer explicit Game then newest, remember an exact version', async () => {
+  const {modelStacks, preferredVariant, variantLabel} = await import('../navigation.mjs');
+  const game={id:'wing',name:'Wing · Game',version:'v2',family:'Shared'};
+  const detail={id:'wing',name:'Wing · Detailed',version:'v10',family:'Shared'};
+  const other={id:'other',name:'Other Game',version:'v3',family:'Shared'};
+  const old={id:'other',name:'Other Game',version:'v1',family:'Shared'};
+  const stacks=modelStacks([detail,old,game,other]);
+  assert.deepEqual(stacks.map(stack=>stack.id),['wing','other']);
+  assert.equal(stacks[0].name,'Wing');
+  assert.deepEqual(stacks[0].variants,[game,detail]);
+  assert.equal(preferredVariant(stacks[0]),game);
+  assert.equal(preferredVariant(stacks[0],'v10'),detail);
+  assert.equal(preferredVariant(stacks[1],'missing'),other);
+  assert.equal(variantLabel(detail),'Detailed · v10');
+  assert.equal(variantLabel(other),'v3');
+});
