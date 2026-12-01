@@ -7613,6 +7613,1418 @@
       "collection": "Recovered Model Studies"
     },
     {
+      "id": "amber-yard-loader",
+      "version": "v1",
+      "name": "Amber Yard Loader",
+      "type": "humanoid",
+      "family": "Amber Yard Loader",
+      "collection": "Brick Mechs",
+      "asset": "assets/amber-yard-loader-v1.glb",
+      "sha256": "68d986635eb16221dddca383f38af13969cf86ed25be4acb7b13afd8ec6fb560",
+      "bytes": 2316700,
+      "triangles": 29886,
+      "meshes": 1,
+      "textures": 0,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Working"
+        },
+        {
+          "name": "Parked"
+        },
+        {
+          "name": "Lift safety bar"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "baizen-i",
+      "version": "v1",
+      "name": "Baizen I",
+      "type": "humanoid",
+      "family": "Baizen I",
+      "collection": "Brick Mechs",
+      "asset": "assets/baizen-i-v1.glb",
+      "sha256": "9554864238676f230e77428e24774af7e13f01597932b70bdcd880b26afb51b4",
+      "bytes": 1656824,
+      "triangles": 24474,
+      "meshes": 1,
+      "textures": 1,
+      "rig": "skinned",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "baizen-ii",
+      "version": "v1",
+      "name": "Baizen II",
+      "type": "humanoid",
+      "family": "Baizen II",
+      "collection": "Brick Mechs",
+      "asset": "assets/baizen-ii-v1.glb",
+      "sha256": "ae6c0c6afad5c0913379fc4c51be8347ca13e0b237e0c8e707980569dc87efd1",
+      "bytes": 1921892,
+      "triangles": 28104,
+      "meshes": 1,
+      "textures": 1,
+      "rig": "skinned",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "baizen-iii",
+      "version": "v1",
+      "name": "Baizen III",
+      "type": "humanoid",
+      "family": "Baizen III",
+      "collection": "Brick Mechs",
+      "asset": "assets/baizen-iii-v1.glb",
+      "sha256": "59b9ce701fa5ece015b88b88fb74735fbb664d7b69b10f53c1f34aeb51bc4838",
+      "bytes": 2249016,
+      "triangles": 31804,
+      "meshes": 1,
+      "textures": 1,
+      "rig": "skinned",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "bazaconia-type-b",
+      "version": "v1",
+      "name": "Bazaconia Type B",
+      "type": "humanoid",
+      "family": "Bazaconia Type B",
+      "collection": "Brick Mechs",
+      "asset": "assets/bazaconia-type-b-v1.glb",
+      "sha256": "f67e8d74e920536c43b539053b5a713f2c55310048154fd85ed12a8c4d147bd7",
+      "bytes": 2216180,
+      "triangles": 32040,
+      "meshes": 1,
+      "textures": 1,
+      "rig": "skinned",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "bellcourt-chapel",
+      "version": "v1",
+      "name": "Bellcourt Chapel",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": "assets/bellcourt-chapel-v1.glb",
+      "sha256": "fdb1e56b90c39d2d23a3f5f6227996593b2d53e72ce99acf819812158e70b7b0",
+      "bytes": 673312,
+      "triangles": 14470,
+      "meshes": 12,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "blindwell-crossing",
+      "version": "v1",
+      "name": "Blindwell Crossing · Game",
+      "type": "environment",
+      "family": "Environment Studies",
+      "collection": "Environment Studies",
+      "asset": null,
+      "sha256": "25fe8d863dca6f99299878700ee43ff26af681ec7d36412bdad64ab3a6440ccd",
+      "bytes": 6161364,
+      "triangles": 99960,
+      "meshes": 39,
+      "textures": 5,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "blindwell-crossing.glb",
+      "parts": [
+        {
+          "asset": "assets/blindwell-crossing-v1.glb.part1",
+          "bytes": 2053788,
+          "sha256": "675877871f43d719a21c525267ab741ce3e5f45d38eec8a6e82de174311cf73b"
+        },
+        {
+          "asset": "assets/blindwell-crossing-v1.glb.part2",
+          "bytes": 2053788,
+          "sha256": "4c0002148d6e06bdeae5c859e42db94095b3e1c2bf928c9a39d94c1c585c3f59"
+        },
+        {
+          "asset": "assets/blindwell-crossing-v1.glb.part3",
+          "bytes": 2053788,
+          "sha256": "9f3c3bd7e925512b5f2d5cb7f58d27e8c27201491cf2295205be80bbc8435d86"
+        }
+      ]
+    },
+    {
+      "id": "blindwell-crossing",
+      "version": "v2",
+      "name": "Blindwell Crossing · Display",
+      "type": "environment",
+      "family": "Environment Studies",
+      "collection": "Environment Studies",
+      "asset": null,
+      "sha256": "b9724534de6447c4666050da8ce26b7049260249789b20a9321a338b628187f2",
+      "bytes": 15996944,
+      "triangles": 183741,
+      "meshes": 39,
+      "textures": 5,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "blindwell-crossing-display.glb",
+      "parts": [
+        {
+          "asset": "assets/blindwell-crossing-v2.glb.part1",
+          "bytes": 3999236,
+          "sha256": "d2085cebff9aeda62c269cf206f1c4952b2627d870f9340b1b15d61a52598085"
+        },
+        {
+          "asset": "assets/blindwell-crossing-v2.glb.part2",
+          "bytes": 3999236,
+          "sha256": "08cd59b043908fd64b792d7ff487696745cd5ec2a3f794f5298a30e19a2b13bd"
+        },
+        {
+          "asset": "assets/blindwell-crossing-v2.glb.part3",
+          "bytes": 3999236,
+          "sha256": "6f2c61866033fa5a8b193beb2a30f2b16c135dc416b20d47e5b0d3e022b70756"
+        },
+        {
+          "asset": "assets/blindwell-crossing-v2.glb.part4",
+          "bytes": 3999236,
+          "sha256": "22c05b4a6262f67e39a5b533e596c1847f027c9b4197af2e9f29b3bc1c7dca72"
+        }
+      ]
+    },
+    {
+      "id": "canopy-pool-house",
+      "version": "v1",
+      "name": "Canopy Pool House",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": null,
+      "sha256": "af83e9d854fcee95ddc52b200da16830f6a061442d0357ba1b8e58e8da5d2ccc",
+      "bytes": 9566100,
+      "triangles": 212060,
+      "meshes": 15,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "canopy-pool-house.glb",
+      "parts": [
+        {
+          "asset": "assets/canopy-pool-house-v1.glb.part1",
+          "bytes": 3188700,
+          "sha256": "3709d945edad223ded27e7a6d93d4c07d736d5b3e0c4287a4bb2193e3956d867"
+        },
+        {
+          "asset": "assets/canopy-pool-house-v1.glb.part2",
+          "bytes": 3188700,
+          "sha256": "5ab4874f0000b56143d49fd6a6ff067a3efcaa664f6deb57533f12a378ec9e57"
+        },
+        {
+          "asset": "assets/canopy-pool-house-v1.glb.part3",
+          "bytes": 3188700,
+          "sha256": "8463928d3bd21e5765efb3f35dfc524b66ca69692a8c78f7dc6666261ab55f76"
+        }
+      ]
+    },
+    {
+      "id": "coffer-court",
+      "version": "v1",
+      "name": "Coffer Court · Game",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": null,
+      "sha256": "446d4359456dfd3dfe05da6364e3566fbe9c84999384bf1975b110119f298670",
+      "bytes": 6675872,
+      "triangles": 90759,
+      "meshes": 23,
+      "textures": 4,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "coffer-court.glb",
+      "parts": [
+        {
+          "asset": "assets/coffer-court-v1.glb.part1",
+          "bytes": 2225291,
+          "sha256": "bdec30811a826a037af72920a075f2645a8b0a3fa8cf2c69c355e7232c9f0635"
+        },
+        {
+          "asset": "assets/coffer-court-v1.glb.part2",
+          "bytes": 2225291,
+          "sha256": "04319a0d655ce728249cd1758e110ee8f6f4378130ec2347e16e52b8a413733f"
+        },
+        {
+          "asset": "assets/coffer-court-v1.glb.part3",
+          "bytes": 2225290,
+          "sha256": "a6ebd1d93d6ab06abbfefce593e67d1fa29969b7450eeee6cd244c24286f571f"
+        }
+      ]
+    },
+    {
+      "id": "coffer-court",
+      "version": "v2",
+      "name": "Coffer Court · Detailed",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": "assets/coffer-court-v2.glb",
+      "sha256": "3469a736ac0b8136afbc05e3854b7cb50dc2f7a939a66c3f58ca1cdf79f60136",
+      "bytes": 2766260,
+      "triangles": 46656,
+      "meshes": 47,
+      "textures": 4,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "courtyard-district",
+      "version": "v1",
+      "name": "Courtyard District · Game",
+      "type": "environment",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/courtyard-district-v1.glb",
+      "sha256": "1f2fd56523848941c4d769d7b4f9162f1de30b84a704c728672322014f60eb70",
+      "bytes": 1582668,
+      "triangles": 28486,
+      "meshes": 7,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "courtyard-district",
+      "version": "v2",
+      "name": "Courtyard District · Detailed",
+      "type": "environment",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/courtyard-district-v2.glb",
+      "sha256": "e898b7643256fef2a165fba515d35168fa6415242d0baa423991645d1be4db8f",
+      "bytes": 3133448,
+      "triangles": 59360,
+      "meshes": 7,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "crimson-crook",
+      "version": "v1",
+      "name": "Crimson Crook · Game",
+      "type": "environment",
+      "family": "Brick Trees",
+      "collection": "Brick Trees",
+      "asset": "assets/crimson-crook-v1.glb",
+      "sha256": "e5604cf289957b57f74a7ca390eb6bf7356f81b1b5ee05ac8bf51d295e805acf",
+      "bytes": 1325744,
+      "triangles": 25730,
+      "meshes": 6,
+      "textures": 1,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "crimson-crook",
+      "version": "v2",
+      "name": "Crimson Crook · Detailed",
+      "type": "environment",
+      "family": "Brick Trees",
+      "collection": "Brick Trees",
+      "asset": "assets/crimson-crook-v2.glb",
+      "sha256": "ba4d44adb7e30997bfd2effcd599762ad4372679a27ff074574e7d21537a1bc1",
+      "bytes": 1932504,
+      "triangles": 33540,
+      "meshes": 17,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ct487-wingwalker",
+      "version": "v1",
+      "name": "CT487 Wingwalker · Game",
+      "type": "humanoid",
+      "family": "CT487 Wingwalker",
+      "collection": "Brick Mechs",
+      "asset": "assets/ct487-wingwalker-v1.glb",
+      "sha256": "1d5872456b2e66551d4960b84b1b2b0d058706a8f41456537c8803db877c4924",
+      "bytes": 3225636,
+      "triangles": 41666,
+      "meshes": 1,
+      "textures": 0,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Four-point walk"
+        },
+        {
+          "name": "Propeller idle"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ct487-wingwalker",
+      "version": "v2",
+      "name": "CT487 Wingwalker · Detailed",
+      "type": "humanoid",
+      "family": "CT487 Wingwalker",
+      "collection": "Brick Mechs",
+      "asset": null,
+      "sha256": "87835b59ab8e17f0f7325c853015d360682175a8df9872279f3da9b0eea9c239",
+      "bytes": 8601876,
+      "triangles": 101318,
+      "meshes": 1,
+      "textures": 0,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Four-point walk"
+        },
+        {
+          "name": "Propeller idle"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "CT487-Wingwalker.glb",
+      "parts": [
+        {
+          "asset": "assets/ct487-wingwalker-v2.glb.part1",
+          "bytes": 2867292,
+          "sha256": "e97c8057ef23231542d698e1e57d3f1c5e1d248fc901c7e464e5b05cf4789b87"
+        },
+        {
+          "asset": "assets/ct487-wingwalker-v2.glb.part2",
+          "bytes": 2867292,
+          "sha256": "247df883506f1c50373537b115dc5e0a82ecf7d09b27515712f4db23670549c1"
+        },
+        {
+          "asset": "assets/ct487-wingwalker-v2.glb.part3",
+          "bytes": 2867292,
+          "sha256": "0eca872b7b91fc400398e7bbe4dcd994dc225580ce12278fc552b89ee102b073"
+        }
+      ]
+    },
+    {
+      "id": "duneback",
+      "version": "v1",
+      "name": "Duneback · Game",
+      "type": "humanoid",
+      "family": "Duneback",
+      "collection": "Brick Mechs",
+      "asset": "assets/duneback-v1.glb",
+      "sha256": "6cabf54e7207c594a9157d9c293aa29a4b317063abf623e1fb308aba92c39bc6",
+      "bytes": 4312756,
+      "triangles": 16808,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Patrol walk"
+        },
+        {
+          "name": "Guard idle"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "duneback",
+      "version": "v2",
+      "name": "Duneback · Detailed",
+      "type": "humanoid",
+      "family": "Duneback",
+      "collection": "Brick Mechs",
+      "asset": null,
+      "sha256": "6a37d5f4ea2b1e6e3fbfa327d9204d484780b1bfc893465bc33873cc207e3356",
+      "bytes": 8466056,
+      "triangles": 42368,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Patrol walk"
+        },
+        {
+          "name": "Guard idle"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "Duneback.glb",
+      "parts": [
+        {
+          "asset": "assets/duneback-v2.glb.part1",
+          "bytes": 2822019,
+          "sha256": "23acab3331a26c01c5f82d8761fdb3359bff33da263c45fbd52c6be62dfe4f1d"
+        },
+        {
+          "asset": "assets/duneback-v2.glb.part2",
+          "bytes": 2822019,
+          "sha256": "e2275e816642027d549ea73c92d944c0b89bfe3a6e6bfcd775d985fe8ad9aad6"
+        },
+        {
+          "asset": "assets/duneback-v2.glb.part3",
+          "bytes": 2822018,
+          "sha256": "ae870727aa8f34f2e9050f73ed140dcf47d653afa1f92400641e32d3319a531e"
+        }
+      ]
+    },
+    {
+      "id": "floodline-relay",
+      "version": "v1",
+      "name": "Floodline Relay",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": "assets/floodline-relay-v1.glb",
+      "sha256": "1e53d5bf2b1ae5d9b64522a6620313629ff668bda326bfea0e882bba85446e48",
+      "bytes": 2614136,
+      "triangles": 35336,
+      "meshes": 26,
+      "textures": 3,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "fourport",
+      "version": "v1",
+      "name": "Fourport · Game",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": "assets/fourport-v1.glb",
+      "sha256": "8a5b7ebe5ef1d711c6fd1a0c6e431801bcb4144f648679d631b4a2748d368f99",
+      "bytes": 2200604,
+      "triangles": 23574,
+      "meshes": 28,
+      "textures": 3,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "fourport",
+      "version": "v2",
+      "name": "Fourport · Display",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": "assets/fourport-v2.glb",
+      "sha256": "cbe8fb70c4357185dd779984767d5840cc1f81722eab7d7ad0f3ea23ad871200",
+      "bytes": 3673640,
+      "triangles": 45920,
+      "meshes": 38,
+      "textures": 3,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "giltwing-pavilion",
+      "version": "v1",
+      "name": "Giltwing Pavilion",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": "assets/giltwing-pavilion-v1.glb",
+      "sha256": "4ca71574a09539f5364a11eb96fb9bca49c58915df6392a3e91e95d91f41bffc",
+      "bytes": 2108472,
+      "triangles": 47860,
+      "meshes": 10,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "gun-hazard-walker",
+      "version": "v1",
+      "name": "Gun Hazard Walker",
+      "type": "humanoid",
+      "family": "Gun Hazard Walker",
+      "collection": "Brick Mechs",
+      "asset": "assets/gun-hazard-walker-v1.glb",
+      "sha256": "4c7fff7f83a16d77893744c41e5e070374de15a236b666de3807e6f5a3f3deb7",
+      "bytes": 4558816,
+      "triangles": 60493,
+      "meshes": 1,
+      "textures": 0,
+      "rig": "skinned",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "heron",
+      "version": "v1",
+      "name": "Heron · Game",
+      "type": "humanoid",
+      "family": "Heron",
+      "collection": "Brick Mechs",
+      "asset": "assets/heron-v1.glb",
+      "sha256": "9208a0557a9d771d68d0d1422cb73497c5a4feb97f3a2ae3941b3161d6b393a7",
+      "bytes": 2317952,
+      "triangles": 16748,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Field pose"
+        },
+        {
+          "name": "Paired pose"
+        },
+        {
+          "name": "Survey"
+        },
+        {
+          "name": "Weight shift"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "heron",
+      "version": "v2",
+      "name": "Heron · Detailed",
+      "type": "humanoid",
+      "family": "Heron",
+      "collection": "Brick Mechs",
+      "asset": null,
+      "sha256": "a54506aa5dc0947f630fbacb174895b694c875ada57e2a54b258672496ba0c48",
+      "bytes": 6821024,
+      "triangles": 46314,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Field pose"
+        },
+        {
+          "name": "Paired pose"
+        },
+        {
+          "name": "Survey"
+        },
+        {
+          "name": "Weight shift"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "Heron.glb",
+      "parts": [
+        {
+          "asset": "assets/heron-v2.glb.part1",
+          "bytes": 2273675,
+          "sha256": "29d10a3f84bc35eba92139419d4e8953fadff6a44931f370339869d103f3bec1"
+        },
+        {
+          "asset": "assets/heron-v2.glb.part2",
+          "bytes": 2273675,
+          "sha256": "5efe42ed9ddf796bc761aebbe0fba334665d5bc9b15e067f8cd3b8e82282d603"
+        },
+        {
+          "asset": "assets/heron-v2.glb.part3",
+          "bytes": 2273674,
+          "sha256": "34c41324214a0f2dd12d90adcd234012b29babe74e5bc11915edaf8459248861"
+        }
+      ]
+    },
+    {
+      "id": "hinge-study",
+      "version": "v1",
+      "name": "Hinge Study · Game",
+      "type": "other",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/hinge-study-v1.glb",
+      "sha256": "ae4e1ace345eb319048cea300b13e92834f8dadb7fc81e6102f5805f490dd18c",
+      "bytes": 99308,
+      "triangles": 1972,
+      "meshes": 3,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "hinge-study",
+      "version": "v2",
+      "name": "Hinge Study · Detailed",
+      "type": "other",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/hinge-study-v2.glb",
+      "sha256": "6ceba0dcd48a4942edaf6b0fd7f22b08739b71bfc655211eb99b91ac774a229f",
+      "bytes": 199528,
+      "triangles": 4112,
+      "meshes": 3,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ivory-scarlet",
+      "version": "v1",
+      "name": "Ivory Scarlet",
+      "type": "humanoid",
+      "family": "Ivory Scarlet",
+      "collection": "Brick Mechs",
+      "asset": "assets/ivory-scarlet-v1.glb",
+      "sha256": "272b78b93939ebcdcbb346de1a54c51d10389480daec5ca9941df688a4c03711",
+      "bytes": 3364296,
+      "triangles": 36836,
+      "meshes": 1,
+      "textures": 0,
+      "rig": "skinned",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "layered-grove",
+      "version": "v1",
+      "name": "Layered Grove · Game",
+      "type": "environment",
+      "family": "Brick Trees",
+      "collection": "Brick Trees",
+      "asset": "assets/layered-grove-v1.glb",
+      "sha256": "bc9e4ee08ad5f87a0fe64127d969039704055f28e61bb54bc99cf57161a32e63",
+      "bytes": 2381428,
+      "triangles": 39012,
+      "meshes": 4,
+      "textures": 1,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "layered-grove",
+      "version": "v2",
+      "name": "Layered Grove · Detailed",
+      "type": "environment",
+      "family": "Brick Trees",
+      "collection": "Brick Trees",
+      "asset": null,
+      "sha256": "aac2bc57ec8a33b8f16e06ae87a20050efec9da2e9448f9450c0d47d74cd1fe3",
+      "bytes": 6106192,
+      "triangles": 117264,
+      "meshes": 65,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "Layered-Grove.glb",
+      "parts": [
+        {
+          "asset": "assets/layered-grove-v2.glb.part1",
+          "bytes": 2035398,
+          "sha256": "f74aa4b0e5cccbd681bf74fb5a0cbea3beda51286f85b72e9e77cbc80f5e4d7d"
+        },
+        {
+          "asset": "assets/layered-grove-v2.glb.part2",
+          "bytes": 2035398,
+          "sha256": "8b521101d1f91e776b3bbf21b1c057b55c153acc6f54962e6ea6848b54915dcc"
+        },
+        {
+          "asset": "assets/layered-grove-v2.glb.part3",
+          "bytes": 2035396,
+          "sha256": "38ceae4fb9c44ef7e457043267d5fd84cc94248773bd907438ffec4db85191fa"
+        }
+      ]
+    },
+    {
+      "id": "lime-slipwall",
+      "version": "v1",
+      "name": "Lime Slipwall · Game",
+      "type": "other",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/lime-slipwall-v1.glb",
+      "sha256": "2dbb2391911a23b9bdaaca1d5ff76dd91bb7a7c91c8400550824b45f694af119",
+      "bytes": 68288,
+      "triangles": 1408,
+      "meshes": 2,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "lime-slipwall",
+      "version": "v2",
+      "name": "Lime Slipwall · Detailed",
+      "type": "other",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/lime-slipwall-v2.glb",
+      "sha256": "3c3ae74a0930e7a94c1dd7f5c27d4d09cc7a9a2336c4fbfc1b8df9cc6fd2cf72",
+      "bytes": 130368,
+      "triangles": 2772,
+      "meshes": 2,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "nitro-hare",
+      "version": "v1",
+      "name": "Nitro Hare · Game",
+      "type": "humanoid",
+      "family": "Nitro Hare",
+      "collection": "Brick Mechs",
+      "asset": "assets/nitro-hare-v1.glb",
+      "sha256": "d76623ef061dcd1510054c19e3e64828355479dbcbc482591ef298b93878061d",
+      "bytes": 2429392,
+      "triangles": 15642,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Ready"
+        },
+        {
+          "name": "Airborne"
+        },
+        {
+          "name": "Ear scan"
+        },
+        {
+          "name": "Spring bound"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "nitro-hare",
+      "version": "v2",
+      "name": "Nitro Hare · Detailed",
+      "type": "humanoid",
+      "family": "Nitro Hare",
+      "collection": "Brick Mechs",
+      "asset": null,
+      "sha256": "52c3fb60ee51ee791c072d118e105807ff00615179d126bc32af8266364336d2",
+      "bytes": 6710300,
+      "triangles": 42452,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Ready"
+        },
+        {
+          "name": "Airborne"
+        },
+        {
+          "name": "Ear scan"
+        },
+        {
+          "name": "Spring bound"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "Nitro-Hare.glb",
+      "parts": [
+        {
+          "asset": "assets/nitro-hare-v2.glb.part1",
+          "bytes": 2236767,
+          "sha256": "bdc39a08d75a1b8608195676c6791ba8ecfd172d0ee8844f849c0f23cac0742f"
+        },
+        {
+          "asset": "assets/nitro-hare-v2.glb.part2",
+          "bytes": 2236767,
+          "sha256": "123a408225c56b44fe5b27ebafcb866e6b595e70ef9a5077cf6083b23b88524c"
+        },
+        {
+          "asset": "assets/nitro-hare-v2.glb.part3",
+          "bytes": 2236766,
+          "sha256": "ba7557f24a36b3f6377fd788dd210c7c430c29f080e1b4b488aba066eba20e75"
+        }
+      ]
+    },
+    {
+      "id": "orange-niche",
+      "version": "v1",
+      "name": "Orange Niche · Game",
+      "type": "other",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/orange-niche-v1.glb",
+      "sha256": "a33d432057833c983195a14d2a6365a22fbcba74666822e562339941bd013f15",
+      "bytes": 45924,
+      "triangles": 906,
+      "meshes": 3,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "orange-niche",
+      "version": "v2",
+      "name": "Orange Niche · Detailed",
+      "type": "other",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/orange-niche-v2.glb",
+      "sha256": "0d67c61e7ca63e084547215a56ffcaad6c184211620749d17d8c8f0c40f77553",
+      "bytes": 82128,
+      "triangles": 1760,
+      "meshes": 3,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "parrot-canopy",
+      "version": "v1",
+      "name": "Parrot Canopy · Game",
+      "type": "environment",
+      "family": "Brick Trees",
+      "collection": "Brick Trees",
+      "asset": "assets/parrot-canopy-v1.glb",
+      "sha256": "754bf6bf0a621426c2374d62c7761d96466c8bb32b46c3df2b8f5efd36de98e9",
+      "bytes": 1852792,
+      "triangles": 31930,
+      "meshes": 5,
+      "textures": 1,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "parrot-canopy",
+      "version": "v2",
+      "name": "Parrot Canopy · Detailed",
+      "type": "environment",
+      "family": "Brick Trees",
+      "collection": "Brick Trees",
+      "asset": "assets/parrot-canopy-v2.glb",
+      "sha256": "f7b5d87e9e77e26a78a63fef7fa8c6d38d086eab49bf88d9b519c0b1fb8cf66e",
+      "bytes": 3969356,
+      "triangles": 89848,
+      "meshes": 68,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "pirates-paradise",
+      "version": "v1",
+      "name": "Pirates Paradise · Game",
+      "type": "environment",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/pirates-paradise-v1.glb",
+      "sha256": "3e28dc0ca86698d22903284930cd30ae1123291b19dbb8c2b5e2a7e66e4a361d",
+      "bytes": 488436,
+      "triangles": 9140,
+      "meshes": 6,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "pirates-paradise",
+      "version": "v2",
+      "name": "Pirates Paradise · Detailed",
+      "type": "environment",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/pirates-paradise-v2.glb",
+      "sha256": "c837bb9b3a9a7855aebda372f2dae449b4abe693c46317311d16918170c7087b",
+      "bytes": 1006244,
+      "triangles": 18472,
+      "meshes": 6,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "quayline-exchange",
+      "version": "v1",
+      "name": "Quayline Exchange",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": "assets/quayline-exchange-v1.glb",
+      "sha256": "ea35c961209fefe9bc22399e6c0892845de7e695c7a7af85bd755262cbc0a99d",
+      "bytes": 2855604,
+      "triangles": 58400,
+      "meshes": 19,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "redcrest",
+      "version": "v1",
+      "name": "Redcrest · Game",
+      "type": "humanoid",
+      "family": "Redcrest",
+      "collection": "Brick Mechs",
+      "asset": "assets/redcrest-v1.glb",
+      "sha256": "b1954ed55423f50c239c98372d3580cd99ee8c7eba0937f7df236b7e79e1d2e7",
+      "bytes": 2096440,
+      "triangles": 11808,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "High guard"
+        },
+        {
+          "name": "Cross guard"
+        },
+        {
+          "name": "Low sweep"
+        },
+        {
+          "name": "Guard idle"
+        },
+        {
+          "name": "Sword sweep"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "redcrest",
+      "version": "v2",
+      "name": "Redcrest · Detailed",
+      "type": "humanoid",
+      "family": "Redcrest",
+      "collection": "Brick Mechs",
+      "asset": "assets/redcrest-v2.glb",
+      "sha256": "0b4520787c01ada0f238c6be562aa3b94250ad3b74e4c8e45984458b139ded81",
+      "bytes": 5721860,
+      "triangles": 33574,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "High guard"
+        },
+        {
+          "name": "Cross guard"
+        },
+        {
+          "name": "Low sweep"
+        },
+        {
+          "name": "Guard idle"
+        },
+        {
+          "name": "Sword sweep"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "relay-hound",
+      "version": "v1",
+      "name": "Relay Hound · Game",
+      "type": "creature",
+      "family": "Relay Hound",
+      "collection": "Brick Mechs",
+      "asset": "assets/relay-hound-v1.glb",
+      "sha256": "f63544e705121bed12ddc7e4ce75789d6561766077f779068fd17b38ceea213d",
+      "bytes": 1959240,
+      "triangles": 11992,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Diagonal trot"
+        },
+        {
+          "name": "Scent check"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "relay-hound",
+      "version": "v2",
+      "name": "Relay Hound · Detailed",
+      "type": "creature",
+      "family": "Relay Hound",
+      "collection": "Brick Mechs",
+      "asset": "assets/relay-hound-v2.glb",
+      "sha256": "cee9e736a8266c9429f04b41344c97f64fa1ffe75acb6f068adb1b7d4b763047",
+      "bytes": 4091588,
+      "triangles": 27568,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Diagonal trot"
+        },
+        {
+          "name": "Scent check"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ribbonstone-canyon",
+      "version": "v1",
+      "name": "Ribbonstone Canyon · Game",
+      "type": "environment",
+      "family": "Environment Studies",
+      "collection": "Environment Studies",
+      "asset": "assets/ribbonstone-canyon-v1.glb",
+      "sha256": "c071e63cfc5ff017cb1b84fab0b679708c116e984bcb3cdabf8f6682ab32210c",
+      "bytes": 2352576,
+      "triangles": 46714,
+      "meshes": 23,
+      "textures": 4,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ribbonstone-canyon",
+      "version": "v2",
+      "name": "Ribbonstone Canyon · Display",
+      "type": "environment",
+      "family": "Environment Studies",
+      "collection": "Environment Studies",
+      "asset": "assets/ribbonstone-canyon-v2.glb",
+      "sha256": "2dcf4bbf1e1b8f3d9dada11a6af6a992c151b7030f0d184dfbd997c25c2c21ab",
+      "bytes": 2995612,
+      "triangles": 64625,
+      "meshes": 33,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "shield-oak",
+      "version": "v1",
+      "name": "Shield Oak · Game",
+      "type": "environment",
+      "family": "Brick Trees",
+      "collection": "Brick Trees",
+      "asset": "assets/shield-oak-v1.glb",
+      "sha256": "dc909be1e4ee37d13431abbe5066d7ed4b29fa639acaf79e8671a0f6c9696a48",
+      "bytes": 531984,
+      "triangles": 7938,
+      "meshes": 4,
+      "textures": 1,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "shield-oak",
+      "version": "v2",
+      "name": "Shield Oak · Detailed",
+      "type": "environment",
+      "family": "Brick Trees",
+      "collection": "Brick Trees",
+      "asset": "assets/shield-oak-v2.glb",
+      "sha256": "948b337840f57d8d7cb1b9a3c79e60936439291c5bd2c0622009aed03ee6ced4",
+      "bytes": 984412,
+      "triangles": 17500,
+      "meshes": 14,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "splitcrown-court",
+      "version": "v1",
+      "name": "Splitcrown Court",
+      "type": "environment",
+      "family": "Brick Buildings",
+      "collection": "Brick Buildings",
+      "asset": "assets/splitcrown-court-v1.glb",
+      "sha256": "884468d79076b58e221225e140fdac2eeb6f92960ef8594f79e8cdfbbb983783",
+      "bytes": 738680,
+      "triangles": 12664,
+      "meshes": 21,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "sundial",
+      "version": "v1",
+      "name": "Sundial · Game",
+      "type": "humanoid",
+      "family": "Sundial",
+      "collection": "Brick Mechs",
+      "asset": "assets/sundial-v1.glb",
+      "sha256": "1b0b53ebd1eac6596651e461bab1e7078d1fe0579a0bfa67632921dfdea9514d",
+      "bytes": 2297948,
+      "triangles": 17328,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Field pose"
+        },
+        {
+          "name": "Paired pose"
+        },
+        {
+          "name": "Survey"
+        },
+        {
+          "name": "Weight shift"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "sundial",
+      "version": "v2",
+      "name": "Sundial · Detailed",
+      "type": "humanoid",
+      "family": "Sundial",
+      "collection": "Brick Mechs",
+      "asset": null,
+      "sha256": "0e8bed975152fd39b5de3f5aee483ca7ac0419a8047127d3e3fb47f6fdb9c58e",
+      "bytes": 6938108,
+      "triangles": 48604,
+      "meshes": 1,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Field pose"
+        },
+        {
+          "name": "Paired pose"
+        },
+        {
+          "name": "Survey"
+        },
+        {
+          "name": "Weight shift"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "Sundial.glb",
+      "parts": [
+        {
+          "asset": "assets/sundial-v2.glb.part1",
+          "bytes": 2312703,
+          "sha256": "0732875f1dfe8cffe0272589c1ec88ca24cbcc06854675cab7ded88bdd7f2a4e"
+        },
+        {
+          "asset": "assets/sundial-v2.glb.part2",
+          "bytes": 2312703,
+          "sha256": "1d1171d3794f3e720295911671ee9fc1f25b4a3a322fcf668c76d8158746b002"
+        },
+        {
+          "asset": "assets/sundial-v2.glb.part3",
+          "bytes": 2312702,
+          "sha256": "a0d5c985ae441ded3fbf41d5ce6ebfe4337a55a1c76eef5bf4bafdcc584f53e1"
+        }
+      ]
+    },
+    {
+      "id": "tile-workshop",
+      "version": "v1",
+      "name": "Tile Workshop · Game",
+      "type": "environment",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/tile-workshop-v1.glb",
+      "sha256": "2c66ebc4cb76f687d11d95739e9668190b40f730e149f6b2cdaaaf5a182df75a",
+      "bytes": 1575284,
+      "triangles": 25024,
+      "meshes": 9,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "tile-workshop",
+      "version": "v2",
+      "name": "Tile Workshop · Detailed",
+      "type": "environment",
+      "family": "Brick Environments & Art Objects",
+      "collection": "Brick Environments & Art Objects",
+      "asset": "assets/tile-workshop-v2.glb",
+      "sha256": "1f239c8c0469306860a3d7971a4f90c80d923282fd1385e092801a1ade0ef53c",
+      "bytes": 3254328,
+      "triangles": 52016,
+      "meshes": 9,
+      "textures": 0,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "warden-blue-crest",
+      "version": "v1",
+      "name": "Blue Crest",
+      "type": "humanoid",
+      "family": "Blue Crest",
+      "collection": "Brick Mechs",
+      "asset": "assets/warden-blue-crest-v1.glb",
+      "sha256": "c4b68fd31f16cd41bc17631bc4a69f4933a0206d0ae46f4e4c4fc7f5a4dac225",
+      "bytes": 1763956,
+      "triangles": 33864,
+      "meshes": 1,
+      "textures": 0,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle_Loop"
+        },
+        {
+          "name": "Walk_Loop"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "warden-olive-shield",
+      "version": "v1",
+      "name": "Olive Shield",
+      "type": "humanoid",
+      "family": "Olive Shield",
+      "collection": "Brick Mechs",
+      "asset": "assets/warden-olive-shield-v1.glb",
+      "sha256": "06fc43d45bb5e1d178d6947d5d58a70cb1bb4b56cdaca5b40c50e02f2c0fc8af",
+      "bytes": 1519916,
+      "triangles": 27564,
+      "meshes": 1,
+      "textures": 0,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle_Loop"
+        },
+        {
+          "name": "Walk_Loop"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "warden-oxide-carrier",
+      "version": "v1",
+      "name": "Oxide Carrier",
+      "type": "humanoid",
+      "family": "Oxide Carrier",
+      "collection": "Brick Mechs",
+      "asset": "assets/warden-oxide-carrier-v1.glb",
+      "sha256": "36e4c29832372a3e0acc27f0e67aa82090e3fa42b42e3bb7c9eac09aaac0574d",
+      "bytes": 4920528,
+      "triangles": 76408,
+      "meshes": 1,
+      "textures": 0,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle_Loop"
+        },
+        {
+          "name": "Walk_Loop"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
       "id": "armory-blasters-blaster-a",
       "version": "v1",
       "name": "Blaster A",
