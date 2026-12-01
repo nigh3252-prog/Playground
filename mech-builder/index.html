@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111d23">
+<title>Mech Builder · Playground</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"../armory/vendor/three.module.min.js","three/addons/":"../armory/vendor/addons/"}}</script>
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+<header>
+  <div><a href="../">PLAYGROUND</a><span aria-hidden="true">/</span><a href="../models/">MODEL BENCH</a>
+    <h1>Mech Builder</h1><p class="subtitle">Mix the original parts. Try them in motion.</p>
+  </div>
+  <button id="copy" type="button">Copy build link</button>
+</header>
+<section id="stage" aria-label="Interactive mech preview">
+  <div class="stage-head"><div class="badge"><i aria-hidden="true"></i><span id="stage-motion">Standing idle</span></div><button id="frame" type="button" disabled>Fit view</button></div>
+  <div id="load" role="status">Loading original model assets and Warden motion…</div>
+  <div id="canvas"></div>
+  <p class="hint">Drag to orbit · Pinch or scroll to zoom</p>
+</section>
+<footer>
+  <section class="action" aria-label="Build controls">
+   <div class="build-line">
+     <div><div class="eyebrow">Selected slot</div><h2 id="slot-label">Hips</h2></div>
+     <div class="motion" role="group" aria-label="Warden motion">
+       <button type="button" data-mode="idle" aria-pressed="true" disabled>Stand</button>
+       <button type="button" data-mode="walk" aria-pressed="false" disabled>Walk</button>
+     </div>
+   </div>
+   <div id="choices" aria-label="Compatible parts"></div>
+  </section>
+  <section class="dock" aria-label="Builder sections">
+   <div class="eyebrow">Build from left to right <span>· swipe for more slots</span></div>
+   <div id="slots"></div>
+  </section>
+</footer>
+</main>
+</body>
+</html>
