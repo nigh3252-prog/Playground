@@ -17,6 +17,8 @@ main { width:min(100% - 2rem, 70rem); margin:auto; }
 .back,.eyebrow,.stage-hint,.stage-label,#model-version { color:var(--muted); }
 .back { text-decoration:none; }
 .back:hover { color:var(--accent); text-decoration:underline; }
+.builder-link { color:var(--accent); white-space:nowrap; text-underline-offset:.2em; }
+@media (max-width:390px) { .masthead { gap:.4rem; font-size:.83rem; } }
 .bench { padding:1rem 0 2rem; }
 .model-bar { display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:.85rem; }
 .eyebrow,.stage-label { margin:0; font-family:ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; font-size:.72rem; }
