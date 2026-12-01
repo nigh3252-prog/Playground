@@ -9025,6 +9025,1384 @@
       "license": "No public reuse license specified."
     },
     {
+      "id": "armadillo-assist",
+      "version": "v1",
+      "name": "Armadillo Assist",
+      "family": "Armadillo",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/armadillo-assist-v1.glb",
+      "sha256": "65506a3e894fccf7e75a359723217b3633f7731ecd3e3bc6059f1cb1cf3dcf8b",
+      "bytes": 4281664,
+      "triangles": 12184,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "armadillo-assist",
+      "version": "v2",
+      "name": "Armadillo Assist · V2",
+      "family": "Armadillo",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/armadillo-assist-v2.glb",
+      "sha256": "01eaa6cc3ea5386acf875d11d6dc36e66861c33dc53cc37d78a8941b5c8a901f",
+      "bytes": 4269308,
+      "triangles": 12184,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "armadillo-keeper",
+      "version": "v1",
+      "name": "Armadillo Keeper",
+      "family": "Armadillo",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/armadillo-keeper-v1.glb",
+      "sha256": "d6c644148d681f50fe62e96bfdad86c229637fb6a233d9d6d8dc16223a33d375",
+      "bytes": 4593792,
+      "triangles": 14056,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "armadillo-keeper",
+      "version": "v2",
+      "name": "Armadillo Keeper · V2",
+      "family": "Armadillo",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/armadillo-keeper-v2.glb",
+      "sha256": "569374e5fa753c26e92dccd0889123ee6b0a1dc9af75b1ad4728824ff7c4cb1d",
+      "bytes": 4580380,
+      "triangles": 14056,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "armadillo-offense",
+      "version": "v1",
+      "name": "Armadillo Offense",
+      "family": "Armadillo",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/armadillo-offense-v1.glb",
+      "sha256": "b968eb4d70139b49122eb7a66e369802470fb51199d16b0cbc3943f1570dcb15",
+      "bytes": 4179520,
+      "triangles": 9904,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "armadillo-offense",
+      "version": "v2",
+      "name": "Armadillo Offense · V2",
+      "family": "Armadillo",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/armadillo-offense-v2.glb",
+      "sha256": "718a29160023dc593f9ae402b69f49f426fe1602c0a84696672af36cce2e5e89",
+      "bytes": 4178284,
+      "triangles": 9904,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "blue-drop-assist",
+      "version": "v1",
+      "name": "Blue Drop Assist",
+      "family": "Blue Drop",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/blue-drop-assist-v1.glb",
+      "sha256": "78f03451e96ede19821e2f4c8b1bfc67ba035a0385c9acd0e335db19a9ed63f2",
+      "bytes": 4692892,
+      "triangles": 14988,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "blue-drop-assist",
+      "version": "v2",
+      "name": "Blue Drop Assist · V2",
+      "family": "Blue Drop",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/blue-drop-assist-v2.glb",
+      "sha256": "ee43a60ee13d42afb8d10831ede12106b63a97efc516b391a49710c24996b889",
+      "bytes": 4686484,
+      "triangles": 14988,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "blue-drop-keeper",
+      "version": "v1",
+      "name": "Blue Drop Keeper",
+      "family": "Blue Drop",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/blue-drop-keeper-v1.glb",
+      "sha256": "5acde978b6315a013b7edb183c4218052f2935b0bde359efef6e1dc095ca6edb",
+      "bytes": 5286968,
+      "triangles": 17476,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "blue-drop-keeper",
+      "version": "v2",
+      "name": "Blue Drop Keeper · V2",
+      "family": "Blue Drop",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/blue-drop-keeper-v2.glb",
+      "sha256": "87498d975ffb154ba468179ea711673c428248f741ff0f0cc4eda9a9fb083835",
+      "bytes": 5278056,
+      "triangles": 17476,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "blue-drop-offense",
+      "version": "v1",
+      "name": "Blue Drop Offense",
+      "family": "Blue Drop",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/blue-drop-offense-v1.glb",
+      "sha256": "5e9528627598f471afbdf19cc95853bf3f469d95dd91e95a26192a5186e15462",
+      "bytes": 5039240,
+      "triangles": 17208,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "blue-drop-offense",
+      "version": "v2",
+      "name": "Blue Drop Offense · V2",
+      "family": "Blue Drop",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/blue-drop-offense-v2.glb",
+      "sha256": "b2cc0be700f41a20a8b9fdf538ccec35e6fe76b0ebefc401ea2d7e47704365bc",
+      "bytes": 5016612,
+      "triangles": 17208,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "blue-launcher",
+      "version": "v1",
+      "name": "Blue Launcher",
+      "family": "Blue Launcher",
+      "collection": "Character Atlas Studies",
+      "type": "gear",
+      "asset": "assets/blue-launcher-v1.glb",
+      "sha256": "f90a88102e5389c2c1cab0389f029279839a1d11812b83c6edfb7dbfda9880a9",
+      "bytes": 2741844,
+      "triangles": 8904,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "crimson-combiner",
+      "version": "v1",
+      "name": "Crimson Combiner",
+      "family": "Crimson Combiner",
+      "collection": "Edge Mechs",
+      "type": "humanoid",
+      "asset": "assets/crimson-combiner-v1.glb",
+      "sha256": "bea9e0f1e0bf50a71c29a8ab45f5ce534f3285d8cd5ba207fc4d3aefdf8e287e",
+      "bytes": 2826976,
+      "triangles": 9006,
+      "meshes": 3,
+      "textures": 7,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "crimson-combiner-weapon",
+      "version": "v1",
+      "name": "Crimson Combiner Weapon",
+      "family": "Crimson Combiner",
+      "collection": "Edge Mechs",
+      "type": "gear",
+      "asset": "assets/crimson-combiner-weapon-v1.glb",
+      "sha256": "5c7bfbad56b022cc53239e68c5f4a4082d41fdf6cd3c6460086312e59ac4d223",
+      "bytes": 934072,
+      "triangles": 354,
+      "meshes": 1,
+      "textures": 4,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "green-block-assist",
+      "version": "v1",
+      "name": "Green Block Assist",
+      "family": "Green Block",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/green-block-assist-v1.glb",
+      "sha256": "388d3f85f812355c99aaca31e0cc0680c308522fc7d645ecbd7ff2f5af1adb8b",
+      "bytes": 3444360,
+      "triangles": 16540,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "green-block-assist",
+      "version": "v2",
+      "name": "Green Block Assist · V2",
+      "family": "Green Block",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/green-block-assist-v2.glb",
+      "sha256": "229abb2e3619bf527ee5436b037917bc5d289646666b9cf597e252a1bbd06fa0",
+      "bytes": 3447836,
+      "triangles": 16540,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "green-block-keeper",
+      "version": "v1",
+      "name": "Green Block Keeper",
+      "family": "Green Block",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/green-block-keeper-v1.glb",
+      "sha256": "cef548ed0870e9ae9551ba4fc6c4be168cb05bc2f78342ed67745fbb1dfabde9",
+      "bytes": 3522552,
+      "triangles": 18004,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "green-block-keeper",
+      "version": "v2",
+      "name": "Green Block Keeper · V2",
+      "family": "Green Block",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/green-block-keeper-v2.glb",
+      "sha256": "997d65ffe5eb4d867c6371d62aa5d98617c08d38157b1ac3fb3d0afe1a87d928",
+      "bytes": 3525288,
+      "triangles": 18004,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "green-block-offense",
+      "version": "v1",
+      "name": "Green Block Offense",
+      "family": "Green Block",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/green-block-offense-v1.glb",
+      "sha256": "460f651ab56c31ae9ac8177090c1604c1d2b1da84387732fd5b7a26e0fa5702b",
+      "bytes": 3303340,
+      "triangles": 15004,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "green-block-offense",
+      "version": "v2",
+      "name": "Green Block Offense · V2",
+      "family": "Green Block",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/green-block-offense-v2.glb",
+      "sha256": "fa413328d455fd60d82aeb3937f5ed4cb12332fff520b0623ed453a0092dbf5c",
+      "bytes": 3306448,
+      "triangles": 15004,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "heraldic-knight",
+      "version": "v1",
+      "name": "Heraldic Knight",
+      "family": "Heraldic Knight",
+      "collection": "Character Atlas Studies",
+      "type": "humanoid",
+      "asset": null,
+      "sha256": "7079547fc241ef7297d93ae34cc84fb34437a8237a06fb162b8988cb572e4aa3",
+      "bytes": 6643112,
+      "triangles": 30516,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "skinned",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "heraldic-knight.glb",
+      "parts": [
+        {
+          "asset": "assets/heraldic-knight-v1.glb.part1",
+          "bytes": 2214371,
+          "sha256": "d8d8cda82bb31a6201df9a8cad5b004fa41a1db326febe09869d695462f345f2"
+        },
+        {
+          "asset": "assets/heraldic-knight-v1.glb.part2",
+          "bytes": 2214371,
+          "sha256": "12753ec957593eacaa17c9ab742c1a003d4576b440819ef5bbd2a8a8c7dc2589"
+        },
+        {
+          "asset": "assets/heraldic-knight-v1.glb.part3",
+          "bytes": 2214370,
+          "sha256": "16423b68aaf9451d4bbde68ca320426da66652f8094758486f6a4482eef2d301"
+        }
+      ]
+    },
+    {
+      "id": "kitbash-bellows",
+      "version": "v1",
+      "name": "Bellows",
+      "family": "Bellows",
+      "collection": "Warden Kitbash",
+      "type": "creature",
+      "asset": "assets/kitbash-bellows-v1.glb",
+      "sha256": "9fca32200e22cf8b8b78763bcb60e690a6c1c8c2a4f94a7a72e355f4af8f9e87",
+      "bytes": 609112,
+      "triangles": 6684,
+      "meshes": 93,
+      "textures": 0,
+      "rig": "articulated",
+      "clips": [
+        {
+          "name": "Charge_Jump_Demo"
+        },
+        {
+          "name": "Idle"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "kitbash-brood-loom",
+      "version": "v1",
+      "name": "Brood Loom",
+      "family": "Brood Loom",
+      "collection": "Warden Kitbash",
+      "type": "creature",
+      "asset": "assets/kitbash-brood-loom-v1.glb",
+      "sha256": "baf049375097c4cf24e6273d14f5d2603ae5d04b300d73424eb96f3943411dac",
+      "bytes": 778580,
+      "triangles": 13352,
+      "meshes": 129,
+      "textures": 0,
+      "rig": "articulated",
+      "clips": [
+        {
+          "name": "idle"
+        },
+        {
+          "name": "brood_open"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "kitbash-shutter-wraith",
+      "version": "v1",
+      "name": "Shutter Wraith",
+      "family": "Shutter Wraith",
+      "collection": "Warden Kitbash",
+      "type": "creature",
+      "asset": null,
+      "sha256": "ee950881c7cabb290376235422a8aca54018236f4e6fa90d45bc1d84a683928c",
+      "bytes": 7156284,
+      "triangles": 13785,
+      "meshes": 54,
+      "textures": 4,
+      "rig": "articulated",
+      "clips": [
+        {
+          "name": "idle"
+        },
+        {
+          "name": "attack"
+        },
+        {
+          "name": "expose"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "shutter-wraith.glb",
+      "parts": [
+        {
+          "asset": "assets/kitbash-shutter-wraith-v1.glb.part1",
+          "bytes": 2385428,
+          "sha256": "bcf578846cf40787ce2920dea9ebdde022d04914b0ed2b03bff116dc60e79cc5"
+        },
+        {
+          "asset": "assets/kitbash-shutter-wraith-v1.glb.part2",
+          "bytes": 2385428,
+          "sha256": "46a59d13028b38f86e53d7cae38adc25c5a29111f95af3553118377d5f7062a0"
+        },
+        {
+          "asset": "assets/kitbash-shutter-wraith-v1.glb.part3",
+          "bytes": 2385428,
+          "sha256": "f881b62cb1c271478008027161ad8b8110538de9a7957e1aefdb173349834f57"
+        }
+      ]
+    },
+    {
+      "id": "lintel-ward",
+      "version": "v1",
+      "name": "Lintel Ward",
+      "family": "Lintel Ward",
+      "collection": "Wing Walker City Studies",
+      "type": "environment",
+      "asset": null,
+      "sha256": "91eee45780e3e73686f2a1478b89fb785f918e29ab8df5c43cd080a0aedbac35",
+      "bytes": 6708816,
+      "triangles": 98240,
+      "meshes": 59,
+      "textures": 2,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "lintel-ward.glb",
+      "parts": [
+        {
+          "asset": "assets/lintel-ward-v1.glb.part1",
+          "bytes": 2236272,
+          "sha256": "2408a674f4ec3a81a9c8bbe5282d50c1243b4fbf05d30804be235a4e953d688c"
+        },
+        {
+          "asset": "assets/lintel-ward-v1.glb.part2",
+          "bytes": 2236272,
+          "sha256": "6e07fd6995a83decab8d83d54d5ee949b70cf24e01d1b2b658b5e2e066cb481e"
+        },
+        {
+          "asset": "assets/lintel-ward-v1.glb.part3",
+          "bytes": 2236272,
+          "sha256": "d47ed092cab4f0d5db37df438faa3873dcab010817f30579facce36539518e78"
+        }
+      ]
+    },
+    {
+      "id": "monolith-sentry",
+      "version": "v1",
+      "name": "Monolith Sentry",
+      "family": "Monolith Sentry",
+      "collection": "Foundry Mechs",
+      "type": "humanoid",
+      "asset": "assets/monolith-sentry-v1.glb",
+      "sha256": "a1656e6a6fb8834ba0d7b9cb135f4bd822bdc189c4b1f5cc8e9fbb97d1ef46ce",
+      "bytes": 3867952,
+      "triangles": 20820,
+      "meshes": 6,
+      "textures": 7,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "monolith-sentry-drone",
+      "version": "v1",
+      "name": "Monolith Sentry Drone",
+      "family": "Monolith Sentry",
+      "collection": "Foundry Mechs",
+      "type": "creature",
+      "asset": "assets/monolith-sentry-drone-v1.glb",
+      "sha256": "2381621f1a52916dfaab587136cef43bdbbc26cf3e75f01c53b36a4158ebff48",
+      "bytes": 3070748,
+      "triangles": 4396,
+      "meshes": 2,
+      "textures": 7,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "monolith-sentry-weapon",
+      "version": "v1",
+      "name": "Monolith Sentry Weapon",
+      "family": "Monolith Sentry",
+      "collection": "Foundry Mechs",
+      "type": "gear",
+      "asset": "assets/monolith-sentry-weapon-v1.glb",
+      "sha256": "14f8f94166c354f66cc3bac2cc083a98a2ba43936de4b9d6d002d01d682ccbba",
+      "bytes": 3099108,
+      "triangles": 4460,
+      "meshes": 2,
+      "textures": 7,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "olive-sentinel",
+      "version": "v1",
+      "name": "Olive Sentinel",
+      "family": "Olive Sentinel",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/olive-sentinel-v1.glb",
+      "sha256": "116516d7b2987afddef62365bac10f34297f06252af347b4384422f41b1b8a7f",
+      "bytes": 4463580,
+      "triangles": 14172,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "olive-sentinel",
+      "version": "v2",
+      "name": "Olive Sentinel · V2",
+      "family": "Olive Sentinel",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/olive-sentinel-v2.glb",
+      "sha256": "7a4dbbfbd301e2713d41d13198fc11283f927316fbda1f966cd90b9ca0b413b1",
+      "bytes": 4452436,
+      "triangles": 14172,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-blue-mech",
+      "version": "v1",
+      "name": "Blue Mech",
+      "family": "Blue Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-blue-mech-v1.glb",
+      "sha256": "5c2a3cc77075ff2112a098b735eb70e1d2d2ae6191e71e1b0dc291e78a33cd84",
+      "bytes": 4375508,
+      "triangles": 29436,
+      "meshes": 4,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-blue-mech",
+      "version": "v1a",
+      "name": "Blue Mech · Mobile",
+      "family": "Blue Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-blue-mech-v1a.glb",
+      "sha256": "6bc98c36dc05a081e1e5c63a6c02a0bb0d82fce7eefb20963ff47da25d577557",
+      "bytes": 3603508,
+      "triangles": 15305,
+      "meshes": 4,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-blue-mech",
+      "version": "v3",
+      "name": "Blue Mech · Study",
+      "family": "Blue Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": null,
+      "sha256": "24649f701a17b3c549200581fca881e2a12637b15cf58626914ea37924120cf3",
+      "bytes": 8004280,
+      "triangles": 95584,
+      "meshes": 4,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Neutral"
+        },
+        {
+          "name": "Idle"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "blue-mech-study.glb",
+      "parts": [
+        {
+          "asset": "assets/painted-blue-mech-v3.glb.part1",
+          "bytes": 2668094,
+          "sha256": "b198366e067361d9064700092738a1cabca39fcc42238729072c21e1b0099de5"
+        },
+        {
+          "asset": "assets/painted-blue-mech-v3.glb.part2",
+          "bytes": 2668094,
+          "sha256": "e0af3db197ce63ccf9843373ca96f9ce28eea2fe2401b53d3368008c95a19d97"
+        },
+        {
+          "asset": "assets/painted-blue-mech-v3.glb.part3",
+          "bytes": 2668092,
+          "sha256": "44e9122f45b1ceb71a3421c81d12152515bcf14a7e58d9eca9189d4ca6c1f524"
+        }
+      ]
+    },
+    {
+      "id": "painted-blue-mech",
+      "version": "v3a",
+      "name": "Blue Mech · Study Reduced",
+      "family": "Blue Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-blue-mech-v3a.glb",
+      "sha256": "7fba4cc85a8e5acbb687d4812a262587de6b9940870425af64f3b3834c0cdf0e",
+      "bytes": 5598604,
+      "triangles": 45876,
+      "meshes": 4,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Neutral"
+        },
+        {
+          "name": "Idle"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-blue-mech",
+      "version": "v4",
+      "name": "Blue Mech · Unwrapped",
+      "family": "Blue Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": null,
+      "sha256": "15d0b1c4e2536a82fb3eaf5b88291c29d0b0676cf0f9254108ffc4af15077ab0",
+      "bytes": 6994692,
+      "triangles": 93424,
+      "meshes": 4,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Neutral"
+        },
+        {
+          "name": "Idle"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "blue-mech-unwrapped.glb",
+      "parts": [
+        {
+          "asset": "assets/painted-blue-mech-v4.glb.part1",
+          "bytes": 2331564,
+          "sha256": "0375b114501948182060231d0e854203c2b571284e44e579e38d78523ff107dd"
+        },
+        {
+          "asset": "assets/painted-blue-mech-v4.glb.part2",
+          "bytes": 2331564,
+          "sha256": "0aceed4169e0fb81c38ff4d4a920aeb546c59446f6e2d7165d4cd5c706b63ed2"
+        },
+        {
+          "asset": "assets/painted-blue-mech-v4.glb.part3",
+          "bytes": 2331564,
+          "sha256": "3b1e702ff0032b8135004740d7b44379e8f9f974cae062b5c8d9909ac5223a0f"
+        }
+      ]
+    },
+    {
+      "id": "painted-blue-mech",
+      "version": "v4a",
+      "name": "Blue Mech · Unwrapped Reduced",
+      "family": "Blue Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-blue-mech-v4a.glb",
+      "sha256": "35a7af7cec7048b8b6ee4fed9fb2d00f5fdb761b9fc21dde247d61cb923f264c",
+      "bytes": 4491136,
+      "triangles": 44840,
+      "meshes": 4,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Neutral"
+        },
+        {
+          "name": "Idle"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-green-mech",
+      "version": "v1",
+      "name": "Green Mech",
+      "family": "Green Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-green-mech-v1.glb",
+      "sha256": "58881f3cca4d64a61d5fad8d3275a20ccb048d80602ddc66688319f764e86bd8",
+      "bytes": 5430200,
+      "triangles": 33536,
+      "meshes": 6,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-green-mech",
+      "version": "v1a",
+      "name": "Green Mech · Mobile",
+      "family": "Green Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-green-mech-v1a.glb",
+      "sha256": "ae179d0c6772aa85a22e1dccbb582db9dbc198c8316c5adbf185cc17d652a372",
+      "bytes": 4548172,
+      "triangles": 17459,
+      "meshes": 6,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-green-mech",
+      "version": "v2",
+      "name": "Green Mech · V2",
+      "family": "Green Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-green-mech-v2.glb",
+      "sha256": "20c38344ca02726fc82dbe531ebdf137038b226634b8c8e56bdd8d7ee93b45f4",
+      "bytes": 5995404,
+      "triangles": 40456,
+      "meshes": 6,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-green-mech",
+      "version": "v2a",
+      "name": "Green Mech · V2 Mobile",
+      "family": "Green Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-green-mech-v2a.glb",
+      "sha256": "eccbe85133d51873df2e1f5f0f055fdeb91459d06d3d64accd7aa72943b8b670",
+      "bytes": 4930308,
+      "triangles": 21056,
+      "meshes": 6,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-green-mech",
+      "version": "v4",
+      "name": "Green Mech · Unwrapped",
+      "family": "Green Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-green-mech-v4.glb",
+      "sha256": "03d473fedbfb11ac24541bdb47083bea57b2f65e258f3e4cdab79f1df4072112",
+      "bytes": 4378000,
+      "triangles": 40456,
+      "meshes": 5,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-green-mech",
+      "version": "v4a",
+      "name": "Green Mech · Unwrapped Reduced",
+      "family": "Green Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-green-mech-v4a.glb",
+      "sha256": "d47d2e459019b1879b0fae41e43dc3c55012e58be3ffeb761c243e3fd1e4b81a",
+      "bytes": 3145952,
+      "triangles": 19440,
+      "meshes": 5,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-white-mech",
+      "version": "v1",
+      "name": "White Mech",
+      "family": "White Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-white-mech-v1.glb",
+      "sha256": "75b1ba6d4ed699934040b55619f85b279cd135b26e11902c051d7593a8cfe1af",
+      "bytes": 4435916,
+      "triangles": 24904,
+      "meshes": 5,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-white-mech",
+      "version": "v1a",
+      "name": "White Mech · Mobile",
+      "family": "White Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-white-mech-v1a.glb",
+      "sha256": "d8f4097c78d7d9e6a9089d3c386b9fc576fc125878141d344c93eb64cc756d6b",
+      "bytes": 3827636,
+      "triangles": 12946,
+      "meshes": 5,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-white-mech",
+      "version": "v4",
+      "name": "White Mech · Unwrapped",
+      "family": "White Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-white-mech-v4.glb",
+      "sha256": "74719302f230a43be18e60bd0f2cb9228756cd72f0c072116f8f8f5819318f87",
+      "bytes": 3334300,
+      "triangles": 24904,
+      "meshes": 5,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "painted-white-mech",
+      "version": "v4a",
+      "name": "White Mech · Unwrapped Reduced",
+      "family": "White Mech",
+      "collection": "Painted Mech Studies",
+      "type": "humanoid",
+      "asset": "assets/painted-white-mech-v4a.glb",
+      "sha256": "5dded939d4531862032b774898f4cb037f0191f3e4b548d33a5bf590e6c8f5b3",
+      "bytes": 2694000,
+      "triangles": 12999,
+      "meshes": 5,
+      "textures": 3,
+      "rig": "skinned",
+      "clips": [
+        {
+          "name": "Idle"
+        },
+        {
+          "name": "Walk"
+        },
+        {
+          "name": "Aim"
+        }
+      ],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "relay-wheelrunner",
+      "version": "v1",
+      "name": "Relay Wheelrunner",
+      "family": "Relay Wheelrunner",
+      "collection": "Edge Mechs",
+      "type": "humanoid",
+      "asset": "assets/relay-wheelrunner-v1.glb",
+      "sha256": "65b8f3e8604c088d6e98ad3a7867ea28d8647609d97300c06eeb3ccdbd3430ed",
+      "bytes": 3204464,
+      "triangles": 11176,
+      "meshes": 3,
+      "textures": 7,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "relay-wheelrunner-weapon",
+      "version": "v1",
+      "name": "Relay Wheelrunner Weapon",
+      "family": "Relay Wheelrunner",
+      "collection": "Edge Mechs",
+      "type": "gear",
+      "asset": "assets/relay-wheelrunner-weapon-v1.glb",
+      "sha256": "b66a4a91fc32b66b2f3f09aa19891d06a166d9f118adb66792bb186e066a56b0",
+      "bytes": 1204340,
+      "triangles": 904,
+      "meshes": 1,
+      "textures": 4,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ribbon-assist",
+      "version": "v1",
+      "name": "Ribbon Assist",
+      "family": "Ribbon",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/ribbon-assist-v1.glb",
+      "sha256": "aa2a5f8b648eeb078d3e9157f88b1d9df2b70762cc6ae38737785131928bb21d",
+      "bytes": 4905412,
+      "triangles": 16586,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ribbon-assist",
+      "version": "v2",
+      "name": "Ribbon Assist · V2",
+      "family": "Ribbon",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/ribbon-assist-v2.glb",
+      "sha256": "6c286d320a8ae50195ce07e9859e0ff86156ecbfc649967f87659acc5845492f",
+      "bytes": 4923960,
+      "triangles": 16586,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ribbon-keeper",
+      "version": "v1",
+      "name": "Ribbon Keeper",
+      "family": "Ribbon",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/ribbon-keeper-v1.glb",
+      "sha256": "74f90fdabfa425c38571ce5204b566555acfc84f0f8d14664558ec6942985b2e",
+      "bytes": 5053200,
+      "triangles": 16414,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ribbon-keeper",
+      "version": "v2",
+      "name": "Ribbon Keeper · V2",
+      "family": "Ribbon",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/ribbon-keeper-v2.glb",
+      "sha256": "3a937ab711d653c789e41ddfdb76f14010d2f13bd4c1b19a7be2deb35236e484",
+      "bytes": 5213280,
+      "triangles": 16414,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ribbon-offense",
+      "version": "v1",
+      "name": "Ribbon Offense",
+      "family": "Ribbon",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/ribbon-offense-v1.glb",
+      "sha256": "1c42ac4081d6e317b3839b8c1a0326f7fc99754a409f42da89e455fcaa8f146e",
+      "bytes": 4661516,
+      "triangles": 14338,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "ribbon-offense",
+      "version": "v2",
+      "name": "Ribbon Offense · V2",
+      "family": "Ribbon",
+      "collection": "Triangle Mechs",
+      "type": "humanoid",
+      "asset": "assets/ribbon-offense-v2.glb",
+      "sha256": "a7433504def89e039091fb12f4748e39055c6da76b9489ca4f1fe1916fa20024",
+      "bytes": 4769468,
+      "triangles": 14338,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "sunburst-kitbash",
+      "version": "v1",
+      "name": "Sunburst Kitbash",
+      "family": "Sunburst Kitbash",
+      "collection": "Foundry Mechs",
+      "type": "humanoid",
+      "asset": "assets/sunburst-kitbash-v1.glb",
+      "sha256": "f9e8aa6cc3cf69d28bba15c98848a2202a12a97932cc423b8804526402d14943",
+      "bytes": 4713048,
+      "triangles": 22244,
+      "meshes": 5,
+      "textures": 10,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "sunburst-kitbash-weapon",
+      "version": "v1",
+      "name": "Sunburst Kitbash Weapon",
+      "family": "Sunburst Kitbash",
+      "collection": "Foundry Mechs",
+      "type": "gear",
+      "asset": "assets/sunburst-kitbash-weapon-v1.glb",
+      "sha256": "6f5ea582cffb8cda8b1a37c791d3026c051b0cbafddd1aec1a321ab39bf8fd3f",
+      "bytes": 3901192,
+      "triangles": 4056,
+      "meshes": 3,
+      "textures": 10,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "warthog-assault",
+      "version": "v1",
+      "name": "Warthog Assault",
+      "family": "Warthog Assault",
+      "collection": "Foundry Mechs",
+      "type": "humanoid",
+      "asset": "assets/warthog-assault-v1.glb",
+      "sha256": "d15d18ac7abc20bef8ae5693abef8392d1c016700582037087565e0c2fcbb0d9",
+      "bytes": 3245240,
+      "triangles": 21876,
+      "meshes": 5,
+      "textures": 8,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "warthog-assault-weapon",
+      "version": "v1",
+      "name": "Warthog Assault Weapon",
+      "family": "Warthog Assault",
+      "collection": "Foundry Mechs",
+      "type": "gear",
+      "asset": "assets/warthog-assault-weapon-v1.glb",
+      "sha256": "df1ce199984d8bf20e2f05edf692c9b81cade61c7d699785ba0ac44f0feb8d54",
+      "bytes": 2386692,
+      "triangles": 3552,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
+      "id": "wheel-legs",
+      "version": "v1",
+      "name": "Wheel Legs",
+      "family": "Wheel Legs",
+      "collection": "Character Atlas Studies",
+      "type": "gear",
+      "asset": null,
+      "sha256": "4d555328270d61f7b8fbdfe87f547de0c063d17d925416ed76d0e0251177746c",
+      "bytes": 7604276,
+      "triangles": 50492,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "skinned",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified.",
+      "originalFile": "wheel-legs.glb",
+      "parts": [
+        {
+          "asset": "assets/wheel-legs-v1.glb.part1",
+          "bytes": 2534759,
+          "sha256": "5cf5c693b61f0e9f79b2e016bb32ccb1c9dfbafe0498b3f0c3b9e7ce99ef0216"
+        },
+        {
+          "asset": "assets/wheel-legs-v1.glb.part2",
+          "bytes": 2534759,
+          "sha256": "e5f3b47defe11c3aeae448fc47eb96094907f458ca873704a9b0c74b9ec9c303"
+        },
+        {
+          "asset": "assets/wheel-legs-v1.glb.part3",
+          "bytes": 2534758,
+          "sha256": "c19a8916d1836951ba6a6143bb2f73576ebca62ac93d135ac6ef53775d347b21"
+        }
+      ]
+    },
+    {
+      "id": "yellow-drum",
+      "version": "v1",
+      "name": "Yellow Drum",
+      "family": "Yellow Drum",
+      "collection": "Character Atlas Studies",
+      "type": "humanoid",
+      "asset": "assets/yellow-drum-v1.glb",
+      "sha256": "5cb16e9ca1a97472eef9f08acebab3a80e1771e33a72c48b39fa8726ab303b94",
+      "bytes": 3957052,
+      "triangles": 27156,
+      "meshes": 2,
+      "textures": 6,
+      "rig": "unrigged",
+      "clips": [],
+      "credits": "Original generated model export; geometry, materials, rig and clips unchanged as supplied. Reference images and comparison renders not included.",
+      "license": "No public reuse license specified."
+    },
+    {
       "id": "armory-blasters-blaster-a",
       "version": "v1",
       "name": "Blaster A",
