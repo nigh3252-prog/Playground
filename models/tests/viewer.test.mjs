@@ -59,7 +59,7 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     assert(framesAtRest > 0, 'the scene drew at least once');
     await delay(180);
     assert.equal(await page.evaluate(() => window.viewerFrameCount()),framesAtRest,'paused scene does not run a render loop');
-    await page.locator('#model-picker').selectOption(String(catalog.models.findIndex(m=>m.id==='white-mech')));
+    await page.locator('#model-picker').selectOption('white-mech');
     await ready('white-mech'); assert.match(page.url(),/model=white-mech&v=v1$/);
     const skeleton = page.locator('#show-skeleton');
     await skeleton.waitFor({state:'visible'});
@@ -124,7 +124,11 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
       if (index < 3) continue;
       const measure = index % 25 === 0 || entry.id === 'low-poly-ronin-standalone';
       if (measure) console.log(`Viewer smoke: ${index + 1}/${catalog.models.length} ${entry.id}@${entry.version}`);
-      await page.locator('#model-picker').selectOption(String(index));
+      await page.locator('#model-picker').selectOption(entry.id);
+      const versions=page.locator('#variant-picker');
+      if (await versions.isVisible() && await versions.inputValue() !== entry.version) {
+        await versions.selectOption(entry.version);
+      }
       await page.waitForFunction(({id,version}) => {
         const {model,version:loadedVersion} = document.querySelector('#stage').dataset;
         return model === id && loadedVersion === version;
@@ -197,7 +201,7 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     const view = await phone.locator('#stage').boundingBox();
     assert(view.width<391 && view.height>230);
     assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth),390);
-    assert.equal(await phone.locator('#model-picker option').count(),catalog.models.length);
+    assert.equal(await phone.locator('#model-picker option').count(),new Set(catalog.models.map(model=>model.id)).size);
     const actions = await phone.locator('#bench-actions').boundingBox();
     const models = await phone.locator('.model-nav').boundingBox();
     assert(actions && models && actions.y < models.y && models.y + models.height > 810,
@@ -217,7 +221,7 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     await phone.waitForFunction(() => document.querySelector('#stage').dataset.model === 'white-mech');
     const walkingHumanoids = filterModels(catalog.models,{...defaultFilters,type:'humanoid',motion:['walk','skinned']});
     assert(walkingHumanoids.some(model=>model.id==='white-mech'));
-    assert.equal(await phone.locator('#model-picker option').count(),walkingHumanoids.length);
+    assert.equal(await phone.locator('#model-picker option').count(),new Set(walkingHumanoids.map(model=>model.id)).size);
     await filters.getByRole('button',{name:'Close filters'}).click();
     await phone.locator('#show-skeleton').check();
     await phone.waitForFunction(() => document.querySelector('#stage').dataset.skeleton === '41');
@@ -229,7 +233,7 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     await typeFilter.selectOption('gear');
     assert.match(await filters.locator('#filter-count').textContent(),/0/);
     await filters.locator('#clear-filters').click();
-    assert.equal(await phone.locator('#model-picker option').count(),catalog.models.length);
+    assert.equal(await phone.locator('#model-picker option').count(),new Set(catalog.models.map(model=>model.id)).size);
     await filters.getByLabel('Latest versions only').check();
     assert(!await phone.locator('#model-picker option').allTextContents().then(options => options.some(label => /Spirecoil Organic/.test(label))));
     await phone.keyboard.press('Escape');
@@ -242,13 +246,13 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     await sections.getByRole('button',{name:'Gear',exact:true}).click();
     const gear = filterModels(catalog.models,{section:'gear'});
     assert(gear.length > 0);
-    assert.equal(await phone.locator('#model-picker option').count(),gear.length);
+    assert.equal(await phone.locator('#model-picker option').count(),new Set(gear.map(model=>model.id)).size);
     assert.equal(await sections.getByRole('button',{name:'Gear',exact:true}).getAttribute('aria-pressed'),'true');
     await phone.locator('#filter-toggle').click();
     await typeFilter.selectOption('creature');
     assert.match(await filters.locator('#filter-count').textContent(),/^0 of /);
     await filters.locator('#clear-filters').click();
-    assert.equal(await phone.locator('#model-picker option').count(),gear.length,'clear keeps active section');
+    assert.equal(await phone.locator('#model-picker option').count(),new Set(gear.map(model=>model.id)).size,'clear keeps active section');
     await filters.getByRole('button',{name:'Close filters'}).click();
     // Narrowing pushes a first matching model. Going back still honors the explicit bookmarked model.
     await phone.goBack();
@@ -257,7 +261,7 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     assert.equal(await sections.getByRole('button',{name:'All',exact:true}).getAttribute('aria-pressed'),'true');
     await phone.goForward();
     await phone.waitForFunction(() => document.querySelector('[data-section="gear"]').getAttribute('aria-pressed') === 'true');
-    assert.equal(await phone.locator('#model-picker option').count(),gear.length,'forward restores the Gear section');
+    assert.equal(await phone.locator('#model-picker option').count(),new Set(gear.map(model=>model.id)).size,'forward restores the Gear section');
     await sections.getByRole('button',{name:'All',exact:true}).click();
     await phone.locator('#filter-toggle').click();
     await filters.getByLabel('Family').selectOption('Ronin');
@@ -275,6 +279,26 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     const filterRect = await phone.locator('#filter-toggle').boundingBox();
     assert(filterRect && filterRect.x >= 0 && filterRect.x+filterRect.width <= 320,'Filters remain fully visible before horizontal scrolling');
     await phone.setViewportSize({width:390,height:844});
+    // Compare real Game and Detailed rows, including phone touch controls and exact history.
+    await phone.goto(bench+'?model=ct487-wingwalker&v=v1');
+    const versionReady = version=>phone.waitForFunction(v=>{
+      const stage=document.querySelector('#stage');
+      return stage.dataset.model==='ct487-wingwalker' && stage.dataset.version===v;
+    },version);
+    await versionReady('v1');
+    const versionPicker=phone.getByLabel('Choose a version',{exact:true});
+    assert.deepEqual(await versionPicker.locator('option').allTextContents(),['Game · v1','Detailed · v2']);
+    assert.equal(await phone.locator('#model-picker option[value="ct487-wingwalker"]').count(),1);
+    await phone.getByRole('button',{name:'Next version'}).tap();
+    await versionReady('v2');
+    await phone.goBack(); await versionReady('v1');
+    await phone.goForward(); await versionReady('v2');
+    await phone.locator('#next').tap();
+    await phone.waitForFunction(()=>document.querySelector('#stage').dataset.model!=='ct487-wingwalker' &&
+      Boolean(document.querySelector('#stage').dataset.model));
+    await phone.locator('#prev').tap(); await versionReady('v2');
+    await versionPicker.selectOption('v1'); await versionReady('v1');
+    assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth),390);
     if (process.env.BENCH_SCREENSHOT) await phone.screenshot({path:process.env.BENCH_SCREENSHOT,fullPage:true});
   } finally {await browser?.close();server.kill();}
 });
