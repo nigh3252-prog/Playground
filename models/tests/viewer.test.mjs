@@ -11,7 +11,7 @@ const root = new URL('../../', import.meta.url);
 const port = Number(process.env.PORT || 17861);
 const origin = `http://127.0.0.1:${port}`;
 const bench = `${origin}/models/`;
-test('native review bench switches, animates, recovers and fits phones', {timeout:600000}, async () => {
+test('native review bench switches, animates, recovers and fits phones', {timeout:900000}, async () => {
   const catalog = JSON.parse(await readFile(new URL('../catalog.json', import.meta.url)));
   const server = spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1'], {cwd:root, stdio:'ignore'});
   let browser;
@@ -178,7 +178,8 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     }
     await page.getByRole('button',{name:'Next model'}).click();
     await ready('dot');
-    assert(glbURLs.every(url => url.origin === origin && /^\/(?:models\/assets|armory\/models)\/[a-z0-9-]+\.glb$/.test(url.pathname)));
+    const allowedModels = new Set(catalog.models.filter(m=>m.asset).map(m=>new URL(m.asset,bench).href));
+    assert(glbURLs.every(url => url.origin === origin && allowedModels.has(url.href)));
     assert.deepEqual(new Set(armory.map(entry=>new URL(entry.asset,bench).pathname)),new Set(
       glbURLs.filter(url=>url.pathname.startsWith('/armory/')).map(url=>url.pathname)));
     glbURLs.length = 0;
@@ -194,6 +195,13 @@ test('native review bench switches, animates, recovers and fits phones', {timeou
     assert.equal(await page.locator('#download').getAttribute('href'),canonicalURL.href);
     assert.deepEqual(errors,[]);
     console.log('Viewer smoke: desktop done, checking phone');
+    await page.evaluate(()=>localStorage.removeItem('playground.bench.version.power-dolls-velares'));
+    await page.goto(bench);
+    await ready('dot');
+    await page.locator('#model-picker').selectOption('power-dolls-velares');
+    await ready('power-dolls-velares');
+    assert.equal(await stage.getAttribute('data-version'),'v31a','first visit prefers animated Velares');
+    assert.deepEqual(await page.locator('#variant-picker option').allTextContents(),['Static pose · v31','Animated · v31a']);
     await context.close();
     const phone = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
     await phone.goto(bench+'?model=crocodilian&v=v1');

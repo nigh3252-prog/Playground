@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resolveModel, stepModel, modelURL, createSelection } from '../navigation.mjs';
+import { resolveModel, stepModel, modelURL, createSelection, modelStacks, preferredVariant, variantLabel } from '../navigation.mjs';
 const models = [{id:'dot', version:'v1'}, {id:'white-mech', version:'v1'}, {id:'white-mech', version:'v2'}];
 test('a deep link selects the exact revision, invalid version falls back explicitly', () => {
   assert.deepEqual(resolveModel(models, '?model=white-mech&v=v2'), {model:models[2], fallback:false});
@@ -60,4 +60,15 @@ test('designs group exact IDs, prefer explicit Game then newest, remember an exa
   assert.equal(preferredVariant(stacks[1],'missing'),other);
   assert.equal(variantLabel(detail),'Detailed · v10');
   assert.equal(variantLabel(other),'v3');
+});
+
+test('Velares keeps distinct static and animated labels, with animated preferred on first visit',()=>{
+  const base={id:'power-dolls-velares'};
+  const staticPose={...base,version:'v31',name:'Power Dolls · Velares · Static pose'};
+  const animated={...base,version:'v31a',name:'Power Dolls · Velares · Animated'};
+  const [stack]=modelStacks([staticPose,animated]);
+  assert.equal(stack.name,'Power Dolls · Velares');
+  assert.deepEqual(stack.variants.map(variantLabel),['Static pose · v31','Animated · v31a']);
+  assert.equal(preferredVariant(stack),animated);
+  assert.equal(preferredVariant(stack,'v31'),staticPose);
 });

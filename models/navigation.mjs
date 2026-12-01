@@ -36,8 +36,8 @@ export function createSelection({load, install, discard, fail = () => {}}) {
 // Catalog IDs name designs; collection/family labels can encompass many designs.
 const revisionOrder = new Intl.Collator('en',{numeric:true,sensitivity:'base'});
 export function variantKind(entry) {
-  const label = entry.name.match(/ · (Game(?:[- ]Ready)?|Detailed|Display)(?=\s*$)/i)?.[1];
-  return !label ? '' : /^game/i.test(label) ? 'Game' : 'Detailed';
+  const label = entry.name.match(/ · (Game(?:[- ]Ready)?|Detailed|Display|Static pose|Animated)(?=\s*$)/i)?.[1];
+  return !label ? '' : /^game/i.test(label) ? 'Game' : /^(?:detailed|display)$/i.test(label) ? 'Detailed' : label;
 }
 export function variantLabel(entry) {
   return [variantKind(entry),versionOf(entry)].filter(Boolean).join(' · ');
