@@ -1,0 +1,40 @@
+name: Validate Playground Mech Builder
+on:
+  pull_request:
+    paths:
+      - mech-builder/**
+      - models/index.html
+      - models/catalog.json
+      - models/assets/dot-v1.glb
+      - models/assets/ct487-wingwalker-v1.glb
+      - models/assets/warden-v1.glb
+      - models/assets/heron-v1.glb
+      - models/assets/nitro-hare-v1.glb
+      - models/assets/bulwark-modular-v1.glb
+      - models/vendor/**
+      - armory/vendor/**
+      - .github/workflows/validate-mech-builder.yml
+permissions:
+  contents: read
+jobs:
+  builder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Verify rig, source geometry and cross-navigation
+        run: |
+          for file in mech-builder/tests/*.test.mjs; do
+            if [ "${file##*/}" != "browser.test.mjs" ]; then node --test "$file"; fi
+          done
+      - name: Install Chromium
+        run: |
+          npm install --prefix /tmp/mech-builder-check playwright@1.56.1
+          /tmp/mech-builder-check/node_modules/.bin/playwright install --with-deps --only-shell chromium
+      - name: Exercise the hangar on desktop and phone
+        env:
+          MECH_BUILDER_PLAYWRIGHT_MODULE: /tmp/mech-builder-check/node_modules/playwright
+        run: node --test mech-builder/tests/browser.test.mjs

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10161d">
+<title>Mech Builder · Playground</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"../armory/vendor/three.module.min.js","three/addons/":"../armory/vendor/addons/"}}</script>
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main id="workshop">
+<header class="top">
+  <div class="identity"><a href="../models/" aria-label="Back to Model Bench">‹ Bench</a><h1>Mech Builder</h1></div>
+  <div class="header-tools"><button id="copy" type="button">Copy build link</button>
+    <button id="fullscreen" type="button" aria-label="Fullscreen">⛶ <span>Fullscreen</span></button></div>
+</header>
+<section id="stage" aria-label="Interactive mech preview">
+  <div class="stage-head"><div class="badge"><i aria-hidden="true"></i><span id="stage-motion">Standing idle</span></div>
+    <div class="stage-tools"><button id="turntable" type="button" aria-pressed="true" aria-label="Turntable">↻ <span>Turntable</span></button>
+      <button id="frame" type="button" disabled>Fit view</button></div></div>
+  <div id="load" role="status">Loading original model assets and Warden motion…</div>
+  <div id="canvas"></div>
+  <span class="stage-corner" aria-hidden="true"></span>
+  <p class="hint">Drag to orbit · Pinch or scroll to zoom</p>
+</section>
+<section id="parts-panel" aria-label="Mech workbench">
+  <div class="control-top">
+    <nav class="quick" id="groups" aria-label="Quick swap groups"></nav>
+    <div class="actions"><h2 id="slot-label">Whole mech</h2>
+      <div class="motion" role="group" aria-label="Warden motion">
+       <button type="button" data-mode="idle" aria-pressed="true" disabled>Stand</button>
+       <button type="button" data-mode="walk" aria-pressed="false" disabled>Walk</button>
+      </div>
+    </div>
+    <div id="choices" aria-label="Compatible parts"></div>
+    <p id="status" role="status" hidden></p>
+  </div>
+  <div id="parts-scroll">
+    <div id="slots" aria-label="Individual parts"></div>
+  </div>
+</section>
+</main>
+</body>
+</html>

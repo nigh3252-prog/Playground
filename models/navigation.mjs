@@ -31,3 +31,32 @@ export function createSelection({load, install, discard, fail = () => {}}) {
     }
   };
 }
+
+
+// Catalog IDs name designs; collection/family labels can encompass many designs.
+const revisionOrder = new Intl.Collator('en',{numeric:true,sensitivity:'base'});
+export function variantKind(entry) {
+  const label = entry.name.match(/ · (Game(?:[- ]Ready)?|Detailed|Display|Static pose|Animated)(?=\s*$)/i)?.[1];
+  return !label ? '' : /^game/i.test(label) ? 'Game' : /^(?:detailed|display)$/i.test(label) ? 'Detailed' : label;
+}
+export function variantLabel(entry) {
+  return [variantKind(entry),versionOf(entry)].filter(Boolean).join(' · ');
+}
+export function modelStacks(models) {
+  const groups = new Map();
+  for (const entry of models) {
+    if (!groups.has(entry.id)) groups.set(entry.id,[]);
+    groups.get(entry.id).push(entry);
+  }
+  return Array.from(groups,([id,variants]) => {
+    variants.sort((a,b)=>revisionOrder.compare(versionOf(a),versionOf(b)));
+    const name = variants.at(-1).name;
+    return {id,variants,name:variantKind(variants.at(-1)) ? name.replace(/ · [^·]+$/,'') : name};
+  });
+}
+export function preferredVariant(stack, remembered) {
+  if (!stack) return undefined;
+  return stack.variants.find(entry=>versionOf(entry)===remembered)
+    ?? stack.variants.findLast(entry=>variantKind(entry)==='Game')
+    ?? stack.variants.at(-1);
+}
