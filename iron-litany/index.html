@@ -23,10 +23,13 @@ canvas{display:block;outline:none}
 .tb.dn{background:rgba(255,255,255,.35)}
 .tb.sm{width:48px;height:48px;font-size:11px}
 .tb.pill{border-radius:14px;height:40px;width:64px}
+#fs{position:fixed;top:8px;right:8px;width:40px;height:40px;border-radius:10px;border:2px solid rgba(255,255,255,.3);background:rgba(20,22,30,.45);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:5}
+#fs:hover{background:rgba(255,255,255,.18)}#fs.shift{right:72px}#fs svg{width:20px;height:20px}
 #rot{position:fixed;left:0;right:0;top:8px;text-align:center;color:#ccd;font:600 13px "Chakra Petch",system-ui,sans-serif;display:none;pointer-events:none}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:block}}
 </style></head><body>
 <div id="wrap"><canvas id="c" tabindex="0"></canvas></div>
+<button id="fs" tabindex="-1" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
 <div id="rot">Turn your phone sideways to play</div>
 <div id="touch">
  <div id="stick"><div id="base"></div><div id="knob"></div></div>
@@ -127,6 +130,11 @@ document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.b;
   const u=()=>{touch.h[k]=0;b.classList.remove('dn')};b.addEventListener('pointerup',u);b.addEventListener('pointercancel',u);b.addEventListener('lostpointercapture',u)});
 cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();tap={x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};if(e.pointerType==='touch')touchOn=true;au();e.preventDefault()});
 addEventListener('gamepadconnected',()=>{touchOn=false});
+const fsB=document.getElementById('fs'),de=document.documentElement;
+if(!(de.requestFullscreen||de.webkitRequestFullscreen))fsB.style.display='none';
+fsB.addEventListener('click',e=>{e.preventDefault();au();try{const on=document.fullscreenElement||document.webkitFullscreenElement;
+  const r=on?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(de.requestFullscreen||de.webkitRequestFullscreen).call(de,{navigationUI:'hide'});
+  if(r&&r.catch)r.catch(()=>{})}catch(_){}fsB.blur();cv.focus()});
 
 // ================= AUDIO =================
 let AC=null,NB=null;
@@ -203,12 +211,12 @@ const lightSet=p=>(p.cid==='bulwark'&&p.tech.has('piston'))||(p.cid==='rogue'&&p
 
 // ================= FOES =================
 const FOES={
- drone:{cost:1,tip:'Slow, simple swings. When it flashes yellow, tap Parry.',n:'Drone',sh:'diamond',col:'#9aa3b8',hp:40,spd:1.25,w:13,h:30,rng:30,cd:[60,110],scrap:3,atk:[M({s:22,a:4,r:26,dmg:7,box:[0,34,14,0,30],kx:2,st:20})]},
- skitter:{cost:1,tip:'Lunges from range. Dodge toward it to Deflect, or hit it first.',n:'Skitter',sh:'tri',col:'#c7d36a',hp:24,spd:2.3,w:11,h:20,rng:70,cd:[50,90],scrap:2,atk:[M({s:16,a:12,r:24,dmg:6,box:[0,22,12,0,20],kx:2,st:18,fx:'thrust',lunge:6})]},
- gunner:{cost:1.5,tip:'Shoots from afar. Parry the shot to send it back.',n:'Gunner',sh:'penta',col:'#6fb0d8',hp:34,spd:1.0,w:13,h:32,ranged:1,rng:210,cd:[90,150],scrap:4,atk:[M({s:30,a:2,r:30,dmg:0,box:null,fx:'none',proj:{spd:4,r:6,dmg:8,life:120,col:'#ffd36b',shape:'bullet',st:18,kx:2}})]},
- warden:{cost:2,tip:'Blocks from the front. A Heavy breaks the guard, or get behind it.',n:'Warden',sh:'rect',col:'#8fa2a0',hp:70,spd:1.0,w:16,h:40,rng:40,cd:[70,120],scrap:5,guard:1,atk:[M({s:24,a:8,r:26,dmg:10,box:[0,44,16,0,40],kx:3,st:22,fx:'thrust',lunge:3})]},
- brute:{cost:3,tip:'Armored: light hits will not flinch it. Use Heavies. Its red slam cannot be parried.',n:'Brute',sh:'octa',col:'#c0634a',hp:130,spd:0.85,w:22,h:48,rng:46,cd:[90,140],scrap:8,heavy:1,poise:40,atk:[M({s:34,a:5,r:34,dmg:16,box:[0,56,20,0,50],kx:6,kz:4,kd:1,st:30,fx:'slam',red:1,hs:8}),M({s:26,a:5,r:28,dmg:12,box:[0,50,18,0,48],kx:4,st:24,hs:6})]},
- lancer:{cost:2,tip:'Charges with a red spear you cannot parry. Dodge INTO it to Deflect.',n:'Lancer',sh:'lance',col:'#d86ad0',hp:55,spd:1.1,w:10,h:46,rng:120,cd:[90,140],scrap:6,atk:[M({s:32,a:14,r:30,dmg:14,box:[0,30,14,0,44],kx:6,kz:4,kd:1,st:30,fx:'thrust',lunge:8,red:1,hs:8})]},
+ drone:{cost:1,n:'Drone',sh:'diamond',col:'#9aa3b8',hp:40,spd:1.25,w:13,h:30,rng:30,cd:[60,110],scrap:3,atk:[M({s:22,a:4,r:26,dmg:7,box:[0,34,14,0,30],kx:2,st:20})]},
+ skitter:{cost:1,n:'Skitter',sh:'tri',col:'#c7d36a',hp:24,spd:2.3,w:11,h:20,rng:70,cd:[50,90],scrap:2,atk:[M({s:16,a:12,r:24,dmg:6,box:[0,22,12,0,20],kx:2,st:18,fx:'thrust',lunge:6})]},
+ gunner:{cost:1.5,n:'Gunner',sh:'penta',col:'#6fb0d8',hp:34,spd:1.0,w:13,h:32,ranged:1,rng:210,cd:[90,150],scrap:4,atk:[M({s:30,a:2,r:30,dmg:0,box:null,fx:'none',proj:{spd:4,r:6,dmg:8,life:120,col:'#ffd36b',shape:'bullet',st:18,kx:2}})]},
+ warden:{cost:2,n:'Warden',sh:'rect',col:'#8fa2a0',hp:70,spd:1.0,w:16,h:40,rng:40,cd:[70,120],scrap:5,guard:1,atk:[M({s:24,a:8,r:26,dmg:10,box:[0,44,16,0,40],kx:3,st:22,fx:'thrust',lunge:3})]},
+ brute:{cost:3,n:'Brute',sh:'octa',col:'#c0634a',hp:130,spd:0.85,w:22,h:48,rng:46,cd:[90,140],scrap:8,heavy:1,poise:40,atk:[M({s:34,a:5,r:34,dmg:16,box:[0,56,20,0,50],kx:6,kz:4,kd:1,st:30,fx:'slam',red:1,hs:8}),M({s:26,a:5,r:28,dmg:12,box:[0,50,18,0,48],kx:4,st:24,hs:6})]},
+ lancer:{cost:2,n:'Lancer',sh:'lance',col:'#d86ad0',hp:55,spd:1.1,w:10,h:46,rng:120,cd:[90,140],scrap:6,atk:[M({s:32,a:14,r:30,dmg:14,box:[0,30,14,0,44],kx:6,kz:4,kd:1,st:30,fx:'thrust',lunge:8,red:1,hs:8})]},
 };
 const ELITES={Volatile:'Explodes when destroyed',Hasted:'Faster and quicker to strike',Colossal:'Huge, tough, long reach',Vampiric:'Heals when it hits you'};
 const BOSSES={
@@ -683,7 +691,7 @@ function stageUpdate(){SF++;S.t++;
   if(!S.lock&&al.length){const ax=al.reduce((s,p)=>s+p.x,0)/al.length;S.camX=clamp(Math.max(S.camX,ax-W*0.42),0,Math.max(0,S.len-W))}
   const wv=S.waves[S.wi];
   if(wv&&!S.lock&&S.camX>=wv.x-W-1){S.camX=wv.x-W;S.lock={l:S.camX,r:S.camX+W};S.queue=wv.foes.slice();S.spawnT=0}
-  if(S.lock&&S.queue.length&&--S.spawnT<=0){const alive=S.enemies.filter(e=>!e.dead).length;if(alive<gAgg().cap+(gAgg().act?run.act-1:0)+(players.length-1)){const q=S.queue.shift(),s=R()<0.5?-1:1;if(!run.intro.has(q.t)){run.intro.add(q.t);banner('NEW FOE: '+FOES[q.t].n.toUpperCase(),'#ffd36b',FOES[q.t].tip,260)}
+  if(S.lock&&S.queue.length&&--S.spawnT<=0){const alive=S.enemies.filter(e=>!e.dead).length;if(alive<gAgg().cap+(gAgg().act?run.act-1:0)+(players.length-1)){const q=S.queue.shift(),s=R()<0.5?-1:1;
     S.enemies.push(mkEnemy(q.t,s<0?S.lock.l-30:S.lock.r+30,rr(GY0+8,GY1-8),q.elite));S.spawnT=22}}
   if(S.lock&&!S.boss&&!S.queue.length&&S.enemies.every(e=>e.dead)){S.lock=null;S.wi++;
     players.forEach(p=>{if(p.dead){p.dead=false;p.hp=Math.round(p.maxhp*0.3);p.inv=90;p.x=S.camX+60;banner('REBOOTED','#7fd0ff')}});
@@ -887,7 +895,7 @@ function drawE(e){const x=e.x-S.camX,y=e.y,d=e.def;shadow(x,y,e.w,e.z);
   else if(e.chill>0){shapePath(d.sh,x,yy,w,h,e.face);ctx.fillStyle='rgba(127,220,255,'+Math.min(0.35,e.chill*0.1)+')';ctx.fill()}
   if(e.burn>0&&!e.dead)for(let i=0;i<3;i++){ctx.fillStyle=i%2?'#ffb040':'#ff6a20';const px=x+Math.sin(S.t*0.3+i*2)*w*0.7,py=yy-((S.t*1.5+i*14)%h);ctx.fillRect(px-2,py-2,4,4)}
   if(e.float>0){ctx.strokeStyle='rgba(182,136,255,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,yy-h/2,w+8,6,S.t*0.1,0,7);ctx.stroke()}
-  if(e.elite&&!e.dead){shapePath(d.sh,x,yy,w+4,h+4,e.face);ctx.strokeStyle='rgba(255,90,74,'+(0.5+0.4*Math.sin(S.t*0.15))+')';ctx.lineWidth=2.5;ctx.stroke();txt(e.elite.toUpperCase(),x,yy-h-14,9,'#ff8a7a','center')}
+  if(e.elite&&!e.dead){shapePath(d.sh,x,yy,w+4,h+4,e.face);ctx.strokeStyle='rgba(255,90,74,'+(0.5+0.4*Math.sin(S.t*0.15))+')';ctx.lineWidth=2.5;ctx.stroke()}
   if((e.parried>0||e.punish>0)&&!e.dead){txt('OPEN',x,yy-h-4,9,'#fff36b','center')}
   if(e.act&&!e.dead){const mv=e.act.mv,left=mv.s-e.act.t;if(left>0){
     if(mv.red){shapePath(d.sh,x,yy,w+4,h+4,e.face);ctx.strokeStyle=FR%6<3?'#ff2a2a':'#ffa0a0';ctx.lineWidth=3.5;ctx.stroke();txt('!!',x,yy-h-6,15,'#ff3a3a','center')}
@@ -1046,7 +1054,7 @@ function tick(){FR++;pollInput();
   tap=null}
 function render(){ctx.setTransform(K,0,0,K,0,0);ctx.fillStyle='#07080c';ctx.fillRect(0,0,W,H);
   if(mode==='title')drawTitle();else if(mode==='stage')drawStage();else if(mode==='map')drawMap();else if(mode==='menu')drawMenu();
-  drawBanner();tEl.classList.toggle('on',touchOn&&mode==='stage')}
+  drawBanner();tEl.classList.toggle('on',touchOn&&mode==='stage');fsB.classList.toggle('shift',touchOn&&mode==='stage')}
 let acc=0,last=performance.now(),SPD=1;
 function frame(now){acc+=Math.min(100,now-last)*SPD;last=now;let n=0;while(acc>=1000/60&&n<4*SPD){acc-=1000/60;n++;try{tick()}catch(e){console.error(e.stack||e)}}if(n>=4*SPD)acc=0;try{render()}catch(e){console.error(e)}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
