@@ -3,6 +3,20 @@
   "description": "First-pass catalog. Entries are independent; add a URL and metadata to enroll more Playground experiments.",
   "entries": [
     {
+      "id": "tapjab",
+      "title": "Tapjab: Close Combat",
+      "path": "../games/tapjab/index.html",
+      "kind": "game",
+      "tags": [
+        "combat",
+        "gestures",
+        "timing"
+      ],
+      "summary": "Drag to move, tap to jab, flick to dodge. Fight inside the group and punish missed attacks.",
+      "bestWith": "touch",
+      "inputAssessment": "source-reviewed"
+    },
+    {
       "id": "sudden-impact",
       "title": "Sudden Impact",
       "path": "../sudden-impact-pilebunker.html",
