@@ -60,8 +60,10 @@ const ROM=['','I','II','III'];
 
 // ================= SAVE =================
 const SK='ironLitany.v1';
-let meta={cores:0,up:{},runs:0,best:0,wins:0};
+const breakwaterScales=[100,115,125,140,150];
+let meta={cores:0,up:{},runs:0,best:0,wins:0,breakwaterScale:125};
 try{const s=JSON.parse(localStorage.getItem(SK));if(s&&typeof s==='object')meta=Object.assign(meta,s);meta.up=meta.up||{}}catch(e){}
+if(!breakwaterScales.includes(meta.breakwaterScale))meta.breakwaterScale=125;
 function save(){try{localStorage.setItem(SK,JSON.stringify(meta))}catch(e){}}
 const UL=id=>meta.up[id]||0;
 const SET={aggr:{n:'Enemy aggression',o:['Calm','Measured','Standard','Relentless'],d:'How many foes attack at once, and how long they wait between attacks.'},
@@ -815,12 +817,27 @@ function menuUpdate(){const m=menu,I=INP[0];
   if(okP(I))act(m.items[m.idx]);else if(backP(I)&&m.back){sfx('sel');m.back()}
   function act(it){if(!it||it.dis){sfx('bad');return}sfx('ok');it.f&&it.f()}}
 function openPause(prev){const bg=prev==='stage'?drawStage:drawMap,res=()=>{mode=prev;menu=null;clearBuf()};
-  openMenu({title:'PAUSED',layout:'list',lx:24,lw:190,items:[{t:'Resume',f:res},{t:'Difficulty',f:()=>openSettings(0,()=>openPause(prev))},{t:'Field Manual',f:()=>openManual(()=>openPause(prev))},{t:'Abandon Run',f:()=>openMenu({title:'ABANDON RUN?',sub:'Cores collected so far are kept.',layout:'list',bg,items:[{t:'Keep fighting',f:()=>openPause(prev)},{t:'Abandon',f:()=>endRun(false,true)}],back:()=>openPause(prev)})}],
-    back:res,bg,draw:drawBuild})}
+  const back=()=>openPause(prev);
+  const items=[{t:'Resume',f:res},{t:'Difficulty',f:()=>openSettings(0,back)}];
+  if(players.some(p=>p.cid==='bulwark'))items.push({t:'Frame Scale',s:meta.breakwaterScale+'%',f:()=>openBreakwaterScale(back)});
+  items.push({t:'Field Manual',f:()=>openManual(back)},{t:'Abandon Run',f:()=>openMenu({title:'ABANDON RUN?',sub:'Cores collected so far are kept.',layout:'list',bg,items:[{t:'Keep fighting',f:back},{t:'Abandon',f:()=>endRun(false,true)}],back})});
+  openMenu({title:'PAUSED',layout:'list',lx:24,lw:190,items,back:res,bg,draw:drawBuild})}
 function openHub(){run=null;S=null;players=[];const ids=Object.keys(CHARS);
   const items=ids.map((id,i)=>({t:CHARS[id].n,id,r:[21+i*152,66,142,190],f:()=>startRun(id),draw:drawCharCard}));
-  items.push({t:'Workshop',s:meta.cores+'',r:[21,300,142,30],f:openWorkshop},{t:'Difficulty',r:[173,300,142,30],f:()=>openSettings()},{t:'Field Manual',r:[325,300,142,30],f:()=>openManual(openHub)},{t:'Title Screen',r:[477,300,142,30],f:()=>{mode='title';menu=null}});
+  const footer=[{t:'Workshop',s:meta.cores+'',f:openWorkshop},{t:'Frame Scale',f:()=>openBreakwaterScale(openHub)},
+    {t:'Difficulty',f:()=>openSettings()},{t:'Field Manual',f:()=>openManual(openHub)},{t:'Title Screen',f:()=>{mode='title';menu=null}}];
+  footer.forEach((it,i)=>items.push({...it,r:[21+i*121,300,114,30]}));
   openMenu({title:'HANGAR',sub:'Choose your frame',items,layout:'fixed',idx:menuMem.hub||0,mem:'hub',hub:1,draw:drawHubExtra,bg:()=>drawBackdrop(0)})}
+function openBreakwaterScale(back){
+  const items=breakwaterScales.map(size=>({t:size+'%',s:size===meta.breakwaterScale?'CURRENT':'',col:'#e8913a',f:()=>{
+    meta.breakwaterScale=size;
+    save();
+    openBreakwaterScale(back);
+  }}));
+  items.push({t:'Back',f:back});
+  openMenu({title:'BREAKWATER SCALE',layout:'list',lx:24,lw:206,items,back,bg:()=>drawBackdrop(0),
+    idx:breakwaterScales.indexOf(meta.breakwaterScale),draw:drawBreakwaterScale});
+}
 function openSettings(idx=0,back=openHub){const ks=Object.keys(SET);
   const items=ks.map(k=>({t:SET[k].n,s:'< '+SET[k].o[meta.set[k]]+' >',d:SET[k].d,col:'#7fd0ff',cyc:d=>{meta.set[k]=(meta.set[k]+d+SET[k].o.length)%SET[k].o.length;save();openSettings(menu.idx,back)}}));
   items.forEach(it=>it.f=()=>it.cyc(1));
@@ -875,9 +892,13 @@ function shadow(x,y,w,z){ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ell
 const breakwaterFrames=new Image();
 breakwaterFrames.src='./breakwater-frames.webp';
 const breakwaterClips={
-  ready:[0,1],walk:[1,16],away:[17,16],toward:[33,16],
-  jump:[49,18],land:[67,8],kick:[75,34],thrust:[109,40]
+  ready:[0,1],walk:[1,24],away:[25,24],toward:[49,24],
+  jump:[73,18],land:[91,8],kick:[99,34],thrust:[133,40]
 };
+const breakwaterFacingFrames=173;
+// The baked 3.42-unit stride spans 39.65 pixels at 100% scale.
+const breakwaterStride=39.65;
+const breakwaterScale=()=>meta.breakwaterScale/100;
 const breakwaterPoses=new WeakMap();
 
 function stepBreakwaterArt(p){
@@ -912,15 +933,15 @@ function stepBreakwaterArt(p){
     pose.frame=Math.floor((pose.land-1)*2/3);
   }else if(!p.act&&(Math.abs(dx)+Math.abs(dy)>.015)){
     pose.clip=Math.abs(dx)>=Math.abs(dy)?'walk':dy>0?'toward':'away';
-    pose.stride=(pose.stride+Math.hypot(dx,dy/.72)/29)%1;
-    pose.frame=Math.floor(pose.stride*16);
+    pose.stride=(pose.stride+Math.hypot(dx,dy/.72)/(breakwaterStride*breakwaterScale()))%1;
+    pose.frame=Math.floor(pose.stride*breakwaterClips[pose.clip][1]);
   }
 }
 
 function drawBreakwater(x,y,h,face,clip='ready',frame=0,flash=false){
   if(!breakwaterFrames.complete||!breakwaterFrames.naturalWidth)return false;
   const [start,count]=breakwaterClips[clip];
-  const cel=start+clamp(frame,0,count-1)+(face<0?149:0);
+  const cel=start+clamp(frame,0,count-1)+(face<0?breakwaterFacingFrames:0);
   const scale=h/96;
   ctx.save();
   if(flash)ctx.filter='brightness(1.9)';
@@ -930,10 +951,10 @@ function drawBreakwater(x,y,h,face,clip='ready',frame=0,flash=false){
   return true;
 }
 
-function drawP(p){const x=p.x-S.camX,y=p.y;shadow(x,y,p.w,p.z);
-  const isBreakwater=p.cid==='bulwark';
+function drawP(p){const x=p.x-S.camX,y=p.y,isBreakwater=p.cid==='bulwark',scale=isBreakwater?breakwaterScale():1,artH=p.h*scale;
+  shadow(x,y,p.w*scale,p.z);
   p.trail.forEach((t,i)=>{ctx.globalAlpha=0.08+0.04*i;
-    if(!isBreakwater||!drawBreakwater(t.x-S.camX,t.y-t.z,p.h,p.face))drawBody(p.c.sh,t.x-S.camX,t.y-t.z,p.w,p.h,p.face,p.c.col,false)});ctx.globalAlpha=1;
+    if(!isBreakwater||!drawBreakwater(t.x-S.camX,t.y-t.z,artH,p.face))drawBody(p.c.sh,t.x-S.camX,t.y-t.z,p.w,p.h,p.face,p.c.col,false)});ctx.globalAlpha=1;
   let w=p.w*p.sx,h=p.h*p.sy;const yy=y-p.z,a=p.act;
   if(p.dead){ctx.globalAlpha=0.45;w=p.h*0.6;h=p.w*0.8}else if(a&&a.k==='down'){w=p.h*0.6;h=p.w*0.9}else if(a&&a.k==='dodge'){h*=0.7;w*=1.15}
   if(p.inv>0&&!(a&&a.k==='dodge')&&!p.dead&&FR%6<3)ctx.globalAlpha=0.45;
@@ -941,10 +962,10 @@ function drawP(p){const x=p.x-S.camX,y=p.y;shadow(x,y,p.w,p.z);
   let drawn=false;
   if(isBreakwater){
     if(p.dead||a?.k==='down'){
-      ctx.save();ctx.translate(x,yy-9);ctx.rotate(p.face*Math.PI/2);
-      drawn=drawBreakwater(0,p.h*.43,p.h,p.face);
+      ctx.save();ctx.translate(x,yy-9*scale);ctx.rotate(p.face*Math.PI/2);
+      drawn=drawBreakwater(0,artH*.43,artH,p.face);
       ctx.restore();
-    }else drawn=drawBreakwater(x,yy,p.h,p.face,pose?.clip,pose?.frame,p.flash>0);
+    }else drawn=drawBreakwater(x,yy,artH,p.face,pose?.clip,pose?.frame,p.flash>0);
   }
   if(!drawn){
     drawBody(p.c.sh,x,yy,w,h,p.face,p.c.col,p.flash>0);
@@ -954,7 +975,7 @@ function drawP(p){const x=p.x-S.camX,y=p.y;shadow(x,y,p.w,p.z);
   if(a&&a.k==='atk'&&a.mv.armor&&a.t<a.mv.s+a.mv.a){shapePath(p.c.sh,x,yy,w+2,h+2,p.face);ctx.strokeStyle='#ffb060';ctx.lineWidth=3;ctx.stroke()}
   ctx.globalAlpha=1;
   if(p.cid==='paladin'&&p.valor>0&&!p.dead){for(let i=0;i<Math.min(p.valor,10);i++){ctx.fillStyle=i<p.valor-10?'#fff':'#fff4b8';ctx.fillRect(x-20+i*4,yy-h-12,3,5)}}
-  if(players.length>1)txt('P'+(p.slot+1),x,yy-h-16,10,p.slot?'#7fd0ff':'#ffd36b','center');
+  if(players.length>1)txt('P'+(p.slot+1),x,yy-Math.max(h,drawn?artH:0)-16,10,p.slot?'#7fd0ff':'#ffd36b','center');
   if(p.tech.has('orbit')&&!p.dead)for(const k of[0,Math.PI]){const ox=x+Math.cos(p.orbA+k)*36,oy=y+Math.sin(p.orbA+k)*16-p.z-22;ctx.fillStyle='#e2d6ff';ctx.beginPath();ctx.arc(ox,oy,5,0,7);ctx.fill()}}
 function drawE(e){const x=e.x-S.camX,y=e.y,d=e.def;shadow(x,y,e.w,e.z);
   let w=e.w,h=e.h,yy=y-e.z;const bob=e.boss&&d.sh==='bigdia'?Math.sin(S.t*0.06)*5-14:0;yy+=bob;
@@ -1080,6 +1101,14 @@ function drawMenu(){const m=menu;if(m.bg){m.bg();ctx.fillStyle='rgba(4,5,8,.6)';
   if(m.layout==='list'&&m.lx==null){const it=m.items[m.idx];if(it&&it.d){const y=m.items[m.items.length-1].r[1]+m.items[0].r[3]+14;wrapT(it.d,(W-460)/2,y+10,460,15,12,'#c9ced8',500)}}
   if(m.draw)m.draw();
   if(m.layout==='cards'&&touchOn)txt('Tap a card, then tap again to choose',W/2,H-14,10,'#8a93a6','center',500)}
+function drawBreakwaterScale(){
+  const x=422,y=224,c=CHARS.bulwark,scale=breakwaterScale(),h=c.h*scale;
+  ctx.fillStyle='rgba(18,20,28,.92)';ctx.fillRect(252,74,340,205);
+  shadow(x,y,c.w*scale,0);
+  if(!drawBreakwater(x,y,h,1))drawBody(c.sh,x,y,c.w*scale,h,1,c.col,false);
+  txt('Breakwater  ·  '+meta.breakwaterScale+'%',x,110,17,'#fff','center');
+  txt('Appearance only. Movement and hitboxes stay the same.',x,261,10,'#c9ced8','center',500);
+}
 function drawCharCard(it,x,y,w,h,sel){const c=CHARS[it.id];ctx.fillStyle=sel?'#1c2030':'#12141c';ctx.fillRect(x,y,w,h);ctx.fillStyle=c.col;ctx.fillRect(x,y,w,5);
   ctx.lineWidth=sel?3:1;ctx.strokeStyle=sel?'#fff':'#3a3f4c';ctx.strokeRect(x,y,w,h);
   const bob=sel?Math.sin(FR*0.12)*3:0;ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(x+w/2,y+80,24,5,0,0,7);ctx.fill();
@@ -1090,7 +1119,7 @@ function drawCharCard(it,x,y,w,h,sel){const c=CHARS[it.id];ctx.fillStyle=sel?'#1
   ['Power','Speed','Range','Armor'].forEach((s,i)=>{txt(s,x+10,y+133+i*11,9,'#8a93a6','left',600);for(let j=0;j<5;j++){ctx.fillStyle=j<c.stats[i]?c.col:'rgba(255,255,255,.1)';ctx.fillRect(x+56+j*15,y+126+i*11,12,6)}});
   txt('HP '+(c.hp+UL('hull')*10)+' · '+c.spName,x+10,y+183,10,'#c9ced8','left',600)}
 function drawHubExtra(){const m=menu,it=m.items[m.idx],c=it&&it.id?CHARS[it.id]:null;
-  if(c)wrapT(c.desc,24,274,W-48,14,11.5,'#e0e4ec',500);else if(it){const d={Workshop:'Spend cores on permanent upgrades for every frame.',Difficulty:'Aggression '+SET.aggr.o[meta.set.aggr]+' · damage '+SET.dmg.o[meta.set.dmg]+' · wind-up '+SET.wind.o[meta.set.wind]+' · health '+SET.ehp.o[meta.set.ehp]+' · new foes '+SET.pace.o[meta.set.pace].toLowerCase(),'Field Manual':'Controls and how the systems fit together.'}[it.t];if(d)txt(d,24,274,11.5,'#e0e4ec','left',500)}
+  if(c)wrapT(c.desc,24,274,W-48,14,11.5,'#e0e4ec',500);else if(it){const d={Workshop:'Spend cores on permanent upgrades for every frame.','Frame Scale':'Adjust how large Breakwater appears in combat. Current size '+meta.breakwaterScale+'%.',Difficulty:'Aggression '+SET.aggr.o[meta.set.aggr]+' · damage '+SET.dmg.o[meta.set.dmg]+' · wind-up '+SET.wind.o[meta.set.wind]+' · health '+SET.ehp.o[meta.set.ehp]+' · new foes '+SET.pace.o[meta.set.pace].toLowerCase(),'Field Manual':'Controls and how the systems fit together.'}[it.t];if(d)txt(d,24,274,11.5,'#e0e4ec','left',500)}
   txt('Cores '+meta.cores+'   ·   Runs '+meta.runs+'   ·   Best act '+(meta.best?ROM[meta.best]:'—')+'   ·   Wins '+meta.wins,W/2,344,10,'#c9ced8','center',600);
   txt(p2on?'P2: '+CHARS[pcids[1]].n+'  (left/right on pad 2 to change)':'2 players: press Start on a second controller',W/2,357,9.5,p2on?'#7fd0ff':'#8a93a6','center',600)}
 function drawBuild(){const x=236,y=40;ctx.fillStyle='rgba(8,10,16,.85)';ctx.fillRect(x,y,W-x-14,H-y-14);txt('BUILD',x+12,y+22,15,'#fff');
