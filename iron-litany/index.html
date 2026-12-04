@@ -161,13 +161,13 @@ const rfin=M({s:6,a:4,r:12,dmg:10,box:[0,46,16,0,42],kx:5,kz:3,kd:1,st:26,fx:'ar
 const CHARS={
  bulwark:{n:'Breakwater',role:'Heavy brawler',sh:'square',col:'#e8913a',fx:'#ffd29a',hp:160,spd:1.6,w:20,h:42,jump:7.4,jumps:1,parryWin:9,throwMul:1.6,crit:0.05,
   dodge:{t:20,inv:[2,12],sp:4.6},stats:[5,2,3,5],spName:'Quake',
-  desc:'A shark mech with armored heavies and powerful throws. Finish a light combo with a heavy kick, or hold a direction and press Heavy for the blender thrust.',
-  L:[M({s:6,a:4,r:9,dmg:9,box:[0,46,16,0,40],kx:1.6,st:20,lunge:1.2}),M({s:6,a:4,r:10,dmg:10,box:[0,48,16,0,40],kx:1.6,st:20,fx:'arc2',lunge:1.2}),M({s:10,a:5,r:18,dmg:16,box:[0,54,18,0,44],kx:6,kz:3.5,st:30,fx:'slam',kd:1,hs:7,lunge:1.5,art:'kick'})],
-  heavy:HV({s:15,a:5,r:20,dmg:20,box:[0,54,18,0,60],kx:1.2,kz:9,st:44,fx:'rise',armor:1,launch:1,hs:8}),
+  desc:'Finish Lights with a kick. Heavy scoops upward, holding a direction turns it into a thrust, and Heavy in the air dives.',
+  L:[M({s:6,a:4,r:9,dmg:9,box:[0,46,16,0,40],kx:1.6,st:20,lunge:1.2,art:'light1'}),M({s:6,a:4,r:10,dmg:10,box:[0,48,16,0,40],kx:1.6,st:20,fx:'arc2',lunge:1.2,art:'light2'}),M({s:10,a:5,r:18,dmg:16,box:[0,54,18,0,44],kx:6,kz:3.5,st:30,fx:'slam',kd:1,hs:7,lunge:1.5,art:'kick'})],
+  heavy:HV({s:15,a:5,r:20,dmg:20,box:[0,54,18,0,60],kx:1.2,kz:9,st:44,fx:'rise',armor:1,launch:1,hs:8,art:'scoop'}),
   fheavy:HV({s:9,a:14,r:16,dmg:16,box:[0,40,18,0,44],kx:7,kz:3,kd:1,st:30,fx:'thrust',lunge:6,armor:1,art:'thrust'}),
-  airL:M({s:4,a:10,r:6,dmg:10,box:[-6,38,16,-24,40],kx:2,kz:3,st:24,air:1}),
-  airH:HV({s:8,a:40,r:14,dmg:18,box:[-16,32,18,-30,20],kx:3,kz:4,st:30,fx:'dive',air:1,dive:9,diveX:1.5,kd:1,land:1}),
-  special:M({tag:'special',s:12,a:6,r:22,dmg:26,box:[-90,90,44,-10,50],kx:5,kz:7,st:44,fx:'quake',kd:1,inv:1,hs:10,radial:1})},
+  airL:M({s:4,a:10,r:6,dmg:10,box:[-6,38,16,-24,40],kx:2,kz:3,st:24,air:1,art:'airLight'}),
+  airH:HV({s:8,a:40,r:14,dmg:18,box:[-16,32,18,-30,20],kx:3,kz:4,st:30,fx:'dive',air:1,dive:9,diveX:1.5,kd:1,land:1,art:'dive'}),
+  special:M({tag:'special',s:12,a:6,r:22,dmg:26,box:[-90,90,44,-10,50],kx:5,kz:7,st:44,fx:'quake',kd:1,inv:1,hs:10,radial:1,art:'quake'})},
  paladin:{n:'Paladin',role:'Aggressive knight',sh:'knight',col:'#d9dde8',fx:'#fff4b8',hp:125,spd:2.05,w:17,h:44,jump:7.6,jumps:1,parryWin:13,throwMul:1,crit:0.08,
   dodge:{t:18,inv:[2,12],sp:5.4},stats:[4,3,4,3],spName:'Judgment',
   desc:'Wins by pressing. Every hit builds Valor (+3% damage each); getting hit loses it all. Widest parry window.',
@@ -198,7 +198,7 @@ const CHARS={
 };
 for(const k in CHARS)CHARS[k].L=chain(CHARS[k].L);
 const UPPER=HV({s:8,a:5,r:16,dmg:14,box:[0,50,18,0,66],kx:1,kz:9.5,st:44,fx:'rise',launch:1,tag:'light'});
-CHARS.bulwark.LT=chain([CHARS.bulwark.L[0],CHARS.bulwark.L[1],M({s:8,a:5,r:12,dmg:13,box:[0,52,18,0,44],kx:2,st:28,fx:'slam',hs:6,lunge:1.5}),UPPER]);
+CHARS.bulwark.LT=chain([CHARS.bulwark.L[0],CHARS.bulwark.L[1],M({s:8,a:5,r:12,dmg:13,box:[0,52,18,0,44],kx:2,st:28,fx:'slam',hs:6,lunge:1.5,art:'piston3'}),{...UPPER,art:'piston4'}]);
 CHARS.rogue.LT=chain([jab,jab2,jab,jab2,jab,jab2,rfin]);
 const DESP=M({tag:'desp',s:6,a:8,r:16,dmg:18,box:[-80,80,40,-10,60],kx:6,kz:6,kd:1,st:40,fx:'nova',inv:1,radial:1,hs:8});
 const KNEE=M({tag:'throw',dmg:6,kx:0,st:30,hs:5});
@@ -541,6 +541,7 @@ function grabUpdate(p,I,a){const e=a.e;a.t++;p.vx=0;p.vy=0;if(e.dead||e.grabbedB
   if(a.t>110||took(I,'jump',4)||took(I,'dodge',4))endGrab(p)}
 function endGrab(p){const a=p.act;if(a&&a.e){a.e.grabbedBy=null;a.e.stun=20}p.act=null}
 function throwE(p,e,dir){p.face=dir;e.grabbedBy=null;p.act={k:'rec',t:0,d:16};e.x=p.x+dir*(p.w+e.w);
+  if(p.cid==='bulwark')p.act.art='throw';
   const mul=p.c.throwMul*(p.tech.has('suplex')?2:1);hitEnt(p,e,THROW,{dir,dmg:THROW.dmg*mul});
   if(!e.dead){e.thrown=p;e.thrownHit=new Set();e.vx=dir*7;e.vz=6.5;e.z=Math.max(e.z,1);e.air=1;e.kd=1}
   S.fx.push({k:'arc',ent:p,x:p.x,y:p.y,z:p.z,f:dir,t:0,life:12,c:p.c.fx,r:50,h:p.h});S.shake=4}
@@ -896,6 +897,20 @@ const breakwaterClips={
   jump:[73,18],land:[91,8],kick:[99,34],thrust:[133,40]
 };
 const breakwaterFacingFrames=173;
+const breakwaterAttackFrames=new Image();
+breakwaterAttackFrames.src='./breakwater-attacks.webp';
+// Top of the clip in the atlas, columns, cell size, anchor, and frames per facing.
+const breakwaterAttackClips={
+  light1:[0,23,154,106,86,96,20],light2:[212,23,154,106,86,96,21],
+  scoop:[424,23,151,116,86,103,41],airLight:[888,28,128,109,72,83,21],
+  quake:[1106,23,150,107,86,96,41],super:[1534,23,150,111,86,96,31],
+  piston3:[1867,23,150,106,86,96,26],piston4:[2185,23,150,110,86,96,30],
+  ram:[2515,23,150,107,86,96,29],dive:[2836,23,150,117,86,96,35],
+  grab:[3304,23,151,106,86,96,5],knee:[3410,34,103,100,59,91,15],
+  throwWind:[3510,34,103,101,59,90,9],throw:[3611,23,150,106,86,96,17]
+};
+const breakwaterDiveWindup=7,breakwaterDiveContact=16;
+const breakwaterKneeCooldown=14;
 // The baked 3.42-unit stride spans 39.65 pixels at 100% scale.
 const breakwaterStride=39.65;
 const breakwaterScale=()=>meta.breakwaterScale/100;
@@ -919,12 +934,46 @@ function stepBreakwaterArt(p){
   }else if(pose.land){
     pose.land=pose.land<12?pose.land+1:0;
   }
+  const action=p.act,mv=action?.k==='atk'?action.mv:null;
+  if(mv?.art!=='dive')pose.diveAction=null;
+  const lastClip=pose.clip,lastFrame=pose.frame;
   pose.clip='ready';
   pose.frame=0;
-  if(p.act?.k==='atk'&&p.act.mv.art){
+  if(mv===LANDQ){
+    pose.clip='dive';
+    pose.frame=breakwaterDiveContact+action.t;
+  }else if(mv?.art==='dive'){
+    if(pose.diveAction!==action){
+      pose.diveAction=action;
+      pose.diveHeight=p.z;
+    }
+    pose.diveHeight=Math.max(pose.diveHeight,p.z,1);
+    pose.clip='dive';
+    if(action.t<mv.s)pose.frame=Math.floor(action.t*breakwaterDiveWindup/mv.s);
+    else{
+      // Fit the descent to the actual fall, reserving the planted tip for LANDQ.
+      const progress=1-clamp(p.z/pose.diveHeight,0,1);
+      const strike=Math.floor(progress*(breakwaterDiveContact-breakwaterDiveWindup));
+      pose.frame=Math.min(breakwaterDiveContact-1,breakwaterDiveWindup+strike);
+    }
+  }else if(mv?.art||mv===DESP||mv===RAM){
     // The atlas was sampled so contact lands on the first active gameplay tick.
-    pose.clip=p.act.mv.art;
-    pose.frame=p.act.t;
+    pose.clip=mv.art??(mv===DESP?'super':'ram');
+    pose.frame=action.t;
+  }else if(action?.k==='grab'){
+    if(action.cd>0){
+      pose.clip='knee';
+      pose.frame=breakwaterKneeCooldown-action.cd;
+    }else if(action.t<5){
+      pose.clip='grab';
+      pose.frame=action.t;
+    }else{
+      pose.clip='throwWind';
+      pose.frame=lastClip==='throwWind'?Math.min(lastFrame+1,8):0;
+    }
+  }else if(action?.art==='throw'){
+    pose.clip=action.art;
+    pose.frame=action.t;
   }else if(p.z>0){
     pose.clip='jump';
     pose.frame=Math.floor((pose.air-1)/2);
@@ -939,14 +988,26 @@ function stepBreakwaterArt(p){
 }
 
 function drawBreakwater(x,y,h,face,clip='ready',frame=0,flash=false){
-  if(!breakwaterFrames.complete||!breakwaterFrames.naturalWidth)return false;
-  const [start,count]=breakwaterClips[clip];
-  const cel=start+clamp(frame,0,count-1)+(face<0?breakwaterFacingFrames:0);
+  const attackClip=breakwaterAttackClips[clip];
+  const useAttack=attackClip&&breakwaterAttackFrames.complete&&breakwaterAttackFrames.naturalWidth;
+  const atlas=useAttack?breakwaterAttackFrames:breakwaterFrames;
+  if(!atlas.complete||!atlas.naturalWidth)return false;
+  let srcX,srcY,width,height,anchorX,anchorY;
+  if(useAttack){
+    const [top,columns,w,h,ox,oy,count]=attackClip;
+    const cel=clamp(frame,0,count-1)+(face<0?count:0);
+    srcX=(cel%columns)*w;srcY=top+Math.floor(cel/columns)*h;
+    width=w;height=h;anchorX=ox;anchorY=oy;
+  }else{
+    const [start,count]=breakwaterClips[clip]??breakwaterClips.ready;
+    const cel=start+clamp(frame,0,count-1)+(face<0?breakwaterFacingFrames:0);
+    width=256;height=152;anchorX=128;anchorY=130;
+    srcX=(cel%14)*width;srcY=Math.floor(cel/14)*height;
+  }
   const scale=h/96;
   ctx.save();
   if(flash)ctx.filter='brightness(1.9)';
-  ctx.drawImage(breakwaterFrames,(cel%14)*256,Math.floor(cel/14)*152,256,152,
-    x-128*scale,y-130*scale,256*scale,152*scale);
+  ctx.drawImage(atlas,srcX,srcY,width,height,x-anchorX*scale,y-anchorY*scale,width*scale,height*scale);
   ctx.restore();
   return true;
 }
