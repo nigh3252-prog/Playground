@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Breakwater move list</title>
+<style>
+body{margin:0;background:#14161f;color:#e8e6df;font:15px/1.4 system-ui,sans-serif}
+header{padding:18px 20px 6px}h1{font-size:20px;margin:0 0 4px}header p{margin:0;color:#a9adbb;max-width:60ch}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 20px}
+button{background:#232736;color:#e8e6df;border:1px solid #3a3f52;border-radius:6px;padding:6px 12px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#e8913a;color:#14161f;border-color:#e8913a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:8px 20px 28px}
+figure{margin:0;background:#1c1f2b;border:1px solid #2a2e3e;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;aspect-ratio:256/176;background:#262a3c}
+figcaption{padding:8px 10px}figcaption b{display:block}figcaption span{color:#a9adbb;font-size:13px}
+</style></head><body>
+<header><h1>Breakwater &middot; war-axe move list</h1>
+<p>Every animation baked for Breakwater in Iron Litany, played at game speed (60 ticks a second). The orange flash marks each attack's first active frame.</p></header>
+<div class="bar"><button id="face" aria-pressed="false">Facing right</button><button id="slow" aria-pressed="false">Quarter speed</button></div>
+<div class="grid" id="grid"></div>
+<script>
+const CLIPS={"ready": [0, 1, 1, 0], "walk": [1, 16, 1, 0], "away": [17, 16, 1, 0], "toward": [33, 16, 1, 0], "jump": [49, 18, 1, 0], "land": [67, 8, 1, 0], "light1": [75, 20, 1, 0], "light2": [95, 21, 1, 0], "kick": [116, 17, 2, 0], "launcher": [133, 20, 2, 1], "thrust": [153, 20, 2, 1], "airLight": [173, 21, 1, 0], "dive": [194, 32, 2, 0], "landQuake": [226, 19, 1, 0], "quake": [245, 21, 2, 0], "dash": [266, 13, 2, 1], "ram": [279, 15, 2, 0], "nova": [294, 16, 2, 0], "slam": [310, 13, 2, 0], "upper": [323, 15, 2, 0], "grab": [338, 1, 1, 0], "knee": [339, 15, 1, 0], "throw": [354, 17, 1, 0]};
+const MOVES=[["light1", "Light 1", "Forehand chop"], ["light2", "Light 2", "Rising backhand cut"], ["kick", "Light 3", "Heavy front kick"], ["slam", "Piston 3", "Heavy chop"], ["upper", "Piston 4", "Uppercut launcher"], ["launcher", "Heavy", "Rising axe launcher (hold to charge)"], ["thrust", "Forward heavy", "Blender: lunge with the axe spinning"], ["airLight", "Air light", "Downward chop"], ["dive", "Air heavy", "Plunging dive"], ["landQuake", "Dive landing", "Axe-first landing quake"], ["quake", "Special", "Quake: two-handed ground slam"], ["dash", "Dash attack", "Running lunge"], ["ram", "Ram tech", "Shoulder-shield charge"], ["nova", "Desperation", "Axe cyclone"], ["knee", "Grab: knee", "Knee strike while holding"], ["throw", "Grab: throw", "Heave throw"], ["walk", "Walk", ""], ["jump", "Jump", ""], ["land", "Land", ""], ["ready", "Ready", ""]];
+const CONTACT={"light1": 6, "light2": 6, "kick": 10, "launcher": 15, "thrust": 9, "airLight": 4, "dive": 8, "landQuake": 1, "quake": 12, "dash": 3, "ram": 2, "nova": 6, "slam": 8, "upper": 8};
+const img={r:new Image(),l:new Image()};img.r.src='./breakwater-axe-r.webp';img.l.src='./breakwater-axe-l.webp';
+let face='r',slow=false;
+const grid=document.getElementById('grid'),cards=[];
+for(const [id,name,desc] of MOVES){const f=document.createElement('figure');const c=document.createElement('canvas');c.width=256;c.height=176;
+  f.append(c);const cap=document.createElement('figcaption');cap.innerHTML='<b></b><span></span>';cap.querySelector('b').textContent=name;cap.querySelector('span').textContent=desc;f.append(cap);grid.append(f);
+  const [start,count,rate,off]=CLIPS[id];cards.push({id,c,x:c.getContext('2d'),start,count,rate,off,len:Math.max(1,(count-1)*rate+off+1)})}
+document.getElementById('face').onclick=e=>{face=face==='r'?'l':'r';e.target.textContent=face==='r'?'Facing right':'Facing left';e.target.setAttribute('aria-pressed',face==='l')};
+document.getElementById('slow').onclick=e=>{slow=!slow;e.target.setAttribute('aria-pressed',slow)};
+let tick=0,last=performance.now(),acc=0;
+function frame(now){acc+=Math.min(100,now-last)*(slow?0.25:1);last=now;while(acc>=1000/60){acc-=1000/60;tick++}
+  const im=img[face];
+  for(const k of cards){const hold=k.count>1?24:0,T=k.len+hold,t=tick%T,tt=Math.min(t,k.len-1);
+    const cel=k.start+Math.max(0,Math.min(k.count-1,Math.floor((tt-k.off)/k.rate)));
+    k.x.clearRect(0,0,256,176);
+    const ct=CONTACT[k.id];if(ct!=null&&t>=ct&&t<ct+4){k.x.fillStyle='rgba(232,145,58,.25)';k.x.fillRect(0,0,256,176)}
+    if(im.complete&&im.naturalWidth)k.x.drawImage(im,(cel%14)*256,Math.floor(cel/14)*176,256,176,0,0,256,176)}
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>

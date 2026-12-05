@@ -1,0 +1,80 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Breakwater atlas bake</title>
+<!-- Serve the repo root (python3 -m http.server) and run tools/bake-breakwater.cjs. -->
+<script type="importmap">{"imports":{"three":"/armory/vendor/three.module.min.js","three/addons/":"/armory/vendor/addons/"}}</script>
+<body style="margin:0;background:#262a3c">
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {loadRig,applyPose,sampleClip} from './rig.mjs';
+import {CLIPS,CEL} from './breakwater-clips.mjs';
+
+const SS=2; // supersample
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(CEL.w*SS,CEL.h*SS);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=0.82;
+renderer.setClearColor(0x000000,0);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=0.35;
+const key=new THREE.DirectionalLight(0xfff1dc,1.7);key.position.set(-4,9,8);scene.add(key);
+const rim=new THREE.DirectionalLight(0x9cc8ff,1.6);rim.position.set(6,5,-7);scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xbfd6ff,0x3a3040,0.45));
+
+const ppu=CEL.ppu,cam=new THREE.OrthographicCamera(-CEL.px/ppu,(CEL.w-CEL.px)/ppu,CEL.py/ppu,-(CEL.h-CEL.py)/ppu,0.1,100);
+const pitch=CEL.pitch*Math.PI/180;cam.position.set(0,Math.sin(pitch)*30,Math.cos(pitch)*30);cam.lookAt(0,0,0);
+
+const rig=await loadRig('./breakwater-warden.glb');
+const holder=new THREE.Group();holder.add(rig.root);scene.add(holder);
+
+// Ghost copies of the axe for motion smears on fast frames.
+const ghosts=[0,1,2].map(i=>{const g=rig.axe.group.clone(true);g.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.depthWrite=false;o.material.opacity=0.32-i*0.09}});g.visible=false;scene.add(g);return g});
+
+const out=document.createElement('canvas');out.width=CEL.w;out.height=CEL.h;const octx=out.getContext('2d');
+function renderPose(pose,face,smear=[]){
+  if(face<0){pose={...pose,spin:-(pose.spin||0)};smear=smear.map(p=>({...p,spin:-(p.spin||0)}))}
+  holder.rotation.y=(face>0?CEL.yaw:-CEL.yaw)*Math.PI/180;
+  ghosts.forEach(g=>g.visible=false);
+  smear.forEach((p,i)=>{if(i>=ghosts.length)return;applyPose(rig,p);holder.updateMatrixWorld(true);
+    rig.axe.group.updateMatrixWorld(true);const g=ghosts[i];g.matrixAutoUpdate=false;g.matrix.copy(rig.axe.group.matrixWorld);g.matrixWorldNeedsUpdate=true;g.visible=true});
+  applyPose(rig,pose);holder.updateMatrixWorld(true);
+  renderer.render(scene,cam);
+  octx.clearRect(0,0,CEL.w,CEL.h);octx.imageSmoothingQuality='high';octx.drawImage(renderer.domElement,0,0,CEL.w,CEL.h);
+  return out;
+}
+// Axe-tip screen position, used to decide when a frame deserves a smear.
+function tipScreen(pose,face){if(face<0)pose={...pose,spin:-(pose.spin||0)};holder.rotation.y=(face>0?CEL.yaw:-CEL.yaw)*Math.PI/180;applyPose(rig,pose);holder.updateMatrixWorld(true);
+  const v=rig.axe.tip.getWorldPosition(new THREE.Vector3()).project(cam);return [v.x*CEL.w/2,v.y*CEL.h/2]}
+
+function sampleAt(clip,t){return sampleClip(clip,t)}
+// Frames for one clip at its stored rate. A clip with rate 2 keeps every
+// second gameplay tick, offset so the contact tick is always a stored cel.
+function clipFrames(clip){const n=clip.len,r=clip.rate||1,o=clip.contact!=null?clip.contact%r:0;
+  const ticks=[];for(let t=o;t<n;t+=r)ticks.push(t);return {ticks,offset:o,rate:r}}
+
+window.bakeAll=async function(){
+  const index={};let cel=0;const list=[];
+  for(const [name,clip] of Object.entries(CLIPS)){const {ticks,offset,rate}=clipFrames(clip);
+    index[name]=[cel,ticks.length,rate,offset];ticks.forEach(t=>list.push([name,t]));cel+=ticks.length}
+  const cols=CEL.cols,rows=Math.ceil(cel/cols);const sheets={};
+  for(const face of [1,-1]){const sheet=document.createElement('canvas');sheet.width=cols*CEL.w;sheet.height=rows*CEL.h;const sctx=sheet.getContext('2d');
+    list.forEach(([name,t],i)=>{const clip=CLIPS[name];const pose=sampleAt(clip,t);
+      const smear=[];if(clip.smear){const [a,b]=clip.smear;if(t>=a&&t<=b){const p0=tipScreen(pose,face),p1=tipScreen(sampleAt(clip,t-1.5),face);
+        if(Math.hypot(p0[0]-p1[0],p0[1]-p1[1])>9)for(const d of [0.6,1.2,1.8])smear.push(sampleAt(clip,t-d))}}
+      renderPose(pose,face,smear);sctx.drawImage(out,(i%cols)*CEL.w,Math.floor(i/cols)*CEL.h)});
+    sheets[face>0?'r':'l']=sheet.toDataURL('image/png')}
+  return {index,cels:cel,cols,cel:CEL,sheets};
+};
+// Contact sheet of chosen clip ticks for review.
+window.preview=function(items,face=1,cols=6){const c=document.createElement('canvas');c.width=cols*CEL.w;c.height=Math.ceil(items.length/cols)*CEL.h;const x=c.getContext('2d');
+  x.fillStyle='#262a3c';x.fillRect(0,0,c.width,c.height);
+  items.forEach(([name,t],i)=>{const clip=typeof name==='string'?CLIPS[name]:{keys:[name]};const pose=sampleAt(clip,t);
+    let smear=[];if(clip.smear&&t>=clip.smear[0]&&t<=clip.smear[1])smear=[0.6,1.2,1.8].map(d=>sampleAt(clip,t-d));
+    renderPose(pose,face,smear);const ox=(i%cols)*CEL.w,oy=Math.floor(i/cols)*CEL.h;x.drawImage(out,ox,oy);
+    x.strokeStyle='rgba(255,255,255,.15)';x.strokeRect(ox+.5,oy+.5,CEL.w-1,CEL.h-1);
+    x.fillStyle='#ffd36b';x.font='11px monospace';x.fillText((typeof name==='string'?name:'pose')+' '+t,ox+4,oy+12);
+    x.fillStyle='#f55';x.fillRect(ox+CEL.px-2,oy+CEL.py-1,5,2)});
+  return c.toDataURL('image/png')};
+window.READY=true;
+</script>
