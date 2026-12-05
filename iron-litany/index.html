@@ -1049,6 +1049,7 @@ function stepNitroArt(p,dx,dy){
   state.pose={clip,frame,face:p.face,x:Math.abs(x)<.04?0:x,y:Math.abs(y)<.04?0:y};
 }
 function drawNitro(x,y,h,pose,flash=false,glow=null){
+  if(meta.set.art===1)return false;
   if(!nitroFrames.complete||!nitroFrames.naturalWidth)return false;
   const [top,w,cellH,pivotX,pivotY,count]=nitroClips[pose.clip];
   const index=clamp(pose.frame,0,count-1)+(pose.face<0?count:0);
