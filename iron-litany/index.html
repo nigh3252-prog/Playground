@@ -880,7 +880,7 @@ const LAB_CARDS={
  sear:{n:'Searing Strike',short:'SEAR',kind:'light',size:1,slot:'light',el:'thermal',d:'X: punch that ignites the target.'},
  arcjab:{n:'Arc Jab',short:'ARC JAB',kind:'light',size:1,slot:'light',el:'arc',d:'X: quick punch, chains lightning to nearby foes.'},
  cryohook:{n:'Cryo Hook',short:'CRYO',kind:'light',size:1,slot:'light',el:'cryo',d:'X: punch builds Chill; four stacks freeze.'},
- twin:{n:'Twin Strike',short:'TWIN',kind:'light',size:1,slot:'light',count:2,d:'X: grants two ordinary attacks per activation.'},
+ twin:{n:'Twin Strike',short:'TWIN',kind:'light',size:1,slot:'light',count:2,d:'X: two attacks per grant; Live tray: a two-hit punch.'},
  sweep:{n:'Broad Sweep',short:'SWEEP',kind:'light',size:1,slot:'light',d:'X: wider punch catches enemies across lanes.'},
  kick:{n:'Breaker Kick',short:'KICK 3',kind:'light',size:1,slot:'third',d:'X hit 3: heavy kick knocks enemies down and away.'},
  rise:{n:'Rising Fist',short:'RISE 3',kind:'light',size:1,slot:'third',d:'X hit 3: uppercut launches instead of knocking away.'},
@@ -945,6 +945,7 @@ function labMove(p,key,index=0,air=false){
   const c=p.c,base=air?(LAB_CARDS[key].kind==='heavy'?c.airH:c.airL):LAB_CARDS[key].kind==='heavy'?c.heavy:c.L[Math.min(index,1)];
   let mv=Object.assign({},base);
   if(key==='arcjab')Object.assign(mv,{s:Math.max(3,mv.s-2),r:Math.max(4,mv.r-2)});
+  if(key==='twin'&&p.deckLab.mode===1)Object.assign(mv,{rep:2,dmg:Math.max(1,Math.round(mv.dmg*.7)),a:Math.max(4,mv.a)});
   if(key==='sweep')mv.box=[0,58,33,0,44];
   if(key==='kick')mv=Object.assign({},c.L[2]);
   if(key==='rise'||key==='piston')mv=Object.assign({},UPPER,{dmg:key==='piston'?20:14});
