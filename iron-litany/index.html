@@ -359,6 +359,7 @@ function doHits(e,mv,a){const foes=e.team===0?S.enemies:players;
     if(t.down>0&&(t.otg&&mv.tag!=='desp'||!(mv.dive||mv.tag==='special'||mv.radial)))continue;
     const last=a.hit.get(t);if(last!==undefined&&(!mv.rep||a.t-last<mv.rep))continue;
     if(!overlap(e,mv.box,t))continue;a.hit.set(t,a.t);if(t.down>0)t.otg=1;const r=hitEnt(e,t,mv,{dir:mv.radial?(t.x>=e.x?1:-1):e.face,cm:a.ch||0,kmul:a.ch?1+a.ch/15*0.35:1});if(r!=='miss')a.any=true}
+  if(e.deckLab&&a.any&&!a.deckContact){a.deckContact=1;e.deckLab.contact()}
   if(e.team===0)for(const c of S.crates)if(!c.broken&&overlap(e,mv.box,c))breakCrate(c)}
 function pMul(p,t,mv){let m=1;if(p.cid==='paladin')m*=1+0.03*p.valor;if(p.punishing)m*=1.35;if(hasT('servo'))m*=1.1;if(has('k_kinetic')&&(t.z>0||t.down>0))m*=1.3;
   if(has('k_cryo')&&t.frozen>0)m*=2;if(p.tech.has('backstab')&&t.face===p.face&&!t.boss)m*=1.6;if(t.boss&&t.stun>0)m*=1.3;if(t.parried>0)m*=1.5;return m}
@@ -529,7 +530,7 @@ function playerUpdate(p){const I=INP[p.slot];if(p.dead)return;
   p.sx+=(1-p.sx)*0.25;p.sy+=(1-p.sy)*0.25;p.hpG+=(p.hp-p.hpG)*0.05;
   if(p.tech.has('orbit')){p.orbA+=0.09;for(const k of[0,Math.PI]){const ox=p.x+Math.cos(p.orbA+k)*36,oy=p.y+Math.sin(p.orbA+k)*16;
     for(const e of S.enemies)if(!e.dead&&!(e.orbT>S.t)&&Math.abs(e.x-ox)<e.w+8&&Math.abs(e.y-oy)<14&&p.z+22>=e.z&&p.z+22<=e.z+e.h+8){e.orbT=S.t+24;hitEnt(p,e,ORBM,{dir:sgn(e.x-p.x),noHook:1})}}}
-  if(simple()&&!p.dead&&(I.p.heavy||I.p.special)&&I.h.heavy&&I.h.special&&Math.abs((I.lp.heavy??-99)-(I.lp.special??-99))<=5){
+  if(!p.deckLab&&simple()&&!p.dead&&(I.p.heavy||I.p.special)&&I.h.heavy&&I.h.special&&Math.abs((I.lp.heavy??-99)-(I.lp.special??-99))<=5){
     const q=p.act,ok=!q||q.k==='rec'||q.k==='parry'||(q.k==='atk'&&q.mv.tag!=='desp'&&(q.t<=8||q.any));
     if(ok){if(q&&q.k==='atk'&&q.mv.tag==='special'&&q.t<=8)p.mana=Math.min(300,p.mana+100);p.act=null;I.buf.heavy=I.buf.special=null;I.lp.heavy=I.lp.special=-99;doDesp(p)}}
   if(p.act)p.fast=0;
@@ -552,7 +553,7 @@ function playerUpdate(p){const I=INP[p.slot];if(p.dead)return;
     else if(a.k==='rec'){a.t++;p.vx*=0.7;p.vy*=0.6;if(a.t>=a.d)p.act=null}}
   if(!p.act)freeControl(p,I);
   phys(p)}
-function tryCancel(p,I,a){const mv=a.mv,after=a.t>=mv.s+mv.a;if(mv.tag==='desp')return false;
+function tryCancel(p,I,a){if(p.deckLab)return labCancel(p,I,a);const mv=a.mv,after=a.t>=mv.s+mv.a;if(mv.tag==='desp')return false;
   if((a.any||after)&&took(I,'dodge')){startDodge(p,I);return true}
   if((a.any||after)&&took(I,'guard')){if(after&&p.z<=0&&Math.hypot(I.x,I.y)<=0.5)startGuard(p);else startDodge(p,I);return true}
   if(after&&p.z<=0&&took(I,'parry')){startParry(p);return true}
@@ -564,7 +565,7 @@ function tryCancel(p,I,a){const mv=a.mv,after=a.t>=mv.s+mv.a;if(mv.tag==='desp')
   if(mv.tag!=='special'&&a.any&&p.mana>=100&&took(I,'special',10)){doSpecial(p);return true}
   if(took(I,'desp')){doDesp(p);return true}
   return false}
-function freeControl(p,I){const c=p.c,air=p.z>0,mvg=Math.hypot(I.x,I.y)>0.5;let sp=c.spd;
+function freeControl(p,I){if(p.deckLab)return labFree(p,I);const c=p.c,air=p.z>0,mvg=Math.hypot(I.x,I.y)>0.5;let sp=c.spd;
   if(mvg)p.runT++;else p.runT=0;
   if(!I.h[simple()?'guard':'dodge']||!mvg)p.running=0;
   const calm=!S.enemies.some(e=>!e.dead),fast=mvg&&(p.running||calm&&p.runT>12);p.fast=fast?1:0;
@@ -832,7 +833,7 @@ function makeWave(i,elite){const A=ACTS[run.act-1],nt=S.newT,all=meta.set.pace==
   if(elite){const ep=known.length?known:pool;out.push({t:pick(ep),elite:1});if(run.act>=2)out.push({t:pick(ep),elite:1})}
   return shuffle(out)}
 function stageUpdate(){SF++;S.t++;
-  for(const p of players)playerUpdate(p);
+  for(const p of players){if(p.deckLab&&!p.dead)p.deckLab.tick();playerUpdate(p)}
   for(const e of S.enemies)enemyUpdate(e);
   for(const pr of S.projs)if(!pr.dead)projUpdate(pr);
   S.projs=S.projs.filter(p=>!p.dead);
@@ -864,11 +865,89 @@ function finishStage(){const n=S.node;run.nodes++;run.cores+=n.t==='elite'?5:2;
     offerBoons(2,()=>{run.act++;run.map=genMap();run.cur=null;run.msel=0;run.path=[];openGate()},'BOSS DESTROYED');return}
   S.pod={x:S.len-W*0.5,y:GY1-34,k:n.t==='elite'?'tech':n.rw||'boon'}}
 // ---- test lab
-meta.lab=Object.assign({cid:'bulwark',opp:'fencer',n:1,act:1,god:0,fd:0},meta.lab||{});
+
+// ---- Test Lab only: same 5/4/1 deck in three delivery models, fixed seeded order.
+const DECK_NAMES=['Off','Live tray','Bank on draw','Pulse bank'];
+const DECK_DESC=['Original combat, no restrictions.','Active cards permit their input until they leave the tray.','Each admitted card grants a stored action once.','Active cards grant stored actions every 1.2 seconds.'];
+const DECK_DROP=300,DECK_PULSE=72,DECK_CAP={move:360,light:2,heavy:2},DECK_GAIN={move:180,light:1,heavy:1};
+const DECK_COL={move:'#e6b358',light:'#78b8ed',heavy:'#e48b70'},DECK_LABEL={move:'MOVE',light:'STRIKE',heavy:'BASH'};
+function makeLabDeck(mode,clock=0){
+  let seed=0x1a71;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+  const shuffleDeck=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const card=(kind,id)=>({kind,id,size:kind==='heavy'?2:1,phase:0});
+  const opening=[card('move','m1'),card('light','l1'),card('move','m2'),card('heavy','h1')];
+  const rest=shuffleDeck([card('move','m3'),card('move','m4'),card('move','m5'),card('light','l2'),card('light','l3'),card('light','l4')]);
+  const d={mode,clock,active:[],draw:opening.concat(rest),discard:[],pending:null,stock:{move:mode===3?360:0,light:mode===3?2:0,heavy:0},feed:0,denied:0,reason:'',drops:0};
+  const grant=k=>{d.stock[k]=Math.min(DECK_CAP[k],d.stock[k]+DECK_GAIN[k])};
+  d.fill=()=>{let free=5-d.active.reduce((n,c)=>n+c.size,0);
+    while(free>0){if(!d.pending){if(!d.draw.length&&d.discard.length)d.draw=shuffleDeck(d.discard.splice(0));d.pending=d.draw.shift()||null}
+      if(!d.pending||d.pending.size>free)break;
+      const c=d.pending;d.pending=null;c.phase=0;d.active.push(c);free-=c.size;if(mode===2)grant(c.kind)
+    }};
+  d.advance=()=>{const c=d.active.shift();if(c)d.discard.push(c);d.drops++;d.feed=0;d.fill()};
+  d.tick=()=>{if(d.denied>0)d.denied--;if(++d.feed>=DECK_DROP)d.advance();
+    if(mode===3)for(const c of d.active)if(++c.phase>=DECK_PULSE){c.phase=0;grant(c.kind)}};
+  d.available=(k,cost=1)=>mode===1?d.active.some(c=>c.kind===k):d.stock[k]>=cost;
+  d.pay=(k,cost=1)=>{if(!d.available(k,cost))return false;if(mode!==1)d.stock[k]-=cost;return true};
+  d.contact=()=>{if(clock)d.advance()};
+  d.fill();return d;
+}
+function labDenied(p,k){const d=p.deckLab;if(!d.denied||d.reason!==k){d.denied=35;d.reason=k;sfx('bad')}}
+function labPay(p,k,cost=1){if(p.deckLab.pay(k,cost))return true;labDenied(p,k);return false}
+function labLight(p,I,index=0){if(index>1||!labPay(p,'light'))return false;faceIn(p,I);startMove(p,p.c.L[index]);return true}
+function labHeavy(p,I,fast){if(!labPay(p,'heavy'))return false;faceIn(p,I);startMove(p,p.c.heavy,fast);return true}
+function labDodge(p,I){if(p.z>0&&p.airDodge>=1)return false;if(!labPay(p,'move',30))return false;startDodge(p,I);return true}
+function labFree(p,I){
+  const air=p.z>0,mag=Math.min(1,Math.hypot(I.x,I.y)),sp=p.c.spd;
+  p.fast=0;p.running=0;p.runT=0;
+  if(!air){
+    if(Math.abs(I.x)>.2)p.face=sgn(I.x);
+    const can=mag>.08&&p.deckLab.pay('move',1);
+    p.vx=can?I.x*sp:0;p.vy=can?I.y*sp*.72:0;
+    if(mag>.08&&!can)labDenied(p,'move');
+  }else{p.vx*=.97;p.vy=0}
+  if(took(I,'dodge')){labDodge(p,I);return}
+  if(!air&&took(I,'parry')){startParry(p);return}
+  if(took(I,'guard')){if(mag>.5)labDodge(p,I);else if(!air)startParry(p);return}
+  if(took(I,'light')){if(!air)labLight(p,I);return}
+  if(took(I,'heavy')){if(!air)labHeavy(p,I);return}
+  // No jump, directional heavy, grab, running attack, Arcana or Super in the starter experiment.
+}
+function labCancel(p,I,a){
+  const mv=a.mv,after=a.t>=mv.s+mv.a;
+  if((a.any||after)&&took(I,'dodge'))return labDodge(p,I);
+  if((a.any||after)&&took(I,'guard')){if(Math.hypot(I.x,I.y)>.5)return labDodge(p,I);if(after&&p.z<=0){startParry(p);return true}}
+  if(after&&p.z<=0&&took(I,'parry')){startParry(p);return true}
+  if(mv.chain===0&&(after||a.any)&&took(I,'light',12))return labLight(p,I,1);
+  if(mv.tag==='light'&&a.any&&took(I,'heavy',12))return labHeavy(p,I,1);
+  return false;
+}
+function drawLabDeck(p){
+  const d=p.deckLab;if(!d)return;
+  const x=171,y=65,w=58,h=29,g=2;
+  ctx.fillStyle='rgba(7,10,17,.85)';ctx.fillRect(x-5,y-13,308,66);
+  txt(DECK_NAMES[d.mode].toUpperCase()+'  ·  '+(d.clock?'HIT + IDLE':'TIMED'),x,y-4,9,'#b9c6d9');
+  let slot=0;
+  for(let i=0;i<5;i++){ctx.strokeStyle='#45505e';ctx.strokeRect(x+i*(w+g),y,w,h)}
+  for(const c of d.active){const xx=x+slot*(w+g),ww=c.size*(w+g)-g;ctx.fillStyle='#1e2835';ctx.fillRect(xx,y,ww,h);ctx.strokeStyle=DECK_COL[c.kind];ctx.strokeRect(xx,y,ww,h);
+    txt(DECK_LABEL[c.kind],xx+ww/2,y+13,10,DECK_COL[c.kind],'center');
+    if(d.mode===3){ctx.fillStyle='#10141c';ctx.fillRect(xx+3,y+h-5,ww-6,3);ctx.fillStyle=DECK_COL[c.kind];ctx.fillRect(xx+3,y+h-5,(ww-6)*c.phase/DECK_PULSE,3)}
+    else txt(d.mode===1?'LIVE':'BANKED',xx+ww/2,y+24,7,'#c0c6d0','center');
+    slot+=c.size}
+  if(d.pending&&slot<5){const xx=x+slot*(w+g);ctx.setLineDash([3,3]);ctx.strokeStyle=DECK_COL[d.pending.kind];ctx.strokeRect(xx,y,w,h);ctx.setLineDash([]);txt('WAIT',xx+w/2,y+18,9,DECK_COL[d.pending.kind],'center')}
+  ctx.fillStyle='#374250';ctx.fillRect(x,y+h+3,298,2);ctx.fillStyle='#c4d4e5';ctx.fillRect(x,y+h+3,298*d.feed/DECK_DROP,2);
+  const status=(k,cost)=>d.mode===1?(d.available(k,cost)?'LIVE':'—'):k==='move'?(d.stock.move/60).toFixed(1)+'s':String(d.stock[k])+'/'+DECK_CAP[k];
+  txt('MOVE '+status('move',1),x,y+46,10,DECK_COL.move);
+  txt('X '+status('light',1),x+111,y+46,10,DECK_COL.light);
+  txt('Y '+status('heavy',1),x+208,y+46,10,DECK_COL.heavy);
+  if(d.denied)txt('NEED '+DECK_LABEL[d.reason],W/2,y+59,10,'#ff9b80','center');
+}
+
+meta.lab=Object.assign({cid:'bulwark',opp:'fencer',n:1,act:1,god:0,fd:0,deck:0,deckClock:0},meta.lab||{});
 const LABO=()=>{const k=Object.keys(FOES);return[...k.filter(t=>!FOES[t].rival),'mixed',...k.filter(t=>FOES[t].rival),'rivals']};
 const oppName=o=>o==='mixed'?'Mixed foes':o==='rivals'?'Mixed rivals':FOES[o].n+(FOES[o].rival?' · rival':'');
-function openLab(idx=0){const L=meta.lab,ids=Object.keys(CHARS);if(!CHARS[L.cid])L.cid=ids[0];if(!LABO().includes(L.opp))L.opp='fencer';
-  const cyc=(k,arr)=>d=>{const i=arr.indexOf(L[k]);L[k]=arr[(i+d+arr.length)%arr.length];save();openLab(menu.idx)};
+function openLab(idx=0){const L=meta.lab,ids=Object.keys(CHARS);if(!CHARS[L.cid])L.cid=ids[0];if(!LABO().includes(L.opp))L.opp='fencer';if(![0,1,2,3].includes(L.deck))L.deck=0;if(L.deck)L.cid='bulwark';
+  const cyc=(k,arr)=>d=>{const i=arr.indexOf(L[k]);L[k]=arr[(i+d+arr.length)%arr.length];if(k==='deck'&&L.deck)L.cid='bulwark';if(k==='cid'&&L.cid!=='bulwark')L.deck=0;save();openLab(menu.idx)};
   const items=[{t:'Frame',s:'< '+CHARS[L.cid].n+' >',d:CHARS[L.cid].role,col:CHARS[L.cid].col,cyc:cyc('cid',ids)},
     {t:'Opponent',s:'< '+oppName(L.opp)+' >',d:FOES[L.opp]&&FOES[L.opp].rival?RIVD[L.opp]:L.opp==='rivals'?'A random rival each time.':'Regular foes, as they appear in a run.',col:'#ff7a5a',cyc:cyc('opp',LABO())},
     {t:'Count',s:'< '+L.n+' >',d:'How many at once. A new round starts when all are down.',col:'#ffd36b',cyc:cyc('n',[1,2,3,5,8])},
@@ -876,11 +955,12 @@ function openLab(idx=0){const L=meta.lab,ids=Object.keys(CHARS);if(!CHARS[L.cid]
     {t:'Frame data',s:'< '+(L.fd?'On':'Off')+' >',d:'Shows wind-up, active and recovery frames of your last move, and whether it was counter-hit.',col:'#9ff',cyc:cyc('fd',[0,1])},
     {t:'Damage to you',s:'< '+(L.god?'Counted only':'Normal')+' >',d:'Counted only: hits land and are tallied, but your health never drops.',col:'#5ef08a',cyc:cyc('god',[0,1])}];
   items.forEach(it=>it.f=()=>it.cyc(1));
+  items.push({t:'Starter deck',s:'< '+DECK_NAMES[L.deck]+' >',d:DECK_DESC[L.deck]+' Uses the heavy frame (Breakwater on this branch).',col:'#e6b358',cyc:cyc('deck',[0,1,2,3]),f:()=>cyc('deck',[0,1,2,3])(1)},{t:'Deck feed',s:'< '+(L.deckClock?'Hit + idle':'Timed')+' >',d:'Timed: drop every 5s. Hit + idle: one drop per connected attack, or after 5s without one, so you cannot get stuck.',col:'#78b8ed',cyc:cyc('deckClock',[0,1]),f:()=>cyc('deckClock',[0,1])(1)});
   items.push({t:'Start',s:'',d:'Your Settings (aggression, damage, wind-up) apply here too.',col:'#5ef08a',f:startLab},{t:'Back',s:'',d:'',col:'#888',f:openHub});
   openMenu({title:'TEST LAB',sub:'Left / right (or tap) to change.',items,layout:'list',back:openHub,bg:()=>drawBackdrop(L.act-1),idx,cyc:1})}
-function startLab(){const L=meta.lab;pcids[0]=L.cid;if(pcids[1]===L.cid)pcids[1]=Object.keys(CHARS).find(k=>k!==L.cid);
+function startLab(){const L=meta.lab;if(L.deck)L.cid='bulwark';pcids[0]=L.cid;if(pcids[1]===L.cid)pcids[1]=Object.keys(CHARS).find(k=>k!==L.cid);
   run={lab:1,act:L.act,scrap:0,cores:0,kills:0,rerolls:0,failsafe:0,boons:{},pass:new Set(),map:null,cur:null,msel:0,path:[],nodes:0,techTurn:0,usedEv:new Set(),seen:new Set(Object.keys(FOES)),intro:new Set(),fights:9,trinkets:new Set()};
-  players=[mkPlayer(0,L.cid)];if(p2on)players.push(mkPlayer(1,pcids[1]));S=null;menu=null;startStage({t:'lab'})}
+  players=[mkPlayer(0,L.cid)];if(L.deck)players[0].deckLab=makeLabDeck(L.deck,L.deckClock);if(p2on)players.push(mkPlayer(1,pcids[1]));S=null;menu=null;startStage({t:'lab'})}
 function labSpawn(){const L=meta.lab,k=Object.keys(FOES),reg=k.filter(t=>!FOES[t].rival),riv=k.filter(t=>FOES[t].rival);S.lab.round++;S.lab.t=0;
   for(let i=0;i<L.n;i++){const t=L.opp==='mixed'?pick(reg):L.opp==='rivals'?pick(riv):L.opp,sd=i%2?-1:1;S.enemies.push(mkEnemy(t,sd<0?-30-i*10:W+30+i*10,rr(GY0+10,GY1-10),false))}}
 // rooms: rewards, stations and doors live in the world
@@ -1006,7 +1086,7 @@ function endRun(win,ab){meta.cores+=run.cores;meta.best=Math.max(meta.best,run.a
 function openMenu(o){menu=Object.assign({title:'',sub:'',idx:0,layout:'cards'},o);layoutMenu(menu);mode='menu';clearBuf()}
 function layoutMenu(m){const n=m.items.length;
   if(m.layout==='cards'){const gap=10,cw=Math.min(190,(W-40-(n-1)*gap)/n),tot=n*cw+(n-1)*gap,x0=(W-tot)/2;m.items.forEach((it,i)=>it.r=[x0+i*(cw+gap),92,cw,200])}
-  else if(m.layout==='list'){const rw=460,rh=n>4?30:38,y0=n>5?74:84,x0=m.lx!=null?m.lx:(W-rw)/2;m.items.forEach((it,i)=>it.r=[x0,y0+i*(rh+5),m.lw||rw,rh])}
+  else if(m.layout==='list'){const rw=460,rh=m.title==='TEST LAB'&&n>8?19:n>4?30:38,y0=n>5?74:84,x0=m.lx!=null?m.lx:(W-rw)/2;m.items.forEach((it,i)=>it.r=[x0,y0+i*(rh+5),m.lw||rw,rh])}
   m.idx=clamp(m.idx,0,n-1)}
 function spatial(items,idx,dx,dy){const a=items[idx].r,ax=a[0]+a[2]/2,ay=a[1]+a[3]/2;let best=idx,bd=1e9;
   items.forEach((it,i)=>{if(i===idx)return;const bx=it.r[0]+it.r[2]/2,by=it.r[1]+it.r[3]/2,vx=bx-ax,vy=by-ay,al=vx*dx+vy*dy;if(al<=4)return;const d=al+Math.abs(vx*dy-vy*dx)*2.2;if(d<bd){bd=d;best=i}});return best}
@@ -1346,6 +1426,7 @@ function drawStage(){if(!S)return;const sx=S.shake?(R()-0.5)*S.shake*2:0,sy=S.sh
   drawHUD()}
 function drawHUD(){players.forEach((p,i)=>drawPanel(p,i===0?8:W-212,8));
   if(run.lab){txt('TEST LAB  ·  ROUND '+S.lab.round,W/2,18,12,'#7fd0ff','center');txt('Damage taken '+S.lab.taken+'  ·  Downs '+S.lab.deaths,W/2,32,10,'#c9ced8','center',600);
+    if(players[0].deckLab)drawLabDeck(players[0]);
     const lf=S.lab.last;if(meta.lab.fd&&lf&&lf.s!=null)txt(lf.n+(lf.raw?' (raw)':'')+'  ·  wind-up '+lf.s+'  active '+lf.a+'  recovery '+lf.r+(lf.ch?'  ·  COUNTER-HIT':''),W/2,46,10,lf.ch?'#ff7a5a':'#9ff','center',600)}
   else{txt('ACT '+ROM[run.act],W/2,18,12,'#fff','center');txt(run.scrap+' scrap  ·  '+run.cores+' cores',W/2,32,10,'#c9ced8','center',600)}
   const b=S&&S.boss;if(b&&!b.dead){const bw=360,x=(W-bw)/2,y=H-22;txt(b.def.n,W/2,y-6,11,'#fff','center');ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(x-2,y-2,bw+4,12);ctx.fillStyle=b.ph2?'#ff3a3a':'#e8463a';ctx.fillRect(x,y,bw*Math.max(0,b.hp/b.maxhp),8);
@@ -1460,7 +1541,7 @@ let acc=0,last=performance.now(),SPD=1;
 function frame(now){acc+=Math.min(100,now-last)*SPD;last=now;let n=0;while(acc>=1000/60&&n<4*SPD){acc-=1000/60;n++;try{tick()}catch(e){console.error(e.stack||e)}}if(n>=4*SPD)acc=0;try{render()}catch(e){console.error(e)}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 if(document.fonts&&document.fonts.load)document.fonts.load(F(20)).catch(()=>{});
-window.__IL={speed:v=>{SPD=v},openLab,startLab,labSpawn,rivalAI,doHits,areaHit,LANDQ,COUNTER,doParry,curPreset,openSettings,meta:()=>meta,hitEnt,mkEnemy,startMove,FOES,CHARS,get:()=>({mode,run,S,players,menu}),startRun,enterNode,openHub,finishStage,kill,INP,keys};
+window.__IL={makeLabDeck,speed:v=>{SPD=v},openLab,startLab,labSpawn,rivalAI,doHits,areaHit,LANDQ,COUNTER,doParry,curPreset,openSettings,meta:()=>meta,hitEnt,mkEnemy,startMove,FOES,CHARS,get:()=>({mode,run,S,players,menu}),startRun,enterNode,openHub,finishStage,kill,INP,keys};
 }
 </script>
 </body></html>
