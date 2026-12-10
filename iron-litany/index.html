@@ -989,7 +989,7 @@ function makeStanceDeck(){
   d.next=kind=>d.active.find(c=>!c.spent&&STANCE_CARDS[c.key].kind===kind);
   d.take=kind=>{const c=d.next(kind);if(!c)return null;c.spent=true;return c.key};
   d.gems=()=>d.active.filter(c=>!c.spent&&STANCE_CARDS[c.key].kind==='gem').map(c=>c.key);
-  d.hasEffect=k=>k==='armor'&&d.drive==='hide'&&d.move>0;
+  d.hasEffect=k=>k==='armor'&&d.drive==='hide';
   d.pay=(kind,cost)=>{
     const field=kind==='stance'?'stamina':'move',load=kind==='stance'?'stance':'drive';
     if(d[field]+1e-8<cost){const c=d.next(kind);if(!c||STANCE_CARDS[c.key].energy<cost)return false;
