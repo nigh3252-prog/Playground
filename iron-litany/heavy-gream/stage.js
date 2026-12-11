@@ -35,15 +35,20 @@ function disposeRenderer(renderer) {
   if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
 }
 
+function createSpriteTexture(canvas) {
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.generateMipmaps = false;
+  texture.minFilter = THREE.LinearFilter;
+  return texture;
+}
+
 function createSprite(geometry, camera) {
   const canvas = document.createElement("canvas");
   canvas.width = 1;
   canvas.height = 1;
   const context = canvas.getContext("2d");
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.generateMipmaps = false;
-  texture.minFilter = THREE.LinearFilter;
+  const texture = createSpriteTexture(canvas);
   const material = new THREE.MeshBasicMaterial({
     map: texture,
     transparent: true,
@@ -57,15 +62,24 @@ function createSprite(geometry, camera) {
 }
 
 function paintSprite(sprite, draw, bounds, ratio) {
-  const { canvas, context, texture } = sprite;
+  const { canvas, context } = sprite;
   // Align each local canvas to the original pixel grid. Grow in blocks so
   // scrolling past a fractional pixel never reallocates the texture.
   const left = Math.floor(bounds.left * ratio) - 1;
   const top = Math.floor(bounds.top * ratio) - 1;
   const width = Math.ceil(bounds.width * ratio) + 3;
   const height = Math.ceil(bounds.height * ratio) + 3;
-  if (width > canvas.width) canvas.width = Math.ceil(width / 16) * 16;
-  if (height > canvas.height) canvas.height = Math.ceil(height / 16) * 16;
+  if (width > canvas.width || height > canvas.height) {
+    // WebGL textures have immutable storage after their first upload. A pooled
+    // pickup canvas can grow into an enemy or reward card; replace the texture
+    // rather than uploading a larger image into its old GPU allocation.
+    sprite.texture.dispose();
+    if (width > canvas.width) canvas.width = Math.ceil(width / 16) * 16;
+    if (height > canvas.height) canvas.height = Math.ceil(height / 16) * 16;
+    sprite.texture = createSpriteTexture(canvas);
+    sprite.mesh.material.map = sprite.texture;
+    sprite.mesh.material.needsUpdate = true;
+  }
 
   context.resetTransform();
   context.clearRect(0, 0, canvas.width, canvas.height);
@@ -80,7 +94,7 @@ function paintSprite(sprite, draw, bounds, ratio) {
   } finally {
     context.restore();
   }
-  texture.needsUpdate = true;
+  sprite.texture.needsUpdate = true;
   return {
     x: (left + canvas.width / 2) / ratio,
     y: (top + canvas.height / 2) / ratio

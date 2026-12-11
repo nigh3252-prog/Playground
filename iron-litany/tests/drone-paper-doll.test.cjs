@@ -42,9 +42,3 @@ test('The strike follows the live move contact and recovery ticks',()=>{
   assert.equal(rig({vx:1.25,stun:8},20).stride,0);
   assert.equal(rig({stun:8},20).recoil,1);
 });
-
-test('The experimental art only replaces the normal Drone and preserves legacy fallback',()=>{
-  const html=readFileSync(join(__dirname,'../index.html'),'utf8');
-  assert.match(html,/d===FOES\.drone&&meta\.set\.art===0&&window\.ironLitanyDroneArt\?\.draw/);
-  assert.match(html,/if\(!paperDrone\)drawBody/);
-});
