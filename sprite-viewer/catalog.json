@@ -709,6 +709,46 @@
       "kind": "archive",
       "path": "./archive/drive-a3520a10ad.html",
       "description": "Includes Pose Compare, Try Again, walking and parts. Original Drive export: scarlet-parasol-paper-doll.html"
+    },
+    {
+      "id": "iron-haul-original-puppet",
+      "group": "iron-haul",
+      "name": "Iron Haul",
+      "family": "Original animation labs",
+      "variant": "Original puppet",
+      "kind": "archive",
+      "path": "./archive/iron-haul-original-puppet.html",
+      "description": "Earlier assembled Character 5 walk prototype, with a Pause control. Original Drive export: Character_5_Puppet.html"
+    },
+    {
+      "id": "iron-haul-generated-v3",
+      "group": "iron-haul",
+      "name": "Iron Haul",
+      "family": "Original animation labs",
+      "variant": "Generated-only v3",
+      "kind": "archive",
+      "path": "./archive/iron-haul-generated-v3.html",
+      "description": "Generated-only Character 5 walk prototype. Original Drive export: Character_5_Generated_Only_Puppet_v3.html"
+    },
+    {
+      "id": "iron-haul-attack-puppet",
+      "group": "iron-haul",
+      "name": "Iron Haul",
+      "family": "Original animation labs",
+      "variant": "Seven-clip attack puppet",
+      "kind": "archive",
+      "path": "./archive/iron-haul-attack-puppet.html",
+      "description": "Idle, walk, ground pound, chain sweep, stomp, haymaker and brace. Original Drive export: Character_5_Puppet_v4.html"
+    },
+    {
+      "id": "iron-haul-editor-v4",
+      "group": "iron-haul",
+      "name": "Iron Haul",
+      "family": "Original animation labs",
+      "variant": "Rig Editor v4",
+      "kind": "archive",
+      "path": "./archive/iron-haul-editor-v4.html",
+      "description": "Pose and rig editor edition with joint, pivot, layer and piece tools. Original Drive export: Character_5_Rig_Editor_v4.html"
     }
   ]
 }
