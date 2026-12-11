@@ -57,3 +57,17 @@ test('Brute winds up and hits on the current move clock and distinguishes slam f
  assert.equal(left[0].step,left[3].step);
  assert.equal(rig.pose('brute',{h:48,w:22,vx:.85,stun:8},10).gait,0);
 });
+test('Both walk cycles visibly pick up and plant alternate feet at their real movement speeds',()=>{
+ const {rig}=boot();
+ for(const [kind,h,w,vx,period] of [['gunner',32,13,1,32],['brute',48,22,.85,45]]){
+   const frames=Array.from({length:period},(_,t)=>rig.pose(kind,{h,w,vx},t));
+   const foot=frames.map(p=>p.legs[2]);
+   assert.ok(Math.max(...foot.map(f=>f.step))-Math.min(...foot.map(f=>f.step))>=37,kind+' stride');
+   assert.ok(Math.max(...foot.map(f=>f.lift))>=15,kind+' foot clearance');
+   assert.ok(frames.some(p=>p.legs[2].lift>10&&p.legs[3].lift===0),kind+' alternates supports');
+   assert.ok(frames.some(p=>p.legs[3].lift>10&&p.legs[2].lift===0),kind+' transfers weight');
+ }
+ const red=Array.from({length:45},(_,t)=>rig.pose('brute',{h:48,w:22,vx:.85},t).arms);
+ assert.ok(red.some(([near,far])=>near.tip[1]<-16&&far.tip[1]===-8));
+ assert.ok(red.some(([near,far])=>far.tip[1]<-21&&near.tip[1]===-3));
+});

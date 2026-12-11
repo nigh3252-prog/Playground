@@ -32,21 +32,21 @@
       if(tick>=contact)wind=0;
     }
     const bore=-.20*(1-hit)+.09*wind-.16*recoil+.22*fall;
-    const muzzle={x:((e.w||13)+6)/k-12*recoil,y:-55-13*(1-hit)+5*wind-4*recoil};
+    const muzzle={x:((e.w||13)+6)/k-12*recoil,y:-55-13*(1-hit)+5*wind-4*recoil-10*gait};
     const period=kind==='gunner'?32:45;
     const legs=Array.from({length:4},(_,i)=>{
       const near=i>=2,front=i%2===1;
       const u=((t/period+(front===near?0:.5))%1+1)%1,st=u<.62;
-      const f=st?u/.62:(u-.62)/.38, ext=kind==='gunner'?12:9;
-      return {near,front,step:gait*(st?mix(ext,-ext,f):mix(-ext,ext,ease(f))),lift:st?0:gait*7*Math.sin(f*Math.PI)};
+      const f=st?u/.62:(u-.62)/.38, ext=kind==='gunner'?24:22;
+      return {near,front,step:gait*(st?mix(ext,-ext,f):mix(-ext,ext,ease(f))),lift:st?0:gait*(kind==='gunner'?20:18)*Math.sin(f*Math.PI)};
     });
     const slam=mv?.fx==='slam';
     const arms=Array.from({length:2},(_,i)=>{
       const far=i===1, depth=far?-5:0;
-      const wag=gait*Math.sin(t/45*Math.PI*2+(far?Math.PI:0));
+      const step=legs[far?1:3];
       const w=wind*(1-hit);
-      const tip=[mix((far?-65:40)+11*wag-(far?9:31)*w,(slam?54:76)-(far?18:0),hit),
-        mix(-3+depth-4*Math.max(0,wag)-91*w,(slam?0:-30)+depth,hit)];
+      const tip=[mix((far?-65:40)+step.step*.92-(far?9:31)*w,(slam?54:76)-(far?18:0),hit),
+        mix(-3+depth-step.lift-91*w,(slam?0:-30)+depth,hit)];
       return {far,tip};
     });
     return {gait,wind:wind*(1-hit),hit,recoil,fall,stagger,bore,muzzle,legs,arms};
@@ -57,7 +57,7 @@
     const p=pose(kind,e,t),g=kind==='gunner', assets=g?gun:big;
     const dip=p.wind*(g?3:5), bob=(1-Math.cos(t/(g?32:45)*Math.PI*4))*p.gait*(g?1.4:1.9);
     const rootX=(g?-7:-4)+(g?-6*p.recoil:8*p.hit)-6*p.stagger;
-    const rootY=(g?-38:-54)-bob+dip+4*p.stagger+(g?2*p.recoil:10*p.hit);
+    const rootY=(g?-38:-54)-bob-(g?14:9)*p.gait+dip+4*p.stagger+(g?2*p.recoil:10*p.hit);
     const flash=e.flash>0||e.dead&&e.deadT<6;
     ctx.save();
     try{
