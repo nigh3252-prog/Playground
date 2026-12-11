@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no,viewport-fit=cover"
+  />
+  <title>Iron Litany • Undertow</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #080e1b;
+      color: #fff;
+      font: bold 13px monospace;
+    }
+    main {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    canvas {
+      width: min(100vw, 177.7778dvh);
+      aspect-ratio: 16/9;
+      display: block;
+    }
+    button,
+    #stick {
+      color: #fff;
+      background: #101a30ba;
+      border: 1px solid #c8f9ff80;
+      border-radius: 50%;
+      font: inherit;
+    }
+    button:active,
+    .held {
+      background: #138281;
+    }
+    nav {
+      position: fixed;
+      right: 2%;
+      top: 2%;
+      display: flex;
+      gap: 6px;
+    }
+    nav button {
+      width: 36px;
+      height: 36px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    #touch {
+      display: none;
+      --s: min(13vw, 15dvh, 84px);
+    }
+    #touch button,
+    #stick {
+      position: fixed;
+      width: var(--s);
+      height: var(--s);
+      right: calc(12px + var(--x) * var(--s));
+      bottom: calc(10px + var(--y) * var(--s));
+      font-size: clamp(10px, 1.5vw, 14px);
+    }
+    #touch #stick {
+      left: 1.5vw;
+      bottom: 6dvh;
+      width: calc(var(--s) * 1.9);
+      height: calc(var(--s) * 1.9);
+      background: #0c172969;
+    }
+    #knob {
+      position: absolute;
+      inset: 28%;
+      background: #c3faf89e;
+      border-radius: 50%;
+    }
+    @media (pointer: coarse) {
+      #touch {
+        display: block;
+      }
+    }
+    @media (orientation: portrait) {
+      main {
+        align-items: start;
+        padding-top: 17dvh;
+      }
+      #touch {
+        --s: 21vw;
+      }
+      #stick {
+        bottom: 10dvh !important;
+      }
+    }
+  </style>
+  <main>
+    <canvas
+      width="960"
+      height="540"
+      aria-label="Iron Litany Undertow combat arena"
+    ></canvas>
+  </main>
+  <div id="touch">
+    <div id="stick"><div id="knob"></div></div>
+    <button
+      data-key="attack"
+      style="--x: 1.62; --y: 0.81; border-color: #79ffec"
+    >
+      HIT
+    </button>
+    <button
+      data-key="special"
+      style="--x: 0.81; --y: 1.62; border-color: #ffd379"
+    >
+      REEL
+    </button>
+    <button data-key="dash" style="--x: 0; --y: 0.81">DASH</button>
+    <button data-key="jump" style="--x: 0.81; --y: 0">JUMP</button>
+  </div>
+  <nav>
+    <button id="audio" aria-label="Toggle sound">♫</button
+    ><button id="full" aria-label="Fullscreen">⛶</button
+    ><button id="pause" aria-label="Pause or resume">II</button>
+  </nav>
+  <script type="module" src="game.mjs"></script>
+</html>
