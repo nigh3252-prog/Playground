@@ -107,6 +107,19 @@ function disposeSprite(sprite) {
   sprite.texture.dispose();
 }
 
+// Use the same world-space view as the Canvas2D floor and effects, but
+// project directly into the final screen buffer so wide fields don't crop.
+export function updateStageProjection(camera, view, width, height) {
+  const left = view?.left ?? 0, right = view?.right ?? width;
+  const top = view?.top ?? 0, bottom = view?.bottom ?? height;
+  const next = [(left - width / 2) * METERS_PER_PIXEL, (right - width / 2) * METERS_PER_PIXEL,
+    (height / 2 - top) * METERS_PER_PIXEL, (height / 2 - bottom) * METERS_PER_PIXEL];
+  if (camera.left === next[0] && camera.right === next[1]
+      && camera.top === next[2] && camera.bottom === next[3]) return;
+  [camera.left, camera.right, camera.top, camera.bottom] = next;
+  camera.updateProjectionMatrix();
+}
+
 export async function createHeavyGreamStage(width = 640, height = 360) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   let assets;
@@ -265,6 +278,7 @@ export async function createHeavyGreamStage(width = 640, height = 360) {
     updateActors(frame.entries);
     const now = Number.isFinite(frame.clock) ? frame.clock * 1000 / 60 : performance.now();
     updateSprites(frame.entries, now);
+    updateStageProjection(camera, frame.view, width, height);
     renderer.render(scene, camera);
     if (renderer.getContext().isContextLost()) return false;
 
