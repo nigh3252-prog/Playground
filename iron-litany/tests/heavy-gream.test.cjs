@@ -9,6 +9,7 @@ const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
 const inspect = `
 Object.assign(window.__IL, {
   openLab, playerUpdate, startStage, landP, startDodge,
+  menuUpdate, scrollMenu, menuItemVisible, clearTap:()=>{tap=null},
   frames: typeof frameChoices === 'undefined' ? [] : frameChoices,
   pose: typeof heavyGreamPose === 'undefined' ? null : heavyGreamPose,
 });
@@ -23,7 +24,9 @@ const motions = Object.fromEntries(Object.entries({
 
 function boot() {
   const ctx = new Proxy({}, {get:() => () => {}});
-  const el = {style:{},addEventListener(){},getContext:() => ctx};
+  const listeners = new Map();
+  const el = {style:{},addEventListener(name,fn){listeners.set(name,fn)},getContext:() => ctx,
+    getBoundingClientRect:()=>({left:0,top:0,width:640,height:360}),setPointerCapture(){}};
   const math = Object.create(Math);
   math.random = () => .5;
   const env = {document:{getElementById:() => el,querySelectorAll:() => [],documentElement:el},
@@ -31,7 +34,7 @@ function boot() {
     devicePixelRatio:1,performance:{now:() => 0},setTimeout(){},addEventListener(){},requestAnimationFrame(){},
     Image:class {},console,Math:math};
   vm.runInNewContext(script.replace(/}\s*$/, inspect),env);
-  return env.window.__IL;
+  return Object.assign(env.window.__IL,{dispatch:(name,values)=>listeners.get(name)({preventDefault(){},pointerType:'touch',pointerId:1,...values})});
 }
 
 function ready(room = 'fight', id = 'heavy-gream') {
@@ -224,4 +227,80 @@ test('the rendered pose holds between simulation steps during a grounded charge'
   advance(1);
   assert.equal(p.act.ch,1);
   assert.equal(pose(.75).tick,pose().tick);
+});
+
+test('long settings lists scroll to Back with directional navigation and preserve their viewport when cycling',()=>{
+  const il=boot();
+  il.openSettings();
+  const m=il.get().menu;
+  assert.equal(m.items.length,11);
+  assert.equal(m.visibleRows,6);
+  const I=il.INP[0];
+  for(let i=0;i<10;i++){
+    I.y=1;il.menuUpdate();I.y=0;il.menuUpdate();
+  }
+  assert.equal(m.items[m.idx].t,'Back');
+  assert.equal(m.scroll,m.maxScroll);
+  for(let i=m.scroll;i<m.items.length;i++){
+    assert.ok(il.menuItemVisible(m,i));
+    assert.ok(m.items[i].r[1]+m.items[i].r[3]<=280);
+  }
+  assert.equal(il.menuItemVisible(m,0),false);
+  il.openSettings(8);
+  const current=il.get().menu;
+  current.items[8].cyc(1);
+  assert.equal(il.get().menu.idx,8);
+  assert.equal(il.get().menu.scroll,current.scroll);
+});
+
+test('settings swipe and wheel scroll without activating rows; visible Back can be tapped',()=>{
+  const il=boot();
+  let wentBack=false;
+  il.openSettings(0,()=>{wentBack=true});
+  const m=il.get().menu;
+  const initial={...il.meta().set};
+  il.dispatch('pointerdown',{clientX:300,clientY:245});
+  il.dispatch('pointermove',{clientX:300,clientY:95});
+  il.dispatch('pointerup',{clientX:300,clientY:95});
+  il.menuUpdate();
+  assert.equal(m.scroll,m.maxScroll);
+  assert.deepEqual({...il.meta().set},initial);
+  il.dispatch('wheel',{deltaY:-100});
+  assert.equal(m.scroll,m.maxScroll-1);
+  il.dispatch('wheel',{deltaY:100});
+  const [x,y,w,h]=m.items.at(-1).r;
+  for(let i=0;i<2;i++){
+    il.dispatch('pointerdown',{clientX:x+w/2,clientY:y+h/2});
+    il.dispatch('pointerup',{clientX:x+w/2,clientY:y+h/2});
+    il.menuUpdate();il.clearTap();
+  }
+  assert.ok(wentBack);
+});
+
+test('pooled card textures are replaced on canvas growth and reused at stable dimensions',()=>{
+  const stage=readFileSync(join(__dirname,'../heavy-gream/stage.js'),'utf8');
+  const functions=stage.slice(stage.indexOf('function createSpriteTexture('),stage.indexOf('function disposeSprite('));
+  const created=[];
+  class CanvasTexture {
+    constructor(canvas){this.canvas=canvas;this.disposed=false;created.push(this)}
+    dispose(){this.disposed=true}
+  }
+  const {createSpriteTexture,paintSprite}=vm.runInNewContext(functions+'\n;({createSpriteTexture,paintSprite})',{THREE:{CanvasTexture}});
+  const canvas={width:1,height:1},context=new Proxy({}, {get:()=>()=>{}});
+  const texture=createSpriteTexture(canvas);
+  const sprite={canvas,context,texture,mesh:{material:{map:texture}}};
+  const paint=(width,height)=>paintSprite(sprite,()=>{},{left:0,top:0,width,height},1);
+  paint(12,12);
+  const pickup=sprite.texture;
+  assert.ok(texture.disposed);
+  paint(80,100);
+  assert.ok(pickup.disposed);
+  assert.notEqual(sprite.texture,pickup);
+  assert.equal(sprite.mesh.material.map,sprite.texture);
+  assert.equal(sprite.texture.needsUpdate,true);
+  const enemy=sprite.texture,count=created.length;
+  paint(12,12);
+  assert.equal(sprite.texture,enemy);
+  assert.equal(created.length,count);
+  assert.equal(enemy.disposed,false);
 });
