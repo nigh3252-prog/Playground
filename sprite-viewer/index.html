@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paper Doll Sprite Viewer · Playground</title>
+<link rel="stylesheet" href="./style.css">
+<body>
+<header class="mast"><a href="../">← Playground</a><span>Animation library</span></header>
+<main>
+  <div class="heading"><div><h1>Paper Doll Sprite Viewer</h1><p>Browse playable 2D rigs without opening a dozen tabs.</p></div><button id="browse" type="button">Browse all</button></div>
+  <section class="work" aria-label="Selected sprite">
+    <div class="identity"><div><p id="family"></p><h2 id="title">Loading sprite catalog…</h2></div><div class="identity-end"><label id="version-box" hidden>Edition <select id="version"></select></label><span id="position"></span></div></div>
+    <div id="stage" class="stage">
+      <canvas id="canvas" aria-label="Animated paper doll preview" width="960" height="540" hidden></canvas>
+      <div id="embed" hidden></div>
+      <p id="notice" role="status" aria-live="polite"></p>
+    </div>
+    <div class="tools" id="tools" hidden>
+      <label>Clip <select id="clip"></select></label>
+      <button id="play" type="button">Pause</button>
+      <label>Speed <select id="speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1½×</option></select></label>
+      <button id="flip" type="button">Flip</button>
+      <button id="reset" type="button">Restart</button>
+    </div>
+    <div class="source"><p id="detail"></p><a id="source" target="_blank" rel="noopener noreferrer" hidden>Source ↗</a></div>
+  </section>
+  <section class="shelf">
+    <h2>Sprite library</h2>
+    <p class="shelf-help">Tap a sprite, or use the arrows to move through the library.</p>
+    <div id="rail" class="rail" aria-label="Sprite library"></div>
+  </section>
+</main>
+<nav class="bottom" aria-label="Browse sprites"><button id="previous" type="button">← Previous</button><strong id="mobile-title"></strong><button id="next" type="button">Next →</button></nav>
+<dialog id="catalog-dialog"><form method="dialog" class="modal-head"><h2>Find a sprite</h2><button value="close">Done</button></form><label class="search">Search <input id="query" placeholder="Name, family, source…" type="search" autocomplete="off"></label><div id="results"></div></dialog>
+<script src="./rigs/yellow-drone.js" defer></script>
+<script src="./rigs/drone-paper-doll.js" defer></script>
+<script src="./rigs/skitter.js" defer></script>
+<script src="./rigs/heavy-enemy-art.js" defer></script>
+<script type="module" src="./viewer.mjs"></script>
+</body></html>
