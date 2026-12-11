@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "yellow-drone",
+      "group": "yellow-drone",
+      "name": "Yellow Drone",
+      "family": "Iron Litany",
+      "kind": "rig",
+      "rig": "drone",
+      "description": "Four-legged mustard pod. Walk, punch and knockdown.",
+      "source": "https://github.com/nigh3252-prog/Playground/pull/81",
+      "sourceLabel": "Playground PR #81"
+    },
+    {
+      "id": "wedge-skitter",
+      "group": "wedge-skitter",
+      "name": "Wedge Skitter",
+      "family": "Iron Litany",
+      "kind": "rig",
+      "rig": "skitter",
+      "description": "Animation study #18. Quick footfalls and a charging strike.",
+      "source": "https://github.com/nigh3252-prog/Playground/pull/81",
+      "sourceLabel": "Playground PR #81"
+    },
+    {
+      "id": "g2-gunner",
+      "group": "g2-gunner",
+      "name": "G2 Gunner",
+      "family": "Iron Litany",
+      "kind": "rig",
+      "rig": "gunner",
+      "description": "Four-leg tank walk, aim and fire.",
+      "source": "https://github.com/nigh3252-prog/Playground/pull/81",
+      "sourceLabel": "Playground PR #81"
+    },
+    {
+      "id": "b3-brute",
+      "group": "b3-brute",
+      "name": "B3 Brute",
+      "family": "Iron Litany",
+      "kind": "rig",
+      "rig": "brute",
+      "description": "Heavy forelimb gait, two-arm slam and sweep.",
+      "source": "https://github.com/nigh3252-prog/Playground/pull/81",
+      "sourceLabel": "Playground PR #81"
+    },
+    {
+      "id": "copper-drone",
+      "group": "copper-drone",
+      "name": "Copper Drone",
+      "family": "Iron Litany",
+      "kind": "rig",
+      "rig": "drone",
+      "description": "The original biped paper doll. Preserved as its own rig.",
+      "source": "https://github.com/nigh3252-prog/Playground/pull/81",
+      "sourceLabel": "Playground PR #81"
+    },
+    {
+      "id": "guardian",
+      "group": "bell-guardian",
+      "name": "Bell Guardian",
+      "family": "Original animation labs",
+      "variant": "Wrist fix",
+      "kind": "archive",
+      "path": "./archive/guardian.html",
+      "description": "Original walk and pieces control. ChatGPT Library export: bell-guardian-paper-doll-wrist-fixed.html"
+    },
+    {
+      "id": "c1v3",
+      "group": "bell-guardian",
+      "name": "Bell Guardian",
+      "family": "Original animation labs",
+      "variant": "V3",
+      "kind": "archive",
+      "path": "./archive/c1v3.html",
+      "description": "Earlier paper-doll build. ChatGPT Library export: character1-paperdoll-v3.html"
+    },
+    {
+      "id": "c1",
+      "group": "bell-guardian",
+      "name": "Bell Guardian",
+      "family": "Original animation labs",
+      "variant": "Original walk",
+      "kind": "archive",
+      "path": "./archive/c1.html",
+      "description": "Original Character 1 walk test. ChatGPT Library export: character1-paper-doll-walk.html"
+    },
+    {
+      "id": "robot",
+      "group": "bell-guardian",
+      "name": "Bell Guardian",
+      "family": "Original animation labs",
+      "variant": "Bell Robot wrist study",
+      "kind": "archive",
+      "path": "./archive/robot.html",
+      "description": "Related Character 1 wrist-fix export. ChatGPT Library export: bell-robot-paper-doll-wrist-fixed.html"
+    },
+    {
+      "id": "bell",
+      "group": "bell-knight",
+      "name": "Bell Knight",
+      "family": "Original animation labs",
+      "variant": "Rig Lab",
+      "kind": "archive",
+      "path": "./archive/bell.html",
+      "description": "Idle, walk, flail, shield, bell, hit and death. Google Drive export: bell-knight-paper-doll-standalone.html"
+    },
+    {
+      "id": "bellwalk",
+      "group": "bell-knight",
+      "name": "Bell Knight",
+      "family": "Original animation labs",
+      "variant": "Walkabout / physics flail",
+      "kind": "archive",
+      "path": "./archive/bellwalk.html",
+      "description": "Playable walkabout with the physics flail. Google Drive export: bell-knight-walkabout-physics-flail-v2.html"
+    },
+    {
+      "id": "c2",
+      "group": "tuning-fork",
+      "name": "Tuning-Fork Sentinel",
+      "family": "Original animation labs",
+      "variant": "Walk rig",
+      "kind": "archive",
+      "path": "./archive/c2.html",
+      "description": "Ten-piece Tuning-Fork design from the numbered sprite series. ChatGPT Library export: character2-paper-doll-walk.html"
+    },
+    {
+      "id": "teapot",
+      "group": "teapot-knight",
+      "name": "Teapot Knight",
+      "family": "Original animation labs",
+      "variant": "Paper Doll v3",
+      "kind": "archive",
+      "path": "./archive/teapot.html",
+      "description": "The original side-view Teapot Knight lab. Google Drive export: character-02-paper-doll-v3.html"
+    },
+    {
+      "id": "c2v6",
+      "group": "teapot-knight",
+      "name": "Teapot Knight",
+      "family": "Original animation labs",
+      "variant": "Field Lab / locked left",
+      "kind": "archive",
+      "path": "./archive/c2v6.html",
+      "description": "Distinct top-down field and attacks edition. ChatGPT Library export: character02-paperdoll-v6-locked-left.html"
+    },
+    {
+      "id": "c3",
+      "group": "shark-jaw",
+      "name": "Shark-Jaw",
+      "family": "Original animation labs",
+      "variant": "Original walk",
+      "kind": "archive",
+      "path": "./archive/c3.html",
+      "description": "Character 3 walk cycle and editable paper parts. ChatGPT Library export: character3-paper-doll-walk.html"
+    },
+    {
+      "id": "stalker",
+      "group": "shark-jaw",
+      "name": "Shark-Jaw",
+      "family": "Original animation labs",
+      "variant": "Stalker",
+      "kind": "archive",
+      "path": "./archive/stalker.html",
+      "description": "Separate Shark-Jaw Stalker character study. Google Drive export: character3-stalker.html"
+    },
+    {
+      "id": "c6",
+      "group": "character-06",
+      "name": "Character 6",
+      "family": "Original animation labs",
+      "variant": "Original walk",
+      "kind": "archive",
+      "path": "./archive/c6.html",
+      "description": "Standalone walk and rig controls. ChatGPT Library export: character6-paper-doll-walk.html"
+    },
+    {
+      "id": "cart",
+      "group": "cart-knight",
+      "name": "Cart Knight",
+      "family": "Original animation labs",
+      "variant": "Combat / roam",
+      "kind": "archive",
+      "path": "./archive/cart.html",
+      "description": "Separate Cart Knight interpretation of Character 06. Google Drive export: cart-knight.html"
+    },
+    {
+      "id": "c7",
+      "group": "character-07",
+      "name": "Character 7",
+      "family": "Original animation labs",
+      "variant": "Original walk",
+      "kind": "archive",
+      "path": "./archive/c7.html",
+      "description": "Original build, rig and walk controls. ChatGPT Library export: character7-paper-doll-walk(1).html"
+    },
+    {
+      "id": "c8",
+      "group": "character-08",
+      "name": "Character 8 / Bobber",
+      "family": "Original animation labs",
+      "variant": "Original walk",
+      "kind": "archive",
+      "path": "./archive/c8.html",
+      "description": "Standalone walk study. ChatGPT Library export: character8-paper-doll-walk.html"
+    },
+    {
+      "id": "bobber",
+      "group": "character-08",
+      "name": "Character 8 / Bobber",
+      "family": "Original animation labs",
+      "variant": "Bobber combat rig",
+      "kind": "archive",
+      "path": "./archive/bobber.html",
+      "description": "Harpoon, skewer and cast edition. Google Drive export: character8-bobber-rig.html"
+    },
+    {
+      "id": "c9",
+      "group": "wrinkeler",
+      "name": "The Wrinkeler",
+      "family": "Original animation labs",
+      "variant": "Original walk",
+      "kind": "archive",
+      "path": "./archive/c9.html",
+      "description": "Character 9 paper-doll animation lab. ChatGPT Library export: character9-paper-doll-walk.html"
+    },
+    {
+      "id": "c10",
+      "group": "umbrella-crab",
+      "name": "Umbrella Crab",
+      "family": "Original animation labs",
+      "variant": "Walk and attacks",
+      "kind": "archive",
+      "path": "./archive/c10.html",
+      "description": "Character 10, with thrust, slash and slam. ChatGPT Library export: character10-paper-doll-walk.html"
+    },
+    {
+      "id": "scarlet",
+      "group": "scarlet-parasol",
+      "name": "Scarlet Parasol",
+      "family": "Original animation labs",
+      "variant": "Walk and pose",
+      "kind": "archive",
+      "path": "./archive/scarlet.html",
+      "description": "Autostroll, walk and pieces. ChatGPT Library export: scarlet-parasol-paper-doll.html"
+    },
+    {
+      "id": "drum",
+      "group": "drum-walker",
+      "name": "Drum Walker",
+      "family": "Original animation labs",
+      "variant": "Walk and parts",
+      "kind": "archive",
+      "path": "./archive/drum.html",
+      "description": "2D paper puppet, not the 3D model. Google Drive export: drum-walker.html"
+    },
+    {
+      "id": "mixer",
+      "group": "cement-mixer",
+      "name": "Cement Mixer",
+      "family": "Original animation labs",
+      "variant": "Full puppet",
+      "kind": "archive",
+      "path": "./archive/mixer.html",
+      "description": "Haymaker, uppercut, slam, charge, stomp and combo. ChatGPT Library export: cement_mixer_full_puppet.html"
+    },
+    {
+      "id": "trex",
+      "group": "t-rex",
+      "name": "T. rex",
+      "family": "Original animation labs",
+      "variant": "Paper Doll Walk",
+      "kind": "archive",
+      "path": "./archive/trex.html",
+      "description": "Articulated seven-part walk with jaw controls. Google Drive export: trex_paper_doll_walk.html"
+    }
+  ]
+}
