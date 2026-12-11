@@ -206,7 +206,21 @@ stick.addEventListener('pointerup',stUp);stick.addEventListener('pointercancel',
 document.querySelectorAll('.tb').forEach(b=>{const k=b.dataset.b;
   b.addEventListener('pointerdown',e=>{touch.h[k]=1;latch.add(k);b.classList.add('dn');try{b.setPointerCapture(e.pointerId)}catch(_){}au();e.preventDefault()});
   const u=()=>{touch.h[k]=0;b.classList.remove('dn')};b.addEventListener('pointerup',u);b.addEventListener('pointercancel',u);b.addEventListener('lostpointercapture',u)});
-cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();tap={x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};if(e.pointerType==='touch')touchOn=true;au();e.preventDefault()});
+// Long canvas lists need their own scrolling: the page itself is fixed.
+let listDrag=null;
+function canvasPoint(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+cv.addEventListener('pointerdown',e=>{const p=canvasPoint(e);if(e.pointerType==='touch')touchOn=true;au();e.preventDefault();
+  if(mode==='menu'&&menu.maxScroll>0){listDrag={id:e.pointerId,m:menu,start:p,anchor:p.y,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
+  tap=p});
+cv.addEventListener('pointermove',e=>{const d=listDrag;if(!d||d.id!==e.pointerId||mode!=='menu'||menu!==d.m)return;
+  const p=canvasPoint(e);if(Math.abs(p.y-d.start.y)>8||Math.abs(p.x-d.start.x)>8)d.moved=true;
+  if(!d.moved)return;const rows=Math.trunc((d.anchor-p.y)/26);
+  if(rows){scrollMenu(menu,rows);d.anchor-=rows*26}});
+cv.addEventListener('pointerup',e=>{const d=listDrag;if(!d||d.id!==e.pointerId)return;listDrag=null;
+  const p=canvasPoint(e);if(mode==='menu'&&menu===d.m&&!d.moved&&Math.abs(p.x-d.start.x)<=8&&Math.abs(p.y-d.start.y)<=8)tap=p});
+const cancelListDrag=e=>{if(listDrag?.id===e.pointerId)listDrag=null};
+cv.addEventListener('pointercancel',cancelListDrag);cv.addEventListener('lostpointercapture',cancelListDrag);
+cv.addEventListener('wheel',e=>{if(mode!=='menu'||!menu.maxScroll||!e.deltaY)return;e.preventDefault();scrollMenu(menu,sgn(e.deltaY))},{passive:false});
 addEventListener('gamepadconnected',()=>{touchOn=false});
 const fsB=document.getElementById('fs'),de=document.documentElement;
 if(!(de.requestFullscreen||de.webkitRequestFullscreen))fsB.style.display='none';
@@ -1268,18 +1282,33 @@ function endRun(win,ab){meta.cores+=run.cores;meta.best=Math.max(meta.best,run.a
       L.forEach((l,i)=>{txt(l[0],W/2-130,130+i*28,15,'#9aa3b8','left',600);txt(l[1],W/2+130,130+i*28,15,'#fff','right')})}});S=null}
 
 // ================= MENUS =================
-function openMenu(o){menu=Object.assign({title:'',sub:'',idx:0,layout:'cards'},o);layoutMenu(menu);mode='menu';clearBuf()}
-function layoutMenu(m){const n=m.items.length;
+function openMenu(o){const previous=menu;menu=Object.assign({title:'',sub:'',idx:0,layout:'cards'},o);
+  if(previous?.title===menu.title&&previous.layout===menu.layout)menu.scroll=previous.scroll;
+  layoutMenu(menu);mode='menu';clearBuf()}
+function layoutMenu(m){const n=m.items.length;m.idx=clamp(m.idx,0,n-1);
   if(m.layout==='cards'){const gap=10,cw=Math.min(190,(W-40-(n-1)*gap)/n),tot=n*cw+(n-1)*gap,x0=(W-tot)/2;m.items.forEach((it,i)=>it.r=[x0+i*(cw+gap),92,cw,200])}
-  else if(m.layout==='list'){const rw=460,rh=n>4?30:38,y0=n>5?74:84,x0=m.lx!=null?m.lx:(W-rw)/2;m.items.forEach((it,i)=>it.r=[x0,y0+i*(rh+5),m.lw||rw,rh])}
-  m.idx=clamp(m.idx,0,n-1)}
+  else if(m.layout==='list'){
+    const rw=460,rh=n>4?30:38,y0=n>5?74:84,x0=m.lx!=null?m.lx:(W-rw)/2;
+    // Leave a fixed footer for descriptions and never put a row below it.
+    m.visibleRows=Math.min(n,6);m.maxScroll=n-m.visibleRows;
+    m.scroll=clamp(m.scroll||0,0,m.maxScroll);
+    if(m.idx<m.scroll)m.scroll=m.idx;
+    if(m.idx>=m.scroll+m.visibleRows)m.scroll=m.idx-m.visibleRows+1;
+    m.items.forEach((it,i)=>it.r=[x0,y0+(i-m.scroll)*(rh+5),m.lw||rw,rh]);
+  }}
+function menuItemVisible(m,i){return m.layout!=='list'||(i>=m.scroll&&i<m.scroll+m.visibleRows)}
+function scrollMenu(m,rows){if(!m.maxScroll)return;
+  m.scroll=clamp(m.scroll+rows,0,m.maxScroll);
+  m.idx=clamp(m.idx,m.scroll,m.scroll+m.visibleRows-1);
+  layoutMenu(m);if(m.mem)menuMem[m.mem]=m.idx;
+}
 function spatial(items,idx,dx,dy){const a=items[idx].r,ax=a[0]+a[2]/2,ay=a[1]+a[3]/2;let best=idx,bd=1e9;
   items.forEach((it,i)=>{if(i===idx)return;const bx=it.r[0]+it.r[2]/2,by=it.r[1]+it.r[3]/2,vx=bx-ax,vy=by-ay,al=vx*dx+vy*dy;if(al<=4)return;const d=al+Math.abs(vx*dy-vy*dx)*2.2;if(d<bd){bd=d;best=i}});return best}
 function menuUpdate(){const m=menu,I=INP[0];
   if((m.hub||m.heavyFrames)&&p2on){const n2=nav(INP[1]);if(n2.dx){const ids=frameChoices;pcids[1]=ids[(ids.indexOf(pcids[1])+n2.dx+ids.length)%ids.length];sfx('sel')}}
-  const n=nav(I);if(n.dx&&m.cyc&&m.items[m.idx].cyc){sfx('sel');m.items[m.idx].cyc(n.dx);return}if(n.dx||n.dy){const j=spatial(m.items,m.idx,n.dx,n.dy);if(j!==m.idx){m.idx=j;sfx('sel')}}
+  const n=nav(I);if(n.dx&&m.cyc&&m.items[m.idx].cyc){sfx('sel');m.items[m.idx].cyc(n.dx);return}if(n.dx||n.dy){const j=m.layout==='list'?clamp(m.idx+n.dy,0,m.items.length-1):spatial(m.items,m.idx,n.dx,n.dy);if(j!==m.idx){m.idx=j;layoutMenu(m);sfx('sel')}}
   if(m.mem)menuMem[m.mem]=m.idx;
-  if(tap){m.items.forEach((it,i)=>{const r=it.r;if(tap.x>=r[0]&&tap.x<=r[0]+r[2]&&tap.y>=r[1]&&tap.y<=r[1]+r[3]){if(m.idx===i||!touchOn)act(it);else{m.idx=i;sfx('sel')}}});return}
+  if(tap){m.items.forEach((it,i)=>{if(!menuItemVisible(m,i))return;const r=it.r;if(tap.x>=r[0]&&tap.x<=r[0]+r[2]&&tap.y>=r[1]&&tap.y<=r[1]+r[3]){if(m.idx===i||!touchOn)act(it);else{m.idx=i;sfx('sel')}}});return}
   if(okP(I))act(m.items[m.idx]);else if(backP(I)&&m.back){sfx('sel');m.back()}
   function act(it){if(!it||it.dis){sfx('bad');return}sfx('ok');it.f&&it.f()}}
 function openPause(prev){const bg=prev==='stage'?drawStage:drawMap,res=()=>{mode=prev;menu=null;clearBuf()};
@@ -1306,7 +1335,7 @@ function openSettings(idx=0,back=openHub){const ks=Object.keys(SET),pi=curPreset
   items.forEach(it=>it.f=()=>it.cyc(1));
   items.push({t:'Reset to defaults',s:'',d:'Measured aggression, 75% damage, normal wind-up, 100% health, new foes one at a time.',col:'#5ef08a',f:()=>{meta.set=Object.assign({},SETDEF,{ctrl:meta.set.ctrl,art:meta.set.art,heavy:meta.set.heavy});save();openSettings(ks.length+1,back)}});
   items.push({t:'Back',s:'',d:'Changes apply to foes that appear from now on.',col:'#888',f:back});
-  openMenu({title:'SETTINGS',sub:'Left / right (or tap) to change a setting.',items,layout:'list',back,bg:()=>run?drawMapBG():drawBackdrop(0),idx,cyc:1})}
+  openMenu({title:'SETTINGS',sub:'Left / right (or tap) to change. Swipe or scroll for more.',items,layout:'list',back,bg:()=>run?drawMapBG():drawBackdrop(0),idx,cyc:1})}
 function openWorkshop(){const items=UPG.map(u=>{const l=UL(u.id),c=u.c*(l+1),mx=l>=u.max;return{t:u.n+'  '+'▮'.repeat(l)+'▯'.repeat(u.max-l),s:mx?'MAXED':c+' cores',d:u.d,col:'#ff7ad0',dis:mx||meta.cores<c,
     f:()=>{meta.cores-=c;meta.up[u.id]=l+1;save();sfx('coin');openWorkshop()}}});
   items.push({t:'Back',s:'',d:'',col:'#888',f:openHub});
@@ -1779,7 +1808,7 @@ function drawMap(){drawMapBG();const rs=reach(),sel=rs[run.msel];
 function drawMenu(){const m=menu;if(m.bg){m.bg();ctx.fillStyle='rgba(4,5,8,.6)';ctx.fillRect(0,0,W,H)}
   if(m.title)txt(m.title,m.layout==='list'&&m.lx!=null?m.lx:W/2,m.hub?36:44,m.hub?26:24,m.tc||'#fff',m.layout==='list'&&m.lx!=null?'left':'center');
   if(m.sub){if(m.layout==='list'&&m.lx!=null)txt(m.sub,m.lx,62,11,'#c9ced8','left',500);else{ctx.font=F(12,500);const lines=[];let line='';for(const wd of m.sub.split(' ')){const t=line?line+' '+wd:wd;if(ctx.measureText(t).width>W-80&&line){lines.push(line);line=wd}else line=t}lines.push(line);lines.forEach((l,i)=>txt(l,W/2,(m.hub?56:66)+i*15,12,'#c9ced8','center',500))}}
-  m.items.forEach((it,i)=>{const[x,y,w,h]=it.r,sel=i===m.idx;ctx.globalAlpha=it.dis?0.45:1;
+  m.items.forEach((it,i)=>{if(!menuItemVisible(m,i))return;const[x,y,w,h]=it.r,sel=i===m.idx;ctx.globalAlpha=it.dis?0.45:1;
     if(it.draw){it.draw(it,x,y,w,h,sel)}
     else if(m.layout==='cards'){ctx.fillStyle=sel?'#1c2030':'#12141c';ctx.fillRect(x,y,w,h);ctx.fillStyle=it.col||'#888';ctx.fillRect(x,y,w,5);if(it.col2){ctx.fillStyle=it.col2;ctx.fillRect(x+w/2,y,w/2,5)}
       ctx.lineWidth=sel?3:1;ctx.strokeStyle=sel?'#fff':'#3a3f4c';ctx.strokeRect(x,y,w,h);
@@ -1788,7 +1817,17 @@ function drawMenu(){const m=menu;if(m.bg){m.bg();ctx.fillStyle='rgba(4,5,8,.6)';
     else{ctx.fillStyle=sel?'#1c2030':'rgba(18,20,28,.92)';ctx.fillRect(x,y,w,h);ctx.fillStyle=it.col||'#666';ctx.fillRect(x,y,4,h);ctx.lineWidth=sel?2.5:1;ctx.strokeStyle=sel?'#fff':'#3a3f4c';ctx.strokeRect(x,y,w,h);
       const cy=y+h/2+5;txt(it.t,x+14,cy,13,'#fff');if(it.s)txt(it.s,x+w-12,cy,11,'#ffd36b','right',600);}
     ctx.globalAlpha=1});
-  if(m.layout==='list'&&m.lx==null){const it=m.items[m.idx];if(it&&it.d){const y=m.items[m.items.length-1].r[1]+m.items[0].r[3]+14;wrapT(it.d,(W-460)/2,y+10,460,15,12,'#c9ced8',500)}}
+  if(m.layout==='list'&&m.lx==null){
+    const it=m.items[m.idx],last=m.items[Math.min(m.items.length-1,m.scroll+m.visibleRows-1)].r;
+    if(m.maxScroll){
+      const trackX=last[0]+last[2]+12,trackY=m.items[m.scroll].r[1],trackH=last[1]+last[3]-trackY;
+      const thumbH=trackH*m.visibleRows/m.items.length;
+      ctx.fillStyle='#303745';ctx.fillRect(trackX,trackY,4,trackH);
+      ctx.fillStyle='#7fd0ff';ctx.fillRect(trackX,trackY+(trackH-thumbH)*m.scroll/m.maxScroll,4,thumbH);
+      txt((m.scroll>0?'↑  ':'')+(m.scroll+1)+'–'+(m.scroll+m.visibleRows)+' / '+m.items.length+(m.scroll<m.maxScroll?'  ↓':''),W/2,292,10,'#8a93a6','center',600);
+      if(it?.d)wrapT(it.d,(W-460)/2,309,460,14,12,'#c9ced8',500);
+    }else if(it?.d){wrapT(it.d,(W-460)/2,last[1]+last[3]+24,460,15,12,'#c9ced8',500)}
+  }
   if(m.draw)m.draw();
   if(m.layout==='cards'&&touchOn)txt('Tap a card, then tap again to choose',W/2,H-14,10,'#8a93a6','center',500)}
 function drawCharCard(it,x,y,w,h,sel){const c=frameConfig(it.id);ctx.fillStyle=sel?'#1c2030':'#12141c';ctx.fillRect(x,y,w,h);ctx.fillStyle=c.col;ctx.fillRect(x,y,w,5);
