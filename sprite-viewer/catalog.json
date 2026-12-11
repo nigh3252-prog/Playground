@@ -189,12 +189,12 @@
     {
       "id": "c7",
       "group": "character-07",
-      "name": "Character 7",
+      "name": "Character 7 / Cart Rig",
       "family": "Original animation labs",
       "variant": "Original walk",
       "kind": "archive",
       "path": "./archive/c7.html",
-      "description": "Original build, rig and walk controls. ChatGPT Library export: character7-paper-doll-walk(1).html"
+      "description": "Shopping-cart torso walk with build and rig controls. Original Library export: character7-paper-doll-walk(1).html"
     },
     {
       "id": "c8",
@@ -275,6 +275,110 @@
       "kind": "archive",
       "path": "./archive/trex.html",
       "description": "Articulated seven-part walk with jaw controls. Google Drive export: trex_paper_doll_walk.html"
+    },
+    {
+      "id": "playground-04",
+      "group": "resonance-wander",
+      "name": "Resonance Wander",
+      "family": "Playground",
+      "variant": "Character 04 \u00b7 Focus animation",
+      "kind": "archive",
+      "path": "./archive/playground-04.html",
+      "description": "Original asymmetric walk and articulated ring focus animations.",
+      "source": "https://github.com/nigh3252-prog/Playground/pull/18",
+      "sourceLabel": "Playground PR #18"
+    },
+    {
+      "id": "playground-05",
+      "group": "iron-haul",
+      "name": "Iron Haul",
+      "family": "Playground",
+      "variant": "Character 05 \u00b7 Field walk",
+      "kind": "archive",
+      "path": "./archive/playground-05.html",
+      "description": "Original planted heavy walk, brace, anchor slam and recovery.",
+      "source": "https://github.com/nigh3252-prog/Playground/pull/17",
+      "sourceLabel": "Playground PR #17"
+    },
+    {
+      "id": "ame-run",
+      "group": "ame",
+      "name": "Ame",
+      "family": "Rainline Yard",
+      "variant": "Run cycle comparison",
+      "kind": "archive",
+      "path": "./archive/ame-run.html",
+      "description": "Compare the original drawn poses to the articulated paper-doll run. Original export: ame-run-cycle-comparison.html"
+    },
+    {
+      "id": "fan",
+      "group": "desktop-fan",
+      "name": "Desktop Fan",
+      "family": "Original animation labs",
+      "variant": "Character 03 \u00b7 Combat",
+      "kind": "archive",
+      "path": "./archive/fan.html",
+      "description": "Top-down Desktop Fan combat edition. Distinct from Shark-Jaw. Original export: character03-paperdoll-v2-combat.html"
+    },
+    {
+      "id": "c5",
+      "group": "iron-haul",
+      "name": "Iron Haul",
+      "family": "Original animation labs",
+      "variant": "Character 5 \u00b7 Rig Editor V5",
+      "kind": "archive",
+      "path": "./archive/c5.html",
+      "description": "Alternate assembly and rig editor from Drive. Original export: Character_5_Rig_Editor_v5.html"
+    },
+    {
+      "id": "c06alt",
+      "group": "cart-knight",
+      "name": "Cart Knight",
+      "family": "Original animation labs",
+      "variant": "Character 06 \u00b7 Walk rig",
+      "kind": "archive",
+      "path": "./archive/c06alt.html",
+      "description": "Standalone Cart Knight walk, separate from the combat and roam edition. Original export: character06-paperdoll-walk.html"
+    },
+    {
+      "id": "c07alt",
+      "group": "character-07-leaf",
+      "name": "Character 07 / Leaf Walker",
+      "family": "Original animation labs",
+      "variant": "Character 07 \u00b7 Alternate rig",
+      "kind": "archive",
+      "path": "./archive/c07alt.html",
+      "description": "The green leaf-backed walker with a horned head, distinct from the Shopping Cart rig. Original Drive export: character07-paperdoll-walk.html"
+    },
+    {
+      "id": "c6combat",
+      "group": "character-06",
+      "name": "Character 6",
+      "family": "Original animation labs",
+      "variant": "Combat edition",
+      "kind": "archive",
+      "path": "./archive/c6combat.html",
+      "description": "Adds attacks and pose inspection to the Character 6 paper doll. Original export: character6-paperdoll-combat.html"
+    },
+    {
+      "id": "bellcombat",
+      "group": "bell-knight",
+      "name": "Bell Knight",
+      "family": "Original animation labs",
+      "variant": "Walkabout / combat",
+      "kind": "archive",
+      "path": "./archive/bellcombat.html",
+      "description": "Bell Knight walkabout with combat controls. Original export: bellknight-combat.html"
+    },
+    {
+      "id": "wrinkeler",
+      "group": "wrinkeler",
+      "name": "The Wrinkeler",
+      "family": "Original animation labs",
+      "variant": "Rig and combat",
+      "kind": "archive",
+      "path": "./archive/wrinkeler.html",
+      "description": "Jab, slam and blast in the updated rig. Original export: character9-wrinkeler.html"
     }
   ]
 }
