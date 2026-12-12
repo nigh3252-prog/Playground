@@ -233,10 +233,10 @@ test('long settings lists scroll to Back with directional navigation and preserv
   const il=boot();
   il.openSettings();
   const m=il.get().menu;
-  assert.equal(m.items.length,11);
+  assert.equal(m.items.length,12);
   assert.equal(m.visibleRows,6);
   const I=il.INP[0];
-  for(let i=0;i<10;i++){
+  for(let i=0;i<11;i++){
     I.y=1;il.menuUpdate();I.y=0;il.menuUpdate();
   }
   assert.equal(m.items[m.idx].t,'Back');
@@ -259,9 +259,9 @@ test('settings swipe and wheel scroll without activating rows; visible Back can 
   il.openSettings(0,()=>{wentBack=true});
   const m=il.get().menu;
   const initial={...il.meta().set};
-  il.dispatch('pointerdown',{clientX:300,clientY:245});
-  il.dispatch('pointermove',{clientX:300,clientY:95});
-  il.dispatch('pointerup',{clientX:300,clientY:95});
+  il.dispatch('pointerdown',{clientX:300,clientY:265});
+  il.dispatch('pointermove',{clientX:300,clientY:65});
+  il.dispatch('pointerup',{clientX:300,clientY:65});
   il.menuUpdate();
   assert.equal(m.scroll,m.maxScroll);
   assert.deepEqual({...il.meta().set},initial);
