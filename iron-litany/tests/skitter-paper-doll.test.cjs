@@ -45,7 +45,7 @@ test('Skitter crouches before contact, drives forward at contact, and returns to
 test('Only animated Skitter routes to the wedge and both legacy fallbacks are retained',()=>{
   const html=readFileSync(join(root,'index.html'),'utf8');
   assert.match(html,/<script src="\.\/drone-paper-doll\/skitter\.js"><\/script>/);
-  assert.match(html,/d===FOES\.skitter&&meta\.set\.art===0&&window\.ironLitanySkitter\?\.draw/);
+  assert.match(html,/d===FOES\.skitter&&meta\.set\.foeArt===0&&window\.ironLitanySkitter\?\.draw/);
   assert.match(html,/if\(!paperDrone&&!paperSkitter&&!paperHeavy\)drawBody/);
   assert.match(html,/if\(!paperDrone&&!paperSkitter&&!paperHeavy\)eyeOf/);
 });

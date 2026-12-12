@@ -94,14 +94,17 @@ fieldSlider.addEventListener('keydown',e=>{
 });
 const UL=id=>meta.up[id]||0;
 const SET={ctrl:{n:'Control scheme',o:['Classic','Simple','Crosswind'],d:'Classic / Simple: original controls. Crosswind: four face buttons, flick + Attack for heavies, Special + Defense to grab.'},
- art:{n:'Frame art',o:['Animated','Shapes'],d:'Animated uses each frame’s modeled art when available. Shapes uses the geometric bodies.'},
+ art:{n:'Mech art',o:['Animated','Shapes'],d:'Your mech. Animated uses its modeled art when available. Shapes uses the geometric body from the original combat prototype.'},
+ foeArt:{n:'Enemy art',o:['Animated','Shapes'],d:'Enemies. Animated uses their paper-doll art when available. Shapes uses the geometric bodies from the original combat prototype.'},
  heavy:{n:'Heavy commitment',o:['Off','On'],d:'On: raw heavies wind up much longer, heavies cancelled from a light that hit stay fast, getting hit while winding up is a counter-hit, and foes punish heavies thrown in their face.'},
  aggr:{n:'Enemy aggression',o:['Calm','Measured','Standard','Relentless'],d:'How many foes attack at once, and how long they wait between attacks.'},
  dmg:{n:'Enemy damage',o:['50%','75%','100%','125%'],d:'How hard enemy hits land.'},
  wind:{n:'Enemy wind-up',o:['Long','Normal','Short'],d:'How long enemy attacks telegraph before they land. Long gives more time to parry or deflect.'},
  ehp:{n:'Enemy health',o:['75%','100%','125%'],d:'How much punishment foes and bosses can take.'},
  pace:{n:'New enemy types',o:['One at a time','All at once'],d:'One at a time: each fight introduces at most one new foe, alone first, then mixed in with ones you know.'}};
-const SETDEF={ctrl:0,art:0,heavy:0,aggr:1,dmg:1,wind:1,ehp:1,pace:0};
+const SETDEF={ctrl:0,art:0,foeArt:0,heavy:0,aggr:1,dmg:1,wind:1,ehp:1,pace:0};
+// Saves from before the split had one art switch for everything; keep their enemy art as it was.
+if(meta.set&&meta.set.foeArt===undefined&&meta.set.art!==undefined)meta.set.foeArt=meta.set.art;
 meta.set=Object.assign({},SETDEF,meta.set||{});
 const PRESETS=[{n:'Cadet',v:{aggr:0,dmg:0,wind:0,ehp:0},d:'Gentle: calm foes, 50% damage, long wind-ups, 75% health. Foes are slow to adapt to your attacks.'},
  {n:'Standard',v:{aggr:1,dmg:1,wind:1,ehp:1},d:'Measured aggression, 75% damage, normal wind-up, 100% health.'},
@@ -1387,7 +1390,7 @@ function openSettings(idx=0,back=openHub){const ks=Object.keys(SET),pi=curPreset
     cyc:d=>{const j=pi<0?1:(pi+d+PRESETS.length)%PRESETS.length;Object.assign(meta.set,PRESETS[j].v);save();openSettings(menu.idx,back)}}];
   items.push(...ks.map(k=>({t:SET[k].n,s:'< '+SET[k].o[meta.set[k]]+' >',d:SET[k].d,col:'#7fd0ff',cyc:d=>{meta.set[k]=(meta.set[k]+d+SET[k].o.length)%SET[k].o.length;save();openSettings(menu.idx,back)}})));
   items.forEach(it=>it.f=()=>it.cyc(1));
-  items.push({t:'Reset to defaults',s:'',d:'Measured aggression, 75% damage, normal wind-up, 100% health, new foes one at a time.',col:'#5ef08a',f:()=>{meta.set=Object.assign({},SETDEF,{ctrl:meta.set.ctrl,art:meta.set.art,heavy:meta.set.heavy});save();openSettings(ks.length+1,back)}});
+  items.push({t:'Reset to defaults',s:'',d:'Measured aggression, 75% damage, normal wind-up, 100% health, new foes one at a time.',col:'#5ef08a',f:()=>{meta.set=Object.assign({},SETDEF,{ctrl:meta.set.ctrl,art:meta.set.art,foeArt:meta.set.foeArt,heavy:meta.set.heavy});save();openSettings(ks.length+1,back)}});
   items.push({t:'Back',s:'',d:'Changes apply to foes that appear from now on.',col:'#888',f:back});
   openMenu({title:'SETTINGS',sub:'Left / right (or tap) to change. Swipe or scroll for more.',items,layout:'list',back,bg:()=>run?drawMapBG():drawBackdrop(0),idx,cyc:1})}
 function openWorkshop(){const items=UPG.map(u=>{const l=UL(u.id),c=u.c*(l+1),mx=l>=u.max;return{t:u.n+'  '+'▮'.repeat(l)+'▯'.repeat(u.max-l),s:mx?'MAXED':c+' cores',d:u.d,col:'#ff7ad0',dis:mx||meta.cores<c,
@@ -1657,9 +1660,9 @@ function drawE(e){const x=e.x-S.camX,y=e.y,d=e.def;shadow(x,y,e.w,e.z);
   ctx.globalAlpha=e.dead?Math.max(0,1-e.deadT/50):(e.alpha!=null?e.alpha:1);
   if(e.down>0){w=e.h*0.6;h=e.w*0.9}else if(e.air){w*=1.05;h*=0.92}
   const col=e.boss&&e.ph2?shade(d.col,1.2):d.col;
-  const paperDrone=d===FOES.drone&&meta.set.art===0&&window.ironLitanyYellowDrone?.draw(ctx,e,x,yy,e.h,SF);
-  const paperSkitter=d===FOES.skitter&&meta.set.art===0&&window.ironLitanySkitter?.draw(ctx,e,x,yy,e.h,SF);
-  const paperHeavy=meta.set.art===0&&(d===FOES.gunner||d===FOES.brute)&&window.ironLitanyHeavyEnemies?.draw(e.type,ctx,e,x,yy,SF);
+  const paperDrone=d===FOES.drone&&meta.set.foeArt===0&&window.ironLitanyYellowDrone?.draw(ctx,e,x,yy,e.h,SF);
+  const paperSkitter=d===FOES.skitter&&meta.set.foeArt===0&&window.ironLitanySkitter?.draw(ctx,e,x,yy,e.h,SF);
+  const paperHeavy=meta.set.foeArt===0&&(d===FOES.gunner||d===FOES.brute)&&window.ironLitanyHeavyEnemies?.draw(e.type,ctx,e,x,yy,SF);
   if(!paperDrone&&!paperSkitter&&!paperHeavy)drawBody(d.sh,x,yy,w,h,e.face,col,e.flash>0||e.dead&&e.deadT<6);
   if(e.boss){ctx.fillStyle=e.ph2?'#fff':'#16181f';ctx.beginPath();ctx.arc(x+e.face*w*0.3,yy-h*0.6,6,0,7);ctx.fill();ctx.fillStyle=e.ph2?'#ff3a3a':'#ffd36b';ctx.beginPath();ctx.arc(x+e.face*w*0.3,yy-h*0.6,3,0,7);ctx.fill()}
   else if(!paperDrone&&!paperSkitter&&!paperHeavy)eyeOf(d.sh,x,yy,w,h,e.face,'#ff4a3a');

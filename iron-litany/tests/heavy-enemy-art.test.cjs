@@ -14,7 +14,7 @@ function boot(){
 }
 test('The Gunner and Brute are the only two enemies using the new paper dolls',()=>{
  assert.match(html,/<script src="\.\/drone-paper-doll\/heavy-enemy-art\.js"><\/script>/);
- assert.match(html,/meta\.set\.art===0&&\(d===FOES\.gunner\|\|d===FOES\.brute\)&&window\.ironLitanyHeavyEnemies\?\.draw\(e\.type/);
+ assert.match(html,/meta\.set\.foeArt===0&&\(d===FOES\.gunner\|\|d===FOES\.brute\)&&window\.ironLitanyHeavyEnemies\?\.draw\(e\.type/);
  assert.match(html,/if\(!paperDrone&&!paperSkitter&&!paperHeavy\)drawBody/);
  assert.match(html,/if\(!paperDrone&&!paperSkitter&&!paperHeavy\)eyeOf/);
 });

@@ -43,7 +43,7 @@ test('The yellow Drone alternates diagonal pairs and attacks on the original tim
 });
 test('Only the ordinary Drone uses yellow art and the original copper parts remain available',()=>{
   const html=readFileSync(join(__dirname,'../index.html'),'utf8');
-  assert.match(html,/d===FOES\.drone&&meta\.set\.art===0&&window\.ironLitanyYellowDrone\?\.draw/);
+  assert.match(html,/d===FOES\.drone&&meta\.set\.foeArt===0&&window\.ironLitanyYellowDrone\?\.draw/);
   assert.match(html,/if\(!paperDrone&&!paperSkitter&&!paperHeavy\)drawBody/);
   assert.ok(existsSync(join(dir,'drone-paper-doll.js')));
   assert.ok(existsSync(join(dir,'drone-parts.webp')));
