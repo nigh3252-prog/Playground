@@ -16,4 +16,6 @@ export default [
     keys: [['ls', 'Drive'], ['rs', 'Look'], ['a', 'What this machine is for'], ['x', 'The other thing it does, once you have found it'], ['y', 'Hop into the nearest machine'], ['b', 'Go in, from the yard']], tip: 'Take the bottom out of something tall and see where it lands.' },
   { id: 'company', name: 'Seventh Company', deep: 1, line: 'The sea went out in March and has not come back.', col: '#5a8ab0', music: null,
     keys: [['ls', 'Walk'], ['a', 'Jump, talk. In a fight: at the moment it lands'], ['b', 'Hit something first'], ['x', 'Whoever can help, helps'], ['y', 'The pack'], ['lb', 'Who walks in front']], tip: 'They stand in a row, and the row has an end.' },
+  { id: 'coping', name: 'Coping', deep: 1, line: 'The baths are drained and nobody has locked the gate.', col: '#3ab8b0', music: null,
+    keys: [['ls', 'Steer. In the air, turn'], ['a', 'Hold, let go to jump'], ['x', 'Flip the board'], ['b', 'Hold on to it'], ['y', 'Grind. Along a wall, ride it'], ['rb', 'Keep rolling as you land'], ['lb', 'What this one can do, when the bar is full'], ['up', 'Things to do']], tip: 'It is not over until all four wheels are bored.' },
 ];

@@ -123,6 +123,10 @@ export const K = {
     if (r[5]) { const n = ac.createBufferSource(), f = ac.createBiquadFilter(), ng = ac.createGain(); n.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.setValueAtTime(r[6] * p, t); f.frequency.exponentialRampToValueAtTime(r[7], t + D);
       ng.gain.setValueAtTime(r[5], t); ng.gain.exponentialRampToValueAtTime(.001, t + D); n.connect(f); f.connect(ng); ng.connect(G); n.start(t, Math.random() * .5); n.stop(t + D); }
   },
+  // a sound that goes on for as long as it is asked for each frame: rushing noise at volume v, pitch f, sharpness q
+  _hums: {},
+  hum(id, v, f = 400, q = 1) { if (!ac || ac.state !== 'running' || K.simming) return; let h = K._hums[id]; if (!h) { const n = ac.createBufferSource(), l = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = noiseBuf; n.loop = true; l.type = 'bandpass'; g.gain.value = 0; n.connect(l); l.connect(g); g.connect(master); n.start(); h = K._hums[id] = { l, g }; } h.on = true; const t = ac.currentTime; h.g.gain.setTargetAtTime(v, t, .04); h.l.frequency.setTargetAtTime(f, t, .04); h.l.Q.value = q; },
+  _humTick() { for (const k in K._hums) { const h = K._hums[k]; if (!h.on && !h.off) h.g.gain.setTargetAtTime(0, ac.currentTime, .05); h.off = !h.on; h.on = false; } },
   // music: a 16-step loop with layers that open up as K.heat rises (0..1)
   heat: .3, mus: null, _next: 0, _step: 0,
   beatWait(div = 4) { if (!K.mus || !ac || ac.state !== 'running') return 0; const s = 60 / K.mus.bpm / 4; return ((div - K._step % div) % div) * s; },
@@ -244,7 +248,7 @@ export const K = {
     document.addEventListener('visibilitychange', () => { if (document.hidden && K.state === 'play') K.show('paused'); });
   },
   frame(raw) {
-    poll(raw); K._music(); K.ui?.(raw);
+    poll(raw); K._music(); K._humTick(); K.ui?.(raw);
     if (!K.game) return; const st = K.state;
     if (st === 'play') {
       if (In.hit('start') && !K.over) { K.show('paused'); K.lockInput(.15); return K.render(0); }
