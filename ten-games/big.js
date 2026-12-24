@@ -10,4 +10,6 @@ export default [
     keys: [['ls', 'Move'], ['x', 'Sword. Hold and let go to spin'], ['a', 'Roll'], ['b', 'Use what is in your other hand'], ['lt', 'Raise the shield and face them'], ['lb', 'Change tool'], ['y', 'Talk'], ['rs', 'Look around']], tip: 'Knock one into the rest. If a thing looks out of place, try something on it.' },
   { id: 'longnight', name: 'Long Night', deep: 1, line: 'Seven hops from dusk to the coast, and more than one way to get there.', col: '#7a4048', music: null,
     keys: [['ls', 'Fly'], ['a', 'Shoot. Hold it'], ['x', 'What your craft does'], ['lb', 'Roll, either way'], ['y', 'Flare, when the lamp is full'], ['rt', 'Hurry'], ['lt', 'Slow down'], ['b', 'Turn right round, in open sky']], tip: 'Shoot them while they are bunched up. Most stretches have a second way out.' },
+  { id: 'holdout', name: 'Holdout', deep: 1, line: 'Eight people who look after places at night. Pick three.', col: '#b06a3a', music: null,
+    keys: [['ls', 'Move'], ['rs', 'Look'], ['rt', 'Shoot. It leans towards what you look at'], ['x', 'Hit the nearest one'], ['a', 'Roll'], ['lb', 'Your first trick'], ['rb', 'Your second'], ['y', 'Your third, once you know it'], ['b', 'Pick up, switch off, help up'], ['lt', 'Look closer']], tip: 'One trick leaves something on them. Another sets it off, and that sets off the next.' },
 ];
