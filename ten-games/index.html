@@ -72,7 +72,7 @@ kbd{font:700 .9em/1 "Saira Condensed",Arial,sans-serif;display:inline-grid;place
 <body data-s="menu">
 <canvas id="gl" aria-label="Game view"></canvas><div id="flash"></div>
 <div id="hud"><div id="marks"></div><div id="bars"></div><div id="stats"></div><div id="note"></div><div id="say"><b></b><span></span></div><div id="pops"></div><div id="hint"></div></div>
-<main id="menu"><nav id="tabs"><kbd class="k-lb">L1</kbd><button data-p="0">New ten</button><button data-p="1">First ten</button><kbd class="k-rb">R1</kbd></nav><div id="wall"></div><div id="foot"><div><h1 id="fn">Twenty action games</h1><p id="fl"></p></div><div id="pad">Press any button on your controller</div><button class="btn fs"></button></div></main>
+<main id="menu"><nav id="tabs"><kbd class="k-lb">L1</kbd><button data-p="0">Big ten</button><button data-p="1">Second ten</button><button data-p="2">First ten</button><kbd class="k-rb">R1</kbd></nav><div id="wall"></div><div id="foot"><div><h1 id="fn">Twenty action games</h1><p id="fl"></p></div><div id="pad">Press any button on your controller</div><button class="btn fs"></button></div></main>
 <section class="panel" id="load">Loading</section>
 <section class="panel" id="intro"><div><h2 id="iname"></h2><div id="keys"></div><p class="tip" id="itip"></p><div class="row"><button class="btn on" id="go"></button><button class="btn fs"></button></div></div></section>
 <section class="panel" id="pause"><h2>Paused</h2><div class="cols"><div id="plist"></div><div id="pk"></div></div></section>
@@ -82,10 +82,10 @@ import { K, In, clamp } from './kit.js'; import LIST from './list.js';
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 K.list = LIST; let sel = Math.max(0, LIST.findIndex(g => g.id === K.store('last.id'))), pg = -1, ps = 0, rep = 0;
 $('wall').innerHTML = LIST.map((g, i) => `<button data-i="${i}" style="--k:${g.col};--img:url(shots/${g.id}.jpg)"><i></i><b>${g.name}</b></button>`).join('');
-const tiles = [...$('wall').children], tabs = [...$('tabs').querySelectorAll('button')]; tabs.forEach(b => { b.onclick = () => { K.unlock(); focus(b.dataset.p * 10 + sel % 10); }; });
+const tiles = [...$('wall').children], tabs = [...$('tabs').querySelectorAll('button')]; tabs.forEach(b => { b.onclick = () => { K.unlock(); focus(Math.min(LIST.length - 1, b.dataset.p * 10 + sel % 10)); }; });
 function focus(i) { sel = i; const n = Math.floor(i / 10); if (n !== pg) { pg = n; tiles.forEach((t, j) => { t.hidden = Math.floor(j / 10) !== n; }); tabs.forEach((b, j) => b.classList.toggle('on', j === n)); } tiles.forEach((t, j) => t.classList.toggle('on', j === i)); const g = LIST[i]; $('fn').textContent = g.name; $('fl').textContent = g.line; document.body.style.setProperty('--c', g.col); K.store('last.id', g.id); }
 const glyph = b => K.glyphs(`{${b}}`);
-const best = () => tiles.forEach((t, i) => { const w = K.store('won.' + LIST[i].id), b = K.store('best.' + LIST[i].id); t.firstChild.textContent = w ? 'Cleared' : b ? 'Best ' + b : ''; });
+const best = () => tiles.forEach((t, i) => { const g = LIST[i], w = K.store('won.' + g.id), b = K.store('best.' + g.id), d = g.deep && K.store('deep.' + g.id); t.firstChild.textContent = d ? Math.floor(d.pct || 0) + '%' : w ? 'Cleared' : b ? 'Best ' + b : ''; });
 tiles.forEach((t, i) => { t.onclick = () => { K.unlock(); focus(i); open(i); }; t.onpointerenter = e => e.pointerType === 'mouse' && focus(i); });
 function open(i) { K.snd('ui'); location.hash = LIST[i].id; K.open(LIST[i].id).catch(e => { console.error(e); $('load').textContent = 'This game did not load: ' + e.message; setTimeout(home, 2500); }); }
 function home() { K.dispose(); K.mus = null; $('load').textContent = 'Loading'; history.replaceState?.(null, '', '#'); best(); K.show('menu'); K.lockInput(.2); }
@@ -103,7 +103,7 @@ async function full() {
 for (const n of ['fullscreenchange', 'webkitfullscreenchange']) D.addEventListener(n, () => { fsMsg = ''; fsLabel(); });
 D.querySelectorAll('.fs').forEach(b => { b.onclick = () => { K.unlock(); full(); }; });
 const OPT = [['vol', 'Sound', 10], ['music', 'Music', 10], ['shake', 'Screen shake', 10], ['rumble', 'Rumble'], ['inv', 'Invert look'], ['shadows', 'Shadows (next start)'], ['names', 'Button names', ['auto', 'ps', 'xbox']]];
-const PM = [['Resume', () => { K.show('play'); In.clear(); }], ['Restart', again], ['All games', home], ['Full screen', full, null, () => fsMsg || (fsOn() ? 'On' : 'Off')], ...OPT.map(o => [o[1], d => { const v = K.opt[o[0]]; K.opt[o[0]] = Array.isArray(o[2]) ? o[2][(o[2].indexOf(v) + (d || 1) + o[2].length) % o[2].length] : o[2] ? clamp(v + (d || (v >= 10 ? -10 : 1)), 0, 10) : !v; K.store('opt', K.opt); K.unlock(); labels(); }, o])];
+const resume = () => { K.show('play'); In.clear(); }, menuOf = () => [['Resume', resume], ...(K.game?.pause?.() || []).map(p => [p[0], () => { resume(); p[1](); }]), [K.meta?.deep ? 'Title screen' : 'Restart', again], ['All games', home], ['Full screen', full, null, () => fsMsg || (fsOn() ? 'On' : 'Off')], ...OPT.map(o => [o[1], d => { const v = K.opt[o[0]]; K.opt[o[0]] = Array.isArray(o[2]) ? o[2][(o[2].indexOf(v) + (d || 1) + o[2].length) % o[2].length] : o[2] ? clamp(v + (d || (v >= 10 ? -10 : 1)), 0, 10) : !v; K.store('opt', K.opt); K.unlock(); labels(); }, o])]; let PM = menuOf();
 function labels() {
   const g = K.meta; $('go').innerHTML = glyph('a') + 'Start'; $('again').innerHTML = glyph('a') + 'Play again'; $('home').innerHTML = glyph('b') + 'All games';
   if (g) { $('iname').textContent = g.name; $('itip').textContent = g.tip; $('keys').innerHTML = $('pk').innerHTML = g.keys.map(k => `<span>${glyph(k[0])}${esc(k[1])}</span>`).join(''); }
@@ -111,11 +111,11 @@ function labels() {
 }
 $('plist').onclick = e => { const b = e.target.closest('button'); if (b) { ps = +b.dataset.i; PM[ps][1](); if (K.state === 'paused') labels(); } };
 K.relabel = () => { labels(); const lr = $('tabs').querySelectorAll('kbd'); lr[0].outerHTML = glyph('lb'); lr[1].outerHTML = glyph('rb'); $('pad').textContent = K.padId ? 'Controller ready' : 'Press any button on your controller'; };
-K.onshow = s => { if (s === 'paused') ps = 0; labels(); if (s === 'results') { const o = K.over; $('rt').textContent = o.title; $('rows').innerHTML = o.rows.map(r => `<span><b>${esc(r[1])}</b>${esc(r[0])}</span>`).join('') + (o.best && o.old ? '<span><b>New best</b>was ' + esc(o.old) + '</span>' : ''); $('acts').classList.add('wait'); } };
+K.onshow = s => { if (s === 'paused') { ps = 0; PM = menuOf(); } labels(); if (s === 'results') { const o = K.over; $('rt').textContent = o.title; $('rows').innerHTML = o.rows.map(r => `<span><b>${esc(r[1])}</b>${esc(r[0])}</span>`).join('') + (o.best && o.old ? '<span><b>New best</b>was ' + esc(o.old) + '</span>' : ''); $('acts').classList.add('wait'); } };
 const nav = dt => { const x = In.now.right - In.now.left || (Math.abs(In.lx) > .55 ? Math.sign(In.lx) : 0), y = In.now.down - In.now.up || (Math.abs(In.ly) > .55 ? Math.sign(In.ly) : 0); if (!x && !y) { rep = 0; return null; } if (rep > 0) { rep -= dt; return null; } rep = nav.h ? .13 : .3; nav.h = 1; return [x, y]; };
 K.ui = dt => {
   const s = K.state; if (s === 'play' || s === 'load') return; const ok = K.ready(dt); if (s === 'results') $('acts').classList.toggle('wait', !ok); if (!ok) return; if (!In.lx && !In.ly && !In.any) nav.h = 0;
-  if (s === 'menu') { const n = nav(dt), c = innerHeight > innerWidth ? 2 : 5; if (n) { let i = sel; const b = pg * 10; i = b + (i - b + (n[0] || n[1] * c) + 10) % 10; focus(i); K.snd('tick'); } if (In.hit('lb') || In.hit('rb')) { focus((sel + 10) % 20); K.snd('tick'); } if (In.hit('a') || In.hit('start')) open(sel); }
+  if (s === 'menu') { const n = nav(dt), c = innerHeight > innerWidth ? 2 : 5; if (n) { let i = sel; const b = pg * 10; const T = Math.min(10, LIST.length - b); i = b + (i - b + (n[0] || n[1] * c) + T * 5) % T; focus(i); K.snd('tick'); } if (In.hit('lb') || In.hit('rb')) { focus((sel + (In.hit('rb') ? 10 : LIST.length - 10)) % LIST.length); K.snd('tick'); } if (In.hit('a') || In.hit('start')) open(sel); }
   else if (s === 'intro') { if (In.hit('a') || In.hit('start')) begin(); else if (In.hit('b')) home(); }
   else if (s === 'paused') { if (In.hit('start') || In.hit('b')) { PM[0][1](); return; } const n = nav(dt); if (n) { if (n[1]) { ps = (ps + n[1] + PM.length) % PM.length; labels(); $('plist').children[ps].scrollIntoView({ block: 'nearest' }); } else if (PM[ps][2]) { PM[ps][1](n[0]); } K.snd('tick'); } if (In.hit('a')) { PM[ps][1](); if (K.state === 'paused') labels(); K.snd('ui'); } }
   else if (s === 'results') { if (In.hit('a')) again(); else if (In.hit('b')) home(); }

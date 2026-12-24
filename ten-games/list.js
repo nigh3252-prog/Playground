@@ -1,6 +1,7 @@
 // Launcher data: one entry per game, ten to a page, newest page first. keys = [glyph, action]
 const _ = null;
-export default [
+import BIG from './big.js';
+export default [...BIG,
   { id: 'tumble', name: 'Tumble', line: 'Pick which way is down. Your boots hold. Theirs do not.', col: '#c9602a',
     keys: [['a', 'Down is down'], ['y', 'Up is down'], ['x', 'Left is down'], ['b', 'Right is down'], ['rt', 'Hold to float everyone, then choose: harder'], ['rb', 'Shove'], ['ls', 'Walk']],
     tip: 'Falling never hurts you. Tip them out of any open door.',

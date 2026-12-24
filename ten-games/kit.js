@@ -84,6 +84,8 @@ function poll(dt) {
   Object.assign(In, { lx, ly, rx, ry, lt, rt }); In.any = false;
   for (const b of NAMES) { In.was[b] = In.now[b]; In.now[b] = n[b]; In.any ||= n[b]; In.t[b] = n[b] && !In.was[b] ? 0 : In.t[b] + dt; In.age[b] = n[b] ? In.age[b] + dt : 0; }
 }
+// every connected controller on its own, for games with more than one player
+export function pads() { const o = []; try { for (const g of navigator.getGamepads?.() || []) if (g && g.connected) { const [lx, ly] = stick(g.axes[0] || 0, g.axes[1] || 0), b = {}; for (const n of NAMES) { const q = g.buttons[BTN[n]]; b[n] = !!q && (q.pressed || q.value > .4); } o.push({ i: g.index, lx, ly, rx: g.axes[2] || 0, ry: g.axes[3] || 0, b }); } } catch { } return o; }
 function eatEdges() { for (const b of NAMES) In.was[b] = In.now[b]; }
 
 // ---------- audio ----------
@@ -125,7 +127,7 @@ export const K = {
   heat: .3, mus: null, _next: 0, _step: 0,
   beatWait(div = 4) { if (!K.mus || !ac || ac.state !== 'running') return 0; const s = 60 / K.mus.bpm / 4; return ((div - K._step % div) % div) * s; },
   _music() {
-    const m = K.mus; if (!m || !ac || ac.state !== 'running' || !K.opt.music || K.state === 'menu') return; const s = 60 / m.bpm / 4; if (K._next < ac.currentTime) K._next = ac.currentTime + .05;
+    const m = K.mus; if (!m || !ac || ac.state !== 'running' || !K.opt.music || K.state === 'menu') return; if (m.tick) return m.tick(ac, master, noiseBuf); const s = 60 / m.bpm / 4; if (K._next < ac.currentTime) K._next = ac.currentTime + .05;
     while (K._next < ac.currentTime + .14) {
       const i = K._step % 16, bar = Math.floor(K._step / 16), t = K._next, vol = K.opt.music / 10 * .5 * (K.state === 'paused' ? .3 : 1), h = K.heat, root = m.root * Math.pow(2, (m.prog[bar % m.prog.length]) / 12);
       const tone = (w, f, d, v, cut) => { const o = ac.createOscillator(), g = ac.createGain(), l = ac.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = cut; o.type = w; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * vol, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(l); l.connect(g); g.connect(master); o.start(t); o.stop(t + d + .02); };
