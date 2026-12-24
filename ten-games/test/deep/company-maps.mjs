@@ -1,0 +1,6 @@
+// Every place in Seventh Company must be walkable both ways once everyone has joined: node test/deep/company-maps.mjs
+import { AREAS } from '../../games/company-places.js'; let bad = 0;
+for (const [id, a] of Object.entries(AREAS)) { const L = []; a.m.split('/').forEach((r, z) => r.trim().split(/\s+/).forEach((t, x) => { if (t !== '.') L.push({ x, z, t: t[0], h: +t[1], k: +t.slice(2), s: t }); })); const at = (x, z) => L.find(c => c.x === x && c.z === z), ax = c => at(c.x - 1, c.z) && at(c.x + 1, c.z) ? 'x' : 'z';
+  const go = s => { const V = new Set([s]), Q = [s]; while (Q.length) { const c = Q.pop(); for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = at(c.x + dx, c.z + dz); if (!n || V.has(n) || n.h - c.h > 2) continue; if ([c, n].some(q => 'twkhgbdry'.includes(q.t) && (ax(q) === 'x') !== (dx !== 0))) continue; V.add(n); Q.push(n); } } return V; };
+  for (const e of L.filter(c => c.t === 'e' || c.t === 's')) { const V = go(e), miss = L.filter(c => !V.has(c)); if (miss.length) { bad++; console.log(id, 'from', e.s, e.x + ',' + e.z, 'cannot reach', miss.map(c => c.s + '@' + c.x + ',' + c.z).join(' ')); } } }
+console.log(bad ? bad + ' problems' : 'all places connected both ways'); process.exit(bad ? 1 : 0);

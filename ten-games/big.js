@@ -14,4 +14,6 @@ export default [
     keys: [['ls', 'Move'], ['rs', 'Look'], ['rt', 'Shoot. It leans towards what you look at'], ['x', 'Hit the nearest one'], ['a', 'Roll'], ['lb', 'Your first trick'], ['rb', 'Your second'], ['y', 'Your third, once you know it'], ['b', 'Pick up, switch off, help up'], ['lt', 'Look closer']], tip: 'One trick leaves something on them. Another sets it off, and that sets off the next.' },
   { id: 'rightway', name: 'Right of Way', deep: 1, line: 'A house, a lorry, no brakes. Clear the road.', col: '#d8a030', music: null,
     keys: [['ls', 'Drive'], ['rs', 'Look'], ['a', 'What this machine is for'], ['x', 'The other thing it does, once you have found it'], ['y', 'Hop into the nearest machine'], ['b', 'Go in, from the yard']], tip: 'Take the bottom out of something tall and see where it lands.' },
+  { id: 'company', name: 'Seventh Company', deep: 1, line: 'The sea went out in March and has not come back.', col: '#5a8ab0', music: null,
+    keys: [['ls', 'Walk'], ['a', 'Jump, talk. In a fight: at the moment it lands'], ['b', 'Hit something first'], ['x', 'Whoever can help, helps'], ['y', 'The pack'], ['lb', 'Who walks in front']], tip: 'They stand in a row, and the row has an end.' },
 ];
