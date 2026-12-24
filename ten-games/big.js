@@ -12,4 +12,6 @@ export default [
     keys: [['ls', 'Fly'], ['a', 'Shoot. Hold it'], ['x', 'What your craft does'], ['lb', 'Roll, either way'], ['y', 'Flare, when the lamp is full'], ['rt', 'Hurry'], ['lt', 'Slow down'], ['b', 'Turn right round, in open sky']], tip: 'Shoot them while they are bunched up. Most stretches have a second way out.' },
   { id: 'holdout', name: 'Holdout', deep: 1, line: 'Eight people who look after places at night. Pick three.', col: '#b06a3a', music: null,
     keys: [['ls', 'Move'], ['rs', 'Look'], ['rt', 'Shoot. It leans towards what you look at'], ['x', 'Hit the nearest one'], ['a', 'Roll'], ['lb', 'Your first trick'], ['rb', 'Your second'], ['y', 'Your third, once you know it'], ['b', 'Pick up, switch off, help up'], ['lt', 'Look closer']], tip: 'One trick leaves something on them. Another sets it off, and that sets off the next.' },
+  { id: 'rightway', name: 'Right of Way', deep: 1, line: 'A house, a lorry, no brakes. Clear the road.', col: '#d8a030', music: null,
+    keys: [['ls', 'Drive'], ['rs', 'Look'], ['a', 'What this machine is for'], ['x', 'The other thing it does, once you have found it'], ['y', 'Hop into the nearest machine'], ['b', 'Go in, from the yard']], tip: 'Take the bottom out of something tall and see where it lands.' },
 ];
