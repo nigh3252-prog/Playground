@@ -8,4 +8,6 @@ export default [
     keys: [['ls', 'Move'], ['a', 'Jump. Keep the rhythm and the third goes highest'], ['x', 'In the air: dash at what is marked. On the ground: spin'], ['lt', 'In the air: drop hard. Running, then jump: a long one'], ['b', 'Talk, go in'], ['rs', 'Look around']], tip: 'Kick off walls. Dash from lamp to lamp and you never have to land.' },
   { id: 'bells', name: 'Six Bells', deep: 1, line: 'A valley gone quiet. Six bells to ring, and seven places to go down into.', col: '#3a6a8a', music: null,
     keys: [['ls', 'Move'], ['x', 'Sword. Hold and let go to spin'], ['a', 'Roll'], ['b', 'Use what is in your other hand'], ['lt', 'Raise the shield and face them'], ['lb', 'Change tool'], ['y', 'Talk'], ['rs', 'Look around']], tip: 'Knock one into the rest. If a thing looks out of place, try something on it.' },
+  { id: 'longnight', name: 'Long Night', deep: 1, line: 'Seven hops from dusk to the coast, and more than one way to get there.', col: '#7a4048', music: null,
+    keys: [['ls', 'Fly'], ['a', 'Shoot. Hold it'], ['x', 'What your craft does'], ['lb', 'Roll, either way'], ['y', 'Flare, when the lamp is full'], ['rt', 'Hurry'], ['lt', 'Slow down'], ['b', 'Turn right round, in open sky']], tip: 'Shoot them while they are bunched up. Most stretches have a second way out.' },
 ];
