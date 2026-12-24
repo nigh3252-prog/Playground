@@ -6,4 +6,6 @@ export default [
     keys: [['ls', 'Steer'], ['a', 'Go'], ['x', 'Brake, turns tighter'], ['b', 'Boost, spends energy'], ['lt', 'Hold in a corner to slide through it'], ['lb', 'Barge left'], ['rb', 'Barge right'], ['y', 'Spin']], tip: 'Barge one into another and they both go. Wrecking someone refills your energy.' },
   { id: 'spring', name: 'Highspring', deep: 1, line: 'A dry town, twelve high places, a hundred wheels to turn.', col: '#c8502e', music: null,
     keys: [['ls', 'Move'], ['a', 'Jump. Keep the rhythm and the third goes highest'], ['x', 'In the air: dash at what is marked. On the ground: spin'], ['lt', 'In the air: drop hard. Running, then jump: a long one'], ['b', 'Talk, go in'], ['rs', 'Look around']], tip: 'Kick off walls. Dash from lamp to lamp and you never have to land.' },
+  { id: 'bells', name: 'Six Bells', deep: 1, line: 'A valley gone quiet. Six bells to ring, and seven places to go down into.', col: '#3a6a8a', music: null,
+    keys: [['ls', 'Move'], ['x', 'Sword. Hold and let go to spin'], ['a', 'Roll'], ['b', 'Use what is in your other hand'], ['lt', 'Raise the shield and face them'], ['lb', 'Change tool'], ['y', 'Talk'], ['rs', 'Look around']], tip: 'Knock one into the rest. If a thing looks out of place, try something on it.' },
 ];
